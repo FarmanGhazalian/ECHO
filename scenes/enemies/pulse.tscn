@@ -1,0 +1,16 @@
+[gd_scene format=3]
+[ext_resource type="PackedScene" path="res://scenes/enemies/scout.tscn" id="base"]
+[ext_resource type="Script" path="res://scripts/ai/relay_unit.gd" id="body"]
+[node name="Pulse" instance=ExtResource("base")]
+designation = "PULSE"
+health = 100
+detection_range = 7.0
+attack_range = 3.1
+charge_time = 1.45
+chase_speed = 2.6
+cooldown = 2.2
+damage = 20
+radial = true
+[node name="Chassis" parent="." index="1"]
+script = ExtResource("body")
+airborne = true
