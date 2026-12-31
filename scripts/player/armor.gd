@@ -91,6 +91,10 @@ func _reach(i: int, pitch: float) -> void:
 	var line := Vector3.FORWARD.rotated(Vector3.RIGHT, pitch)
 	var grip := Vector3(0.102,1.435,0) + line * (0.56 - kick * 0.065)
 	grip += Vector3(side * 0.038,0.045 * kick,-0.025 if i == 0 else 0.0)
+	if weapon and weapon.get("spec").muzzle_distance > 0.4:
+		grip -= line * (0.31 if i == 1 else 0.01)
+		if i == 0:
+			grip.y += 0.04
 	hand = hand.lerp(grip,raised)
 	_solve(arms[i],shoulder,hand,Vector3(side * 0.44,-1,0.84),0.316)
 	var palm: Node3D = arms[i][2]

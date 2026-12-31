@@ -66,8 +66,8 @@ func _home() -> void:
 	$Art.texture = preload("res://assets/textures/arrival.png")
 	_label("P  R  O  J  E  C  T",17,CYAN)
 	_label("E C H O",82)
-	var second: bool = slot.get("chapter",1) == 2
-	_label("02     THE FACILITY" if second else "01     A R R I V A L",17,GOLD)
+	var chapter: int = slot.get("chapter",1)
+	_label(["01     A R R I V A L","02     THE FACILITY","03     CONTAINMENT"][chapter-1],17,GOLD)
 	_label(Campaign.notice,15,GOLD)
 	var resume := _button("Continue",_continue,not slot.is_empty())
 	resume.disabled = slot.is_empty()
@@ -81,13 +81,13 @@ func _home() -> void:
 func _controls() -> void:
 	_clear()
 	_label("FIELD GUIDE",32,CYAN)
-	_label("WASD      Move     /     Shift   Sprint\nMouse     Look\nE              Interact or collect\nJ               Evidence journal\n←   →        Browse records\nRMB         Hold to aim\nLMB         Fire while aiming\nF               Reload\nR               Retry checkpoint\nEsc           Pause and save",19)
+	_label("WASD      Move     /     Shift   Sprint\nMouse     Look\nE              Interact or collect\nJ               Evidence journal\n←   →        Browse records\nRMB         Hold to aim\nLMB         Fire while aiming\nF               Reload\n1 / 2 / 3     K9, rifle, shotgun\nR               Retry checkpoint\nEsc           Pause and save",19)
 	_button("Back",_home,true)
 
 func _credits() -> void:
 	_clear()
 	_label("PROJECT   ECHO",34)
-	_label("ARRIVAL     /     THE FACILITY",16,CYAN)
+	_label("ARRIVAL   /   FACILITY   /   CONTAINMENT",16,CYAN)
 	_label("Built with Godot 4.8\n\nOriginal environments and characters\ncreated for PROJECT ECHO.\n\nArtwork and textures   /   OpenAI\nDialogue voices   /   OpenAI Sound",18)
 	_button("Back",_home,true)
 
@@ -120,11 +120,17 @@ func _launch(data: Dictionary) -> void:
 	Campaign.active = true
 	Campaign.checkpoint = data
 	get_tree().paused = false
-	get_tree().change_scene_to_file(Campaign.GALLERY if data.version == 2 else Campaign.FACILITY)
+	get_tree().change_scene_to_file([Campaign.FACILITY,Campaign.GALLERY,Campaign.CONTAINMENT][data.version-1])
 
 func _gallery() -> void:
 	var last := Campaign.checkpoint
-	var data := Campaign.gallery_start(last.get("arrival_log",last.log))
+	_advance(Campaign.gallery_start(last.get("arrival_log",last.log)))
+
+func _ward() -> void:
+	_advance(Campaign.Ward.start(Campaign.checkpoint))
+
+func _advance(data: Dictionary) -> void:
+	var last := Campaign.checkpoint
 	if not Campaign.save(data):
 		Campaign.checkpoint = last
 		failure = "Could not save. Check storage and try again."
@@ -135,6 +141,19 @@ func _gallery() -> void:
 func _results() -> void:
 	_clear()
 	var data := Campaign.checkpoint
+	if data.version == 3:
+		$Art.texture = preload("res://assets/textures/ward.png")
+		_label("03    /    CONTAINMENT",18,CYAN)
+		_label("Mission complete",39)
+		_label("WARD SEALED    •    CALL TRACED",16,GOLD)
+		_label("Evidence recovered      %d / 2" % (1 + int(data.log)),20)
+		_label("Specimens killed      %d / 2" % (int(data.stalker == 0) + int(data.matron == 0)),20)
+		_label("“Who taught them your name?”",20,CYAN)
+		_label("04     THE SIGNAL     /     Coming soon",16)
+		_label(failure,15,GOLD)
+		_button("Main Menu",_return_home,true)
+		_button("Replay Chapter 03",_ward)
+		return
 	if data.version == 2:
 		$Art.texture = preload("res://assets/textures/gallery.png")
 		_label("02    /    THE FACILITY",18,CYAN)
@@ -143,9 +162,9 @@ func _results() -> void:
 		_label("Evidence recovered      %d / 2" % (1 + int(data.log)),20)
 		_label("Security units disabled      %d / 2" % (int(data.scout == 0) + int(data.robot == 0)),20)
 		_label("“Your brother is still waiting.”",20,CYAN)
-		_label("03     CONTAINMENT     /     Coming soon",16)
 		_label(failure,15,GOLD)
-		_button("Main Menu",_return_home,true)
+		_button("Chapter 03   •   Containment",_ward,true)
+		_button("Main Menu",_return_home)
 		_button("Replay Chapter 02",_gallery)
 		return
 	_label("01    /    ARRIVAL",18,CYAN)

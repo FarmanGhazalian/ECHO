@@ -11,6 +11,7 @@ func _ready() -> void:
 	box(Vector3(0,4.5,2),Vector3(3,1,0.4),steel,false)
 	box(Vector3(0,4.5,-9),Vector3(12,1,0.4),steel,false)
 	label(Vector3(0,3.48,2.28),"IN  2    /    OUT  1",ICE,49)
+	box(Vector3(3.64,2.12,-8.73),Vector3(2.8,1.24,0.07),strip(Color("05131f")),false)
 	label(Vector3(3.64,2.12,-8.68),"01   OCCUPIED\n02   OCCUPIED\n03   VACANT",ICE,40)
 	_lighting()
 	_equipment()
@@ -52,7 +53,7 @@ func _equipment() -> void:
 		box(Vector3(x,0.02,-5),Vector3(1.95,0.04,1.92),steel,false)
 		box(Vector3(x,0.04,-4.12),Vector3(1.8,0.02,0.06),amber,false)
 	$"../Loadout/Ammo/Box".material_override = steel
-	box(Vector3(3.5,0.21,9.8),Vector3(0.58,0.42,0.48),panel,false)
+	box(Vector3(4,0.21,14),Vector3(0.58,0.42,0.48),panel,false)
 
 func _tanks() -> void:
 	var glass := strip(Color(0.82,0.89,1))
