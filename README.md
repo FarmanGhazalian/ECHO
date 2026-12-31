@@ -16,3 +16,5 @@ Walk forward to the K9 on the right and press E to equip.
 ## K9 range
 
 Hold right mouse to aim and click left mouse to fire. F reloads. Press E at the ammo box with the pistol equipped. The orange range plate to the right takes four hits. Run --script tests/combat.gd for the scripted combat check.
+
+Press Esc for the control guide. The upper-right map shows your heading and the facility perimeter. The bottom-left blue bar shows health. Restore power at the blue-lit console to the left of the circular door.

@@ -10,7 +10,7 @@ func _ready() -> void:
 	power.used.connect(_restore)
 	reader.used.connect(_open)
 	$Exit.body_entered.connect(_finish)
-	objective.text = "01   /   Restore power at the amber panel on the left before the exit."
+	objective.text = "Restore power at the left console."
 
 func _physics_process(_delta: float) -> void:
 	prompt.text = ""
@@ -34,11 +34,11 @@ func _restore() -> void:
 	$Power/Sign.text = "ONLINE"
 	reader.enabled = true
 	$Reader/Sign.text = "READY"
-	objective.text = "02   /   Power restored. Open the security door."
+	objective.text = "Power restored. Open the security door."
 
 func _open() -> void:
 	$Reader/Sign.text = "OPEN"
-	objective.text = "03   /   Cross the security threshold."
+	objective.text = "Cross the security threshold."
 	create_tween().tween_property($Door, "position:y", 5.2, 0.8)
 
 func _finish(_body: Node3D) -> void:

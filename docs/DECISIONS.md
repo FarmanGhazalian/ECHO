@@ -18,3 +18,9 @@ Use one mipmapped atlas, three shadowless local lights and distance fog to limit
 ## K9 input and hit testing
 
 Preserve R for restart and use F for reload. Fire only while aiming. Use the camera center to find the intended point, then check the weapon path against world layer 1 for obstacles. K9 timing and capacity are inspector properties. The short noise burst is generated locally by project code.
+
+## Reference-inspired facility presentation
+
+Use a close shoulder camera with a lateral clearance ray, shared materials, local shadowless lights and a compact HUD. Retain Compatibility and the existing mission. Reflected highlights are partly painted into surfaces. The map only depicts the perimeter and player heading. The head remains helmeted to preserve character identity.
+
+assets/textures/sector.png generated for ECHO with OpenAI image generation using the user-supplied visual reference. No separate attribution instructions supplied. Usage subject to applicable terms and reference rights. Range shader and added geometry authored in project.
