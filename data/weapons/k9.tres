@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/weapon_spec.gd" id="spec"]
+
+[resource]
+script = ExtResource("spec")
+display_name = "K9"
+capacity = 8
+starting_reserve = 8
+pickup_rounds = 8
+damage = 25
+cooldown = 0.24
+reload_seconds = 1.2
+effective_range = 45.0

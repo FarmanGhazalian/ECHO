@@ -86,3 +86,7 @@ Added title and summary screens, original arrival art, checkpoint retry, pause c
 Verified Godot 4.8 import, clean headless launch, all five prior headless suites, isolated storage tests, and a two-process chapter test headless and rendered. The latter repositions the player and aligns shots, tests combat, evidence, manual saving, defeat/retry, new game cancellation, Continue after relaunch, restored open door, summary and replay. Fixed test button selection. Inspected title, pause and results screenshots and darkened pause backing. Separate arrival test clicked New Game and used movement and interaction inputs from spawn to evade the robot and finish without teleportation. This also passed in the exported PCK with Godot outside the editor.
 
 Intel HD 520, ANGLE, 1152x648. Packaged evasion route sampled 59–60 FPS. Final rendered two-process scenario sampled 32–60 FPS including replay. Short samples only. No manual full playthrough or standalone EXE. Local Windows export templates absent. Review Chapter 01 before further chapter work.
+
+## Phase 7a • Weapon tuning
+
+Moved the K9 stats to data/weapons/k9.tres with an inspector-editable weapon_spec.gd schema. Firing, reload, pickups, HUD and campaign ammo defaults and limits use the same tuning. Live rounds remain per pistol. Godot 4.8 import and headless combat (11), save (7) and security (19) checks passed with unchanged K9 values. No manual playtest. Next is mission assembly.
