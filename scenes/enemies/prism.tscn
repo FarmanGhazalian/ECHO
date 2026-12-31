@@ -1,0 +1,17 @@
+[gd_scene format=3]
+[ext_resource type="PackedScene" path="res://scenes/enemies/sentinel.tscn" id="base"]
+[ext_resource type="Script" path="res://scripts/ai/prism.gd" id="brain"]
+[ext_resource type="Script" path="res://scripts/ai/core_unit.gd" id="body"]
+[node name="Prism" instance=ExtResource("base")]
+script = ExtResource("brain")
+designation = "PRISM"
+health = 180
+detection_range = 10.5
+attack_range = 9.0
+tracking_seconds = 0.78
+charge_time = 1.7
+cooldown = 2.5
+damage = 24
+chase_speed = 2.3
+[node name="Chassis" parent="." index="1"]
+script = ExtResource("body")

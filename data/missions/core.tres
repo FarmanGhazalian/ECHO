@@ -1,0 +1,13 @@
+[gd_resource type="Resource" format=3]
+[ext_resource type="Script" path="res://scripts/mission/route.gd" id="route"]
+[resource]
+script = ExtResource("route")
+title = "07    /    The Core"
+initial_objective = "Restore the switching grid on the left platform."
+powered_objective = "Use the central reader to contact ECHO."
+open_objective = "Cross the threshold into ECHO."
+completion_text = "Core reached."
+terminal_label = "PHASE"
+terminal_prompt = "Synchronise the phase rings"
+door_prompt = "Open the interface"
+locked_hint = "Synchronise the reactor first"

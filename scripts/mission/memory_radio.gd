@@ -1,5 +1,8 @@
 extends "res://scripts/mission/lower_radio.gd"
 
+const GROUNDED := "05:58   /   Flight operations\n\nIce on the rotors. All aircraft grounded until 06:00. Dispatch sent a second copy of the rescue manifest. Both list the same responder."
+const SUBJECT := "04:42   /   First successful transfer\n\nVolunteer signature matches your badge. The subject requested a familiar memory to wake up in. We supplied a rescue flight.\n\nVarga’s note — He asked for his ring back. Both of them did."
+
 func include_vault(data: Dictionary) -> void:
 	include_all(data.arrival_log,data.gallery_log,data.ward_log,data.signal_log)
 	if data.lower_log:
@@ -17,8 +20,8 @@ func _configure() -> void:
 	reply = preload("res://assets/audio/transfer.wav")
 	log_title = "Grounded"
 	audit_title = "Subject zero"
-	log_text = "05:58   /   Flight operations\n\nIce on the rotors. All aircraft grounded until 06:00. Dispatch sent a second copy of the rescue manifest. Both list the same responder."
-	audit_text = "04:42   /   First successful transfer\n\nVolunteer signature matches your badge. The subject requested a familiar memory to wake up in. We supplied a rescue flight.\n\nVarga’s note — He asked for his ring back. Both of them did."
+	log_text = GROUNDED
+	audit_text = SUBJECT
 	hint = "Read the flight log to the right of the racks."
 	$Screen/Sign.text = "ARCHIVE   /   06\n\nFLIGHT LOG\n05:58"
 
