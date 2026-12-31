@@ -1,5 +1,7 @@
 extends CharacterBody3D
 
+signal destroyed
+
 enum State { PATROL, DETECT, CHASE, CHARGE, RECOVER, HIT, DEAD }
 @export var detection_range := 8.0
 @export var attack_range := 3.8
@@ -85,6 +87,7 @@ func take_damage(amount: int) -> void:
 		collision_layer = 0
 		$Hull.set_deferred("disabled",true)
 		chassis.destroy()
+		destroyed.emit()
 		get_tree().create_timer(1.6,false).timeout.connect(queue_free)
 	else:
 		chassis.impact()

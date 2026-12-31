@@ -1,8 +1,18 @@
 extends Node3D
 
+const Campaign = preload("res://scripts/save/campaign.gd")
+var finished := false
+var toast_time := 0.0
+
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	$Player.defeated.connect(_defeat)
+	if Campaign.active:
+		Campaign.restore(self,Campaign.checkpoint)
+		for point in [$Loadout/Pickup,$Loadout/Ammo,$Archive/Terminal,$Access/Power,$Access/Reader]:
+			point.used.connect(_checkpoint)
+		$Sentinel.destroyed.connect(_checkpoint)
+		$Access.completed.connect(_complete)
 	_set_paused(false)
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -36,3 +46,21 @@ func _defeat() -> void:
 
 func _arrow(event: InputEvent, code: Key) -> bool:
 	return event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == code
+
+func _checkpoint() -> void:
+	if finished or $Player.health <= 0:
+		return
+	var saved := Campaign.save(Campaign.capture(self))
+	$HUD/Save.text = "Checkpoint saved" if saved else "Save failed. Retry available this session."
+	toast_time = 2.4
+
+func _process(delta: float) -> void:
+	if toast_time > 0:
+		toast_time -= delta
+		if toast_time <= 0:
+			$HUD/Save.text = ""
+
+func _complete() -> void:
+	finished = true
+	var saved := Campaign.save(Campaign.capture(self,true))
+	$HUD/Save.text = "Chapter saved" if saved else "Could not save chapter."

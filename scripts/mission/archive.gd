@@ -88,3 +88,12 @@ func show_page(step: int) -> void:
 	page.get_node("Header").text = "EVIDENCE    /    %02d OF %02d     •     ECHO-9" % [index+1,count]
 	page.get_node("Title").text = "The knock" if entries[index] == LOG else "Eleven minutes"
 	page.get_node("Body").text = entries[index]
+
+func restore_records(found_log: bool, powered: bool) -> void:
+	if found_log:
+		terminal.enabled = false
+		entries.append(LOG)
+		$Screen/Sign.text = "ARCHIVED\n\n[J]   EVIDENCE"
+	if powered:
+		voice.stop()
+		_power()
