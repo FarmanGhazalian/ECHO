@@ -1,7 +1,7 @@
 extends "res://tests/traversal.gd"
 
 func run() -> void:
-	change_scene_to_file(ProjectSettings.get_setting("application/run/main_scene"))
+	change_scene_to_file("res://scenes/main/facility.tscn")
 	await scene_changed
 	var gun := current_scene.get_node("Loadout")
 	await ticks(8)

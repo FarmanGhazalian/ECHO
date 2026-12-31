@@ -23,7 +23,7 @@ func key(code: Key) -> void:
 	root.push_input(event)
 
 func run() -> void:
-	change_scene_to_file(ProjectSettings.get_setting("application/run/main_scene"))
+	change_scene_to_file("res://scenes/main/facility.tscn")
 	await scene_changed
 	var player: CharacterBody3D = current_scene.get_node("Player")
 	await ticks(10)

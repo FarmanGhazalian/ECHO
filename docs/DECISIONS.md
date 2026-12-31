@@ -40,3 +40,9 @@ OpenAI image generation created assets/textures/sentinel.png for this project fr
 Use a recorded portrait and two short voice cues to keep the player mobile during the opening. Pause simulation for journal reading. The optional research note adds context while the restored access reader delivers the main clue even if the terminal is missed. Identity mismatch is a mystery, not a confirmed identity change.
 
 Original dialogue and prose for ECHO. OpenAI image generation created assets/textures/varga.png. OpenAI Sound generated assets/audio/varga.wav and echo.wav with separate catalog voices. No separate attribution directions supplied. Applicable service terms govern use. No external runtime service.
+
+## Phase 6 • Arrival
+
+Keep the pistol before the security encounter. Save state at milestones and on pause request with one local versioned slot, previous-file fallback and fixed safe spawn points. Rebuild transient patrol and animation states on load. Direct facility tests bypass campaign persistence. Chapter 02 remains coming soon. Shipped a local PCK for the installed Godot 4.8 runtime because matching Windows templates are absent.
+
+OpenAI image generation produced assets/textures/arrival.png from an original brief inspired by the supplied reference. No external artwork bundled or separate attribution instructions supplied. Applicable service terms govern use.

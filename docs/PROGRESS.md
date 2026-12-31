@@ -5,7 +5,7 @@ exists in the repository and tests that were actually performed.
 
 ## Current status
 
-- Phase 4 security encounter
+- Phase 6 Chapter 01, Arrival. Packaged and tested. Awaiting player feedback.
 - Verified in Godot 4.8 standalone with automated inputs. Manual review pending.
 
 ## Slice history
@@ -78,3 +78,11 @@ Next is Phase 6 chapter integration, including persistence.
 ## Phase 6a • Checkpoint storage
 
 Added versioned campaign JSON, validation, temporary writes, one backup and recovery notices. Connected pickup, evidence, power, door and robot milestones to opt-in campaign sessions. Added restore methods and an isolated storage test. Editor import, seven save checks and 14 headless traversal checks passed. Menu activation and end-to-end restoration pending.
+
+## Phase 6b • Arrival integration
+
+Added title and summary screens, original arrival art, checkpoint retry, pause controls, saved completion and replay. Updated the main scene, campaign tests, README and Windows pack preset. Continue restores the latest milestone. The completion screen records recovered evidence and S-09 outcome. Chapter 02 is marked coming soon.
+
+Verified Godot 4.8 import, clean headless launch, all five prior headless suites, isolated storage tests, and a two-process chapter test headless and rendered. The latter repositions the player and aligns shots, tests combat, evidence, manual saving, defeat/retry, new game cancellation, Continue after relaunch, restored open door, summary and replay. Fixed test button selection. Inspected title, pause and results screenshots and darkened pause backing. Separate arrival test clicked New Game and used movement and interaction inputs from spawn to evade the robot and finish without teleportation. This also passed in the exported PCK with Godot outside the editor.
+
+Intel HD 520, ANGLE, 1152x648. Packaged evasion route sampled 59–60 FPS. Final rendered two-process scenario sampled 32–60 FPS including replay. Short samples only. No manual full playthrough or standalone EXE. Local Windows export templates absent. Review Chapter 01 before further chapter work.

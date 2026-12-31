@@ -1,7 +1,7 @@
 extends "res://tests/responder.gd"
 
 func run() -> void:
-	change_scene_to_file(ProjectSettings.get_setting("application/run/main_scene"))
+	change_scene_to_file("res://scenes/main/facility.tscn")
 	await scene_changed
 	var player := current_scene.get_node("Player")
 	var bot := current_scene.get_node("Sentinel")
