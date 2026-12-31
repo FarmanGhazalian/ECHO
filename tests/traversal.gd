@@ -86,4 +86,12 @@ func run() -> void:
 	key(KEY_R)
 	await ticks(8)
 	check(current_scene.get_node("Player").position.z == 6, "restart")
+	await finish_suite()
+
+func finish_suite() -> void:
+	# Give the audio mixer time to release playing streams after the scene exits.
+	unload_current_scene()
+	await process_frame
+	if DisplayServer.get_name() == "headless":
+		OS.delay_msec(180)
 	quit(int(failed))

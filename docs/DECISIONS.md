@@ -34,3 +34,9 @@ User requested a visible human like the reference. Chose a short-haired adult ma
 Use one ranged security unit with 8 m sight, 3.8 m attack range, 1.05 s locked warning and 1.45 s cooldown. Direct pursuit with world ray checks keeps the encounter inexpensive. The player can evade it. Enemy layer 3 (value 4) is included in weapon mask 5. World-only queries use mask 1. A central cylinder represents the damageable chassis. The player can pass its limbs. R restarts the full prototype after defeat. A 0.18 m camera probe protects doorway framing.
 
 OpenAI image generation created assets/textures/sentinel.png for this project from an original description. No third-party attribution supplied. Applicable OpenAI terms govern use. Geometry, effects and synthesized sounds are project-authored.
+
+## Phase 5 presentation
+
+Use a recorded portrait and two short voice cues to keep the player mobile during the opening. Pause simulation for journal reading. The optional research note adds context while the restored access reader delivers the main clue even if the terminal is missed. Identity mismatch is a mystery, not a confirmed identity change.
+
+Original dialogue and prose for ECHO. OpenAI image generation created assets/textures/varga.png. OpenAI Sound generated assets/audio/varga.wav and echo.wav with separate catalog voices. No separate attribution directions supplied. Applicable service terms govern use. No external runtime service.

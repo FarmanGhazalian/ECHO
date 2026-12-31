@@ -29,6 +29,8 @@ common/auto_focus_strategy=1
 
 [input]
 
+journal={"deadzone": 0.5, "events": [Object(InputEventKey,"physical_keycode":74)]}
+
 aim={"deadzone": 0.5, "events": [Object(InputEventMouseButton,"button_index":2)]}
 fire={"deadzone": 0.5, "events": [Object(InputEventMouseButton,"button_index":1)]}
 reload={"deadzone": 0.5, "events": [Object(InputEventKey,"physical_keycode":70)]}
