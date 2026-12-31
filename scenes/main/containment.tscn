@@ -1,0 +1,78 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://scripts/mission/containment.gd" id="root"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="player"]
+[ext_resource type="PackedScene" path="res://scenes/weapons/armory.tscn" id="gear"]
+[ext_resource type="PackedScene" path="res://scenes/missions/access.tscn" id="gate"]
+[ext_resource type="Resource" path="res://data/missions/containment.tres" id="route"]
+[ext_resource type="Script" path="res://scripts/mission/pressure.gd" id="lock"]
+[ext_resource type="PackedScene" path="res://scenes/components/door.tscn" id="door"]
+[ext_resource type="PackedScene" path="res://scenes/components/terminal.tscn" id="switch"]
+[ext_resource type="PackedScene" path="res://scenes/components/hud.tscn" id="hud"]
+[ext_resource type="PackedScene" path="res://scenes/missions/archive.tscn" id="story"]
+[ext_resource type="Script" path="res://scripts/mission/checkpoint.gd" id="check"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/specimen.tscn" id="warden"]
+[ext_resource type="Script" path="res://scripts/mission/containment_art.gd" id="art"]
+[ext_resource type="Script" path="res://scripts/mission/containment_radio.gd" id="radio"]
+[ext_resource type="Script" path="res://scripts/mission/coolant.gd" id="coolant"]
+[sub_resource type="Environment" id="env"]
+background_mode = 1
+background_color = Color(0.01,0.02,0.04,1)
+ambient_light_source = 2
+ambient_light_color = Color(0.5,0.65,1,1)
+ambient_light_energy = 0.52
+[node name="Containment" type="Node3D"]
+script = ExtResource("root")
+[node name="Player" parent="." instance=ExtResource("player")]
+process_mode = 1
+position = Vector3(0,0.05,14)
+[node name="Loadout" parent="." instance=ExtResource("gear")]
+position = Vector3(0,0,5.8)
+[node name="Access" parent="." instance=ExtResource("gate")]
+script = ExtResource("lock")
+route = ExtResource("route")
+[node name="Bulkhead" parent="Access" instance=ExtResource("door")]
+position = Vector3(0,2,2)
+[node name="Inlet" parent="Access" instance=ExtResource("switch")]
+position = Vector3(-3,1,5)
+[node name="Outlet" parent="Access" instance=ExtResource("switch")]
+position = Vector3(3,1,5)
+[node name="Bed1" parent="Access" instance=ExtResource("switch")]
+position = Vector3(-4,1,-5)
+[node name="Bed2" parent="Access" instance=ExtResource("switch")]
+position = Vector3(0,1,-5)
+[node name="Bed3" parent="Access" instance=ExtResource("switch")]
+position = Vector3(4,1,-5)
+[node name="Stalker" parent="." instance=ExtResource("warden")]
+position = Vector3(0,0,6.1)
+[node name="Matron" parent="." instance=ExtResource("warden")]
+position = Vector3(-1,0,-6.8)
+designation = "MATRON"
+health = 225
+attack_range = 2.25
+detection_range = 9.0
+chase_speed = 3.3
+damage = 40
+charge_time = 1.0
+[node name="Archive" parent="." instance=ExtResource("story")]
+script = ExtResource("radio")
+position = Vector3(7.1,0,7.2)
+[node name="HUD" parent="." instance=ExtResource("hud")]
+[node name="EntryCheckpoint" type="Marker3D" parent="."]
+script = ExtResource("check")
+position = Vector3(0,0.05,14)
+milestones = Array[NodePath]([NodePath("../Loadout/Ammo"),NodePath("../Archive/Terminal")])
+[node name="SectorCheckpoint" type="Marker3D" parent="."]
+script = ExtResource("check")
+position = Vector3(0,0.05,3.6)
+milestones = Array[NodePath]([NodePath("../Access/Power"),NodePath("../Access/Reader")])
+[node name="Coolant" type="Node3D" parent="."]
+process_mode = 1
+position = Vector3(0,0,-1.5)
+script = ExtResource("coolant")
+[node name="Environment" type="WorldEnvironment" parent="."]
+environment = SubResource("env")
+[node name="Key" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.94,-0.37,0)
+light_energy = 0.65
+[node name="Shell" type="StaticBody3D" parent="."]
+script = ExtResource("art")

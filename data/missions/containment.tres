@@ -1,0 +1,13 @@
+[gd_resource type="Resource" format=3]
+[ext_resource type="Script" path="res://scripts/mission/route.gd" id="route"]
+[resource]
+script = ExtResource("route")
+title = "03    /    Containment"
+initial_objective = "Match the inlet and outlet to the pressure chart."
+powered_objective = "Avoid red vents. Isolate the empty bed."
+open_objective = "Enter the communications lift."
+completion_text = "Ward sealed."
+terminal_label = "SEAL"
+terminal_prompt = "Seal pressure circuit"
+door_prompt = "Release lift"
+locked_hint = "Pressure unstable"
