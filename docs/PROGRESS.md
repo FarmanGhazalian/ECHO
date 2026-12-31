@@ -7,10 +7,9 @@ exists in the repository and tests that were actually performed.
 
 -   Overall phase: Phase 0 --- Repository and environment discovery
 -   Current slice: Initial repository audit
--   Status: Not started
+-   Status: Verified audit
 -   Last verified build: Not yet verified
--   Known blockers: Actual repository and Godot environment have not yet
-    been inspected.
+-   Known blockers: No main scene.
 
 ## Slice history
 
@@ -21,8 +20,10 @@ exists in the repository and tests that were actually performed.
 -   Next action: give the documents to the coding agent and ask it to
     perform Phase 0 repository audit.
 
+## Phase 0 audit, 2026-12-31
+
+Verified the baseline and recorded inventory, risks and tests in docs/PROJECT_AUDIT.md. Only audit and progress docs changed. Editor import passed, game launch blocked by missing main scene. FPS unavailable.
+
 ## Next slice
 
-Phase 0 --- inspect repository, Git status, Godot version, renderer,
-existing assets/scenes/scripts, and run baseline if possible. Produce
-`docs/PROJECT_AUDIT.md`.
+Phase 1 facility traversal.
