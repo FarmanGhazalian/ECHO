@@ -67,7 +67,7 @@ func _physics_process(delta: float) -> void:
 	flash.visible = kick > 0.65
 	if weapon:
 		flash.basis = weapon.basis
-		flash.position = weapon.position + weapon.basis * Vector3(0,0,-0.32)
+		flash.position = weapon.position + weapon.basis * Vector3(0,0,-weapon.get("spec").muzzle_distance)
 		weapon.get_node("Slide").position.z = -0.09 + kick * 0.04
 	kick = maxf(0,kick - delta * 7.5)
 

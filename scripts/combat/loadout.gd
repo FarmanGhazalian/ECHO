@@ -59,7 +59,7 @@ func _update_weapon() -> void:
 	camera.fov = 47 if aiming else 58
 	suit.aiming = aiming
 	$HUD/Aim.visible = aiming
-	if aiming and trigger:
+	if aiming and (trigger or (model.spec.automatic and Input.is_action_pressed("fire"))):
 		model.fire(camera)
 	trigger = false
 	$HUD/Aim.text = "×" if model.hit_time > 0 else ("✦" if model.wait > 0.16 else "+")
