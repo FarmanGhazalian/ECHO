@@ -1,0 +1,9 @@
+# PROJECT: ECHO
+
+Open project.godot in Godot 4.8 stable and press F5. The current prototype starts inside the ECHO-9 greybox.
+
+Walk with WASD, hold Shift to sprint and move the mouse to orbit. Esc toggles pause and releases the pointer. R resets the scene even while paused. Camera sensitivity and invert Y are inspector properties on Player/Pivot.
+
+For a manual check, walk through the illuminated opening, sprint to the far wall, orbit against the wall and inspect the corners. Pause, resume and restart. The suit is a rigid placeholder.
+
+From the repository root run the Godot console executable with `--headless --import`, then `--headless --fixed-fps 60 --script tests/traversal.gd`. Omit --headless and --fixed-fps 60 for the rendered mouse test.

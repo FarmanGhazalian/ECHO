@@ -1,0 +1,17 @@
+extends Node3D
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	_set_paused(false)
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("pause_game"):
+		_set_paused(not get_tree().paused)
+	elif event.is_action_pressed("restart"):
+		_set_paused(false)
+		get_tree().reload_current_scene()
+
+func _set_paused(value: bool) -> void:
+	get_tree().paused = value
+	$HUD/Pause.visible = value
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if value else Input.MOUSE_MODE_CAPTURED
