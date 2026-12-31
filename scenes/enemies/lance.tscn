@@ -1,0 +1,15 @@
+[gd_scene format=3]
+[ext_resource type="PackedScene" path="res://scenes/enemies/sentinel.tscn" id="base"]
+[ext_resource type="Script" path="res://scripts/ai/relay_unit.gd" id="body"]
+[node name="Lance" instance=ExtResource("base")]
+designation = "LANCE"
+health = 150
+detection_range = 11.0
+attack_range = 9.8
+charge_time = 1.85
+tracking_seconds = 0.95
+chase_speed = 1.45
+damage = 35
+cooldown = 2.3
+[node name="Chassis" parent="." index="1"]
+script = ExtResource("body")

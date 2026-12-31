@@ -1,0 +1,13 @@
+[gd_resource type="Resource" format=3]
+[ext_resource type="Script" path="res://scripts/mission/route.gd" id="route"]
+[resource]
+script = ExtResource("route")
+title = "04    /    The Signal"
+initial_objective = "Align the west dish with the surface beacon."
+powered_objective = "Cross the bridge to the decoder on the left."
+open_objective = "Follow the reply to the Lower Sector lift."
+completion_text = "Signal received."
+terminal_label = "UPLINK"
+terminal_prompt = "Connect transmitter"
+door_prompt = "Send distress call"
+locked_hint = "No carrier"

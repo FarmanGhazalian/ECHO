@@ -9,6 +9,8 @@ enum State { PATROL, DETECT, CHASE, CHARGE, RECOVER, HIT, DEAD }
 @export var charge_time := 1.05
 @export var cooldown := 1.45
 @export var damage := 25
+@export var radial := false
+@export var tracking_seconds := 0.0
 @export var debug_state := false
 @onready var player := $"../Player"
 @onready var chassis := $Chassis
@@ -66,10 +68,13 @@ func _physics_process(delta: float) -> void:
 			else:
 				velocity = global_position.direction_to(player.global_position) * chase_speed
 		State.CHARGE:
+			if tracking_seconds > 0 and clock > charge_time - tracking_seconds and exposed:
+				lock = target
 			if clock <= 0:
 				chassis.blast()
 				enter(State.RECOVER,cooldown)
-				if exposed and target.distance_to(lock) < 0.84 and clear_path(eye,lock):
+				var connects := gap <= attack_range if radial else target.distance_to(lock) < 0.84 and clear_path(eye,lock)
+				if exposed and connects:
 					player.take_damage(damage)
 	var facing: Vector3 = lock if state == State.CHARGE else player.global_position
 	if state == State.PATROL or (not exposed and state != State.CHARGE):

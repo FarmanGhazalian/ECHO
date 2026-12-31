@@ -4,15 +4,15 @@ extends Node3D
 @export var heavy := false
 var hover := 0.0
 
-var torso := Node3D.new()
+@onready var torso := Node3D.new()
 var legs: Array[Node3D] = []
 var arms: Array[Node3D] = []
-var light := OmniLight3D.new()
-var beam := MeshInstance3D.new()
+@onready var light := OmniLight3D.new()
+@onready var beam := MeshInstance3D.new()
 var phase := 0.0
 var hit := 0.0
 var pulse := 0.0
-var sound := AudioStreamPlayer3D.new()
+@onready var sound := AudioStreamPlayer3D.new()
 var plates := {}
 
 func plate(parent: Node3D, size: Vector3, at: Vector3, tile: Vector2, roll := 0.0) -> void:

@@ -128,3 +128,7 @@ Generated tank panels and a specimen atlas. Added articulated claws, textured ca
 ## Phase 8h • Campaign integration
 
 Added the completed Chapter 02 handoff, ward summary, replay, version 3 slot validation, weapon and creature state, carryover records and puzzle checkpoints. Moved K9 supplies away from the archive and verified pickup with the shotgun equipped. Godot 4.8 import and all 17 headless suites passed, including separate resume processes for each chapter. Rendered ward_campaign and traversal passed. Reviewed the final entrance, Matron and summary frames. Campaign tests use controlled state and positions. The rebuilt Arrival.pck passed a continuous automated New Game run through all three chapter exits with movement and interaction inputs, fixed camera direction and scripted chapter selections. Intel HD 520 ANGLE at 1152×648 sampled 33 FPS around ward entry and 59–60 FPS during the packaged ward route. These are short samples. No manual full playthrough or standalone EXE.
+
+## Phase 8i • The Signal route
+
+Built the two-deck blockout, bearing and pulse puzzles, Pulse discharge and Lance tracking. Headless Godot 4.8 input traversal passed with 80 HP. Controlled tests verified rejection, warning, evasion, damage and AR-6 kills. Moved security chassis allocations to @onready after verbose teardown showed abandoned child nodes on inherited scenes. Verbose traversal, combat and original security reruns passed with clean teardown.
