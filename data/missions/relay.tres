@@ -1,0 +1,15 @@
+[gd_resource type="Resource" format=3]
+[ext_resource type="Script" path="res://scripts/mission/route.gd" id="route"]
+[resource]
+script = ExtResource("route")
+title = "Relay drill"
+terminal_label = "RELAY"
+initial_objective = "Pair the transmitter at the left console."
+powered_objective = "Signal stable. Release the isolation gate."
+open_objective = "Enter the relay bay."
+completion_text = "Drill complete."
+terminal_prompt = "Pair transmitter"
+door_prompt = "Release gate"
+locked_hint = "Transmitter offline"
+opening_seconds = 0.4
+destination = "res://scenes/main/menu.tscn"

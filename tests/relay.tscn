@@ -1,0 +1,123 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://scripts/mission/mission.gd" id="mission"]
+[ext_resource type="Resource" path="res://data/missions/relay.tres" id="route"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="player"]
+[ext_resource type="PackedScene" path="res://scenes/weapons/loadout.tscn" id="gear"]
+[ext_resource type="PackedScene" path="res://scenes/missions/access.tscn" id="gate"]
+[ext_resource type="Script" path="res://scripts/mission/checkpoint.gd" id="checkpoint"]
+[ext_resource type="Script" path="res://scripts/mission/enemy_spawn.gd" id="spawn"]
+[ext_resource type="Texture2D" path="res://assets/textures/sector.png" id="atlas"]
+[ext_resource type="Shader" path="res://assets/textures/surface.gdshader" id="shader"]
+[sub_resource type="ShaderMaterial" id="steel"]
+shader = ExtResource("shader")
+shader_parameter/atlas = ExtResource("atlas")
+shader_parameter/tile = Vector2(0,0)
+shader_parameter/repeats = Vector2(3,3)
+shader_parameter/brightness = 0.7
+[sub_resource type="ShaderMaterial" id="hatch"]
+shader = ExtResource("shader")
+shader_parameter/atlas = ExtResource("atlas")
+shader_parameter/tile = Vector2(0,1)
+shader_parameter/repeats = Vector2(1,1)
+shader_parameter/brightness = 1.5
+[sub_resource type="ShaderMaterial" id="wall"]
+shader = ExtResource("shader")
+shader_parameter/atlas = ExtResource("atlas")
+shader_parameter/tile = Vector2(1,0)
+shader_parameter/repeats = Vector2(1,1)
+shader_parameter/brightness = 1.1
+[sub_resource type="Environment" id="env"]
+background_mode = 1
+background_color = Color(0.03,0.06,0.1,1)
+ambient_light_source = 2
+ambient_light_color = Color(0.5,0.75,1,1)
+ambient_light_energy = 0.55
+[sub_resource type="BoxShape3D" id="Deck"]
+size = Vector3(12,0.2,14)
+[sub_resource type="BoxMesh" id="DeckMesh"]
+size = Vector3(12,0.2,14)
+material = SubResource("steel")
+[sub_resource type="BoxShape3D" id="Side"]
+size = Vector3(0.25,4,14)
+[sub_resource type="BoxMesh" id="SideMesh"]
+size = Vector3(0.25,4,14)
+material = SubResource("steel")
+[sub_resource type="BoxShape3D" id="End"]
+size = Vector3(12,4,0.25)
+[sub_resource type="BoxMesh" id="EndMesh"]
+size = Vector3(12,4,0.25)
+material = SubResource("steel")
+[sub_resource type="BoxMesh" id="stand"]
+size = Vector3(0.59,0.79,0.42)
+material = SubResource("steel")
+[node name="Relay" type="Node3D"]
+script = ExtResource("mission")
+[node name="WeaponStand" type="MeshInstance3D" parent="."]
+mesh = SubResource("stand")
+position = Vector3(1.25,0.395,3)
+[node name="SupplyStand" type="MeshInstance3D" parent="."]
+mesh = SubResource("stand")
+position = Vector3(3.5,0.22,4)
+scale = Vector3(1,0.56,1)
+[node name="Player" parent="." instance=ExtResource("player")]
+position = Vector3(0,0.05,5.5)
+[node name="Loadout" parent="." instance=ExtResource("gear")]
+[node name="Access" parent="." instance=ExtResource("gate")]
+position = Vector3(0,0,5)
+route = ExtResource("route")
+door_material = SubResource("hatch")
+wall_material = SubResource("wall")
+[node name="EnemySpawn" type="Marker3D" parent="."]
+position = Vector3(4.5,0,-1.7)
+script = ExtResource("spawn")
+detection_range = 3.0
+[node name="Checkpoint" type="Marker3D" parent="."]
+position = Vector3(-2.8,0.05,-1.5)
+script = ExtResource("checkpoint")
+milestones = Array[NodePath]([NodePath("../Access/Power")])
+[node name="Environment" type="WorldEnvironment" parent="."]
+environment = SubResource("env")
+[node name="Key" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.98,-0.4,0)
+[node name="Beacon" type="OmniLight3D" parent="."]
+position = Vector3(-3,2.4,-2.5)
+light_color = Color(0.12,0.68,1,1)
+omni_range = 5.0
+light_energy = 4.0
+[node name="Shell" type="StaticBody3D" parent="."]
+[node name="Deck0" type="MeshInstance3D" parent="Shell"]
+position = Vector3(0,-0.1,0)
+mesh = SubResource("DeckMesh")
+[node name="DeckShape0" type="CollisionShape3D" parent="Shell"]
+position = Vector3(0,-0.1,0)
+shape = SubResource("Deck")
+[node name="Deck1" type="MeshInstance3D" parent="Shell"]
+position = Vector3(0,4.1,0)
+mesh = SubResource("DeckMesh")
+[node name="DeckShape1" type="CollisionShape3D" parent="Shell"]
+position = Vector3(0,4.1,0)
+shape = SubResource("Deck")
+[node name="Side0" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-6,2,0)
+mesh = SubResource("SideMesh")
+[node name="SideShape0" type="CollisionShape3D" parent="Shell"]
+position = Vector3(-6,2,0)
+shape = SubResource("Side")
+[node name="Side1" type="MeshInstance3D" parent="Shell"]
+position = Vector3(6,2,0)
+mesh = SubResource("SideMesh")
+[node name="SideShape1" type="CollisionShape3D" parent="Shell"]
+position = Vector3(6,2,0)
+shape = SubResource("Side")
+[node name="End0" type="MeshInstance3D" parent="Shell"]
+position = Vector3(0,2,-7)
+mesh = SubResource("EndMesh")
+[node name="EndShape0" type="CollisionShape3D" parent="Shell"]
+position = Vector3(0,2,-7)
+shape = SubResource("End")
+[node name="End1" type="MeshInstance3D" parent="Shell"]
+position = Vector3(0,2,7)
+mesh = SubResource("EndMesh")
+[node name="EndShape1" type="CollisionShape3D" parent="Shell"]
+position = Vector3(0,2,7)
+shape = SubResource("End")

@@ -1,35 +1,21 @@
 [gd_scene format=3]
-[ext_resource type="PackedScene" path="res://scenes/weapons/pistol.tscn" id="1"]
-[ext_resource type="Script" path="res://scripts/interaction/point.gd" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/components/ammo.tscn" id="ammo"]
+[ext_resource type="PackedScene" path="res://scenes/components/pickup.tscn" id="pickup"]
 [ext_resource type="Script" path="res://scripts/combat/loadout.gd" id="3"]
 [ext_resource type="Script" path="res://scripts/combat/target.gd" id="target"]
-[sub_resource type="SphereShape3D" id="range"]
-radius = 1.6
+[ext_resource type="Shader" path="res://assets/textures/range.gdshader" id="rings"]
 [sub_resource type="BoxShape3D" id="shape"]
 size = Vector3(1,1.5,0.2)
-[sub_resource type="StandardMaterial3D" id="paint"]
-albedo_color = Color(0.92,0.24,0.06,1)
+[sub_resource type="ShaderMaterial" id="paint"]
+shader = ExtResource("rings")
 [sub_resource type="BoxMesh" id="plate"]
 size = Vector3(1,1.5,0.2)
 material = SubResource("paint")
 [node name="Loadout" type="Node3D"]
 process_mode = 1
 script = ExtResource("3")
-[node name="Pickup" type="Area3D" parent="."]
+[node name="Pickup" parent="." instance=ExtResource("pickup")]
 position = Vector3(1.25,1,3)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("2")
-prompt = "Equip K9 pistol"
-[node name="Range" type="CollisionShape3D" parent="Pickup"]
-shape = SubResource("range")
-[node name="Model" parent="Pickup" instance=ExtResource("1")]
-rotation = Vector3(0,1.57,0)
-[node name="Tag" type="Label3D" parent="Pickup"]
-position = Vector3(0,0.31,0)
-billboard = 1
-text = "K9   /   PISTOL"
-modulate = Color(0.4,1,1,1)
 [node name="HUD" type="CanvasLayer" parent="."]
 [node name="Status" type="Label" parent="HUD"]
 anchor_left = 1.0
@@ -51,22 +37,11 @@ shape = SubResource("shape")
 [node name="Plate" type="MeshInstance3D" parent="Target"]
 mesh = SubResource("plate")
 [node name="Readout" type="Label3D" parent="Target"]
-position = Vector3(0,0.98,0.14)
+position = Vector3(0,0.63,0.14)
+font_size = 22
 text = "RANGE   /   100"
-[node name="Ammo" type="Area3D" parent="."]
+[node name="Ammo" parent="." instance=ExtResource("ammo")]
 position = Vector3(3.5,0.55,4)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("2")
-prompt = "Take 8 rounds"
-[node name="Range" type="CollisionShape3D" parent="Ammo"]
-shape = SubResource("range")
-[node name="Box" type="MeshInstance3D" parent="Ammo"]
-mesh = SubResource("plate")
-scale = Vector3(0.45,0.15,1)
-[node name="Tag" type="Label3D" parent="Ammo"]
-position = Vector3(0,0.32,0)
-text = "K9   /   AMMO"
 [node name="Aim" type="Label" parent="HUD"]
 visible = false
 anchor_right = 1.0

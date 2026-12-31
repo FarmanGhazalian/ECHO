@@ -15,7 +15,6 @@ func _draw() -> void:
 	draw_string(font, base, "+", HORIZONTAL_ALIGNMENT_LEFT, -1, 19, ICE)
 	draw_rect(Rect2(base + Vector2(23,-9), Vector2(134,7)), Color("374452"))
 	draw_rect(Rect2(base + Vector2(23,-9), Vector2(1.34 * player.health,7)), ICE)
-	draw_string(font, Vector2(54,38), "Main Objective", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, GOLD)
 	draw_polyline(PackedVector2Array([Vector2(31,27),Vector2(42,38),Vector2(31,49),Vector2(20,38),Vector2(31,27)]), GOLD, 2, true)
 	draw_circle(Vector2(31,38),3,GOLD)
 	var center := Vector2(size.x - 76,76)
