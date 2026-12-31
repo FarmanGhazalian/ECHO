@@ -5,7 +5,7 @@ exists in the repository and tests that were actually performed.
 
 ## Current status
 
-- Phase 8 through Chapter 05. Arrival, The Facility, Containment, The Signal and The Lower Sector are playable in the local Windows pack. Chapter 06 remains pending.
+- Phase 8 through Chapter 06. Arrival, The Facility, Containment, The Signal, The Lower Sector and Lost Memories are playable in the local Windows pack. Chapter 07 remains pending.
 - Verified in Godot 4.8 standalone with automated inputs. Manual review pending.
 
 ## Slice history
@@ -148,3 +148,15 @@ Built the vault, articulated Choir, Ripper and Spitter, refill station, two reco
 ## Phase 8m • Lower Sector campaign and verification
 
 Added version 5 checkpoints, continuation from The Signal, phase retry, results and replay. All 23 headless regression suites and the additional isolated guard suite passed. All five chapter resume checks passed in separate processes. Rendered Chapter 05 save, recovery and results tests passed using controlled positions and direct damage. Reviewed the completion frame. Rebuilt Arrival.pck and completed Chapters 01–05 from New Game using automated movement, scripted camera aim, gunfire, interaction and menu inputs with an isolated save. Packaged Chapter 05 sampled 51–60 FPS during combat after a 39 FPS transition. A separate replay transition sampled 5 FPS during concurrent tests. These are short samples. Manual end-to-end playtesting and sustained profiling remain pending.
+
+## Phase 8n • Memory archive greybox
+
+Built the Chapter 06 route, chronology stations, false-memory review, Flicker drone and Custodian. A first automated traversal exposed a physical arrow key mismatch. After correcting input handling, the Godot 4.8 headless route reached the lift at 100 HP. Separate controlled combat verified drone pulse, shield timing, locked damage and rifle kills. Campaign integration pending.
+
+## Phase 8o • Projections, dialogue and campaign
+
+Added the projection gallery, captioned flashbacks, two voiced recordings, flight log, transfer report, Chapter 05 handoff and version 6 recovery. Listened to both recordings. Render review caught swapped projection images. Separated station order from atlas rows and added checks for all three. Inspected corrected playback and summary frames. Rendered automated traversal passed at 100 HP. A separate two-process test using repositioning and direct damage passed pause, puzzle rejection, death retry, cross-chapter records, weapon carryover, restoration, results and replay. An earlier replay transition sampled 21 FPS on Intel HD 520 ANGLE.
+
+## Phase 8p • Lost Memories verification
+
+All 27 Godot 4.8 headless suites and six fresh-process resume checks passed. Rebuilt Arrival.pck. The first packaged run missed Chapter 02’s west relay during concurrent testing and failed despite a zero process exit code. The isolated rerun passed every milestone from New Game through the saved Chapter 06 completion with scripted inputs and camera aim. Intel HD 520 ANGLE sampled 57–60 FPS in the packaged archive after a 46 FPS transition. Short samples only. Manual end-to-end playtesting and sustained profiling remain pending. The local launcher requires installed Godot.

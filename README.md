@@ -38,6 +38,16 @@ After the Choir falls, extract the voice at the left terminal, use the central r
 
 Run Godot with `--headless --fixed-fps 60 --script tests/lower_route.gd`. Repeat with lower_combat.gd, lower_guards.gd and lower_campaign.gd. Run lower_campaign.gd again with `-- resume` to check recovery in a new process.
 
+## Chapter 06 • Lost Memories
+
+Choose **Chapter 06 • Lost Memories** on the Lower Sector completion screen. Continue opens that screen for a completed Chapter 05 save. Your weapons and earlier journal entries carry over. For a preview without campaign saves, open `scenes/main/memory.tscn` and press F6.
+
+Check the east flight log, then approach the three projections. Press E to inspect a memory and E again to bind it in chronological order. Esc closes playback. The game saves each confirmed memory. Combat pauses during playback. At the left verification console, use the left and right arrows to compare memories and E to reject the one that conflicts with dispatch. Use the central reader and walk through the lift.
+
+Run clear of the Flicker’s turquoise ring. The Custodian blocks shots while its shield is lit. Once the shield drops, sidestep its locked beam and return fire.
+
+Run Godot with `--headless --fixed-fps 60 --script tests/memory_route.gd`. Repeat with memory_combat.gd and memory_campaign.gd. Run memory_campaign.gd again with `-- resume` for fresh-process recovery.
+
 ## Basic controls
 
 Walk with WASD, hold Shift to sprint and move the mouse to orbit. Esc toggles pause and releases the pointer. R retries the latest checkpoint. Camera sensitivity and invert Y are inspector properties on Player/Pivot.

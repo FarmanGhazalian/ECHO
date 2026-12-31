@@ -42,7 +42,7 @@ func _draw() -> void:
 	if scout and (not bot or not bot.exposed or scout.state == scout.State.CHARGE):
 		bot = scout
 	var creature := false
-	for path in ["../../Stalker","../../Matron","../../Pulse","../../Lance"]:
+	for path in ["../../Stalker","../../Matron","../../Pulse","../../Lance","../../Flicker","../../Custodian"]:
 		var unit := get_node_or_null(path)
 		if unit and (unit.exposed or unit.health == 0) and (not bot or unit.state == unit.State.CHARGE):
 			bot = unit
@@ -57,9 +57,9 @@ func _draw() -> void:
 		elif bot.state == bot.State.CHARGE:
 			title = bot.designation + "    /    MOVE TO EVADE"
 			if bot.radial:
-				title = "PULSE    /    EXIT THE RING"
+				title = bot.designation + "    /    EXIT RING"
 			elif bot.tracking_seconds > 0 and bot.clock > bot.charge_time - bot.tracking_seconds:
-				title = "LANCE    /    TRACKING"
+				title = "CUSTODIAN    /    SHIELDED" if bot.designation == "CUSTODIAN" else "LANCE    /    TRACKING"
 		draw_rect(Rect2(pos - Vector2(10,22),Vector2(276,43)), INK)
 		draw_string(font,pos,title,HORIZONTAL_ALIGNMENT_CENTER,256,17,Color("ff8064"))
 		draw_rect(Rect2(pos + Vector2(0,8),Vector2(256.0 * bot.health / bot.max_health,5)),Color("ff4336"))

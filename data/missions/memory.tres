@@ -1,0 +1,13 @@
+[gd_resource type="Resource" format=3]
+[ext_resource type="Script" path="res://scripts/mission/route.gd" id="route"]
+[resource]
+script = ExtResource("route")
+title = "06    /    Lost Memories"
+initial_objective = "Inspect the three projections. Bind the earliest first."
+powered_objective = "Use the reader to enter the Core."
+open_objective = "Enter the Core lift."
+completion_text = "Identity restored."
+terminal_label = "VERIFY"
+terminal_prompt = "Identify the implanted memory"
+door_prompt = "Release the Core lift"
+locked_hint = "Verify your memories first"

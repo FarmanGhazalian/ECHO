@@ -1,0 +1,17 @@
+[gd_scene format=3]
+[ext_resource type="PackedScene" path="res://scenes/enemies/sentinel.tscn" id="base"]
+[ext_resource type="Script" path="res://scripts/ai/projection.gd" id="body"]
+[ext_resource type="Script" path="res://scripts/ai/custodian.gd" id="shield"]
+[node name="Custodian" instance=ExtResource("base")]
+script = ExtResource("shield")
+designation = "CUSTODIAN"
+health = 120
+detection_range = 9.0
+attack_range = 7.6
+charge_time = 1.85
+tracking_seconds = 0.95
+chase_speed = 1.45
+damage = 22
+cooldown = 2.3
+[node name="Chassis" parent="." index="1"]
+script = ExtResource("body")

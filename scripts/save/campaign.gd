@@ -8,6 +8,8 @@ const SIGNAL_ROOF := "res://scenes/main/signal.tscn"
 const Transmission = preload("res://scripts/save/signal_slot.gd")
 const LOWER := "res://scenes/main/lower.tscn"
 const Lower = preload("res://scripts/save/lower_slot.gd")
+const MEMORY := "res://scenes/main/memory.tscn"
+const Memory = preload("res://scripts/save/memory_slot.gd")
 const MENU := "res://scenes/main/menu.tscn"
 const K9 = preload("res://data/weapons/k9.tres")
 static var DEFAULTS := {"version":1, "hp":100, "k9":false, "rounds":K9.capacity, "reserve":K9.starting_reserve,
@@ -30,6 +32,8 @@ static func read_slot(file_name: String) -> Dictionary:
 	if parsed.parse(FileAccess.get_file_as_string(file_name)) != OK or not parsed.data is Dictionary:
 		return {}
 	var data: Dictionary = parsed.data
+	if data.get("version") == 6:
+		return Memory.validate(data)
 	if data.get("version") == 5:
 		return Lower.validate(data)
 	if data.get("version") == 4:
@@ -95,6 +99,8 @@ static func save(data: Dictionary) -> bool:
 	return DirAccess.rename_absolute(tmp,path) == OK
 
 static func capture(level: Node, complete := false) -> Dictionary:
+	if level.has_node("Access/Recall"):
+		return Memory.capture(level,checkpoint,complete)
 	if level.has_node("Choir"):
 		return Lower.capture(level,checkpoint,complete)
 	if level.has_node("Access/Decoder"):
@@ -117,6 +123,9 @@ static func capture(level: Node, complete := false) -> Dictionary:
 	return data
 
 static func restore(level: Node, data: Dictionary) -> void:
+	if data.version == 6:
+		Memory.restore(level,data)
+		return
 	if data.version == 5:
 		Lower.restore(level,data)
 		return
