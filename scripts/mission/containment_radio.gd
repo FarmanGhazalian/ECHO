@@ -19,16 +19,23 @@ func show_page(step: int) -> void:
 		elif entries[index] == Gallery.REPORT:
 			page.get_node("Title").text = "02   /   One light"
 
+const NURSE := "02:51   /   Night nurse\n\nI turned off the intercom. Bed one kept singing the lullaby. Then bed two joined in. Same breath, same little cough in the middle.\n\nI checked the tape. The cough was mine."
+const ISOLATION := "03:31   /   Isolation report\n\nBed 03 was decommissioned six years ago. Its microphone is still active.\n\nThe last call was routed through Communications. Someone on the surface picked up."
+
 func _ready() -> void:
+	_configure()
+	super._ready()
+
+func _configure() -> void:
 	opening = preload("res://assets/audio/ward.wav")
 	reply = preload("res://assets/audio/bed.wav")
 	log_title = "Borrowed voices"
 	audit_title = "The empty bed"
-	log_text = "02:51   /   Night nurse\n\nI turned off the intercom. Bed one kept singing the lullaby. Then bed two joined in. Same breath, same little cough in the middle.\n\nI checked the tape. The cough was mine."
-	audit_text = "03:31   /   Isolation report\n\nBed 03 was decommissioned six years ago. Its microphone is still active.\n\nThe last call was routed through Communications. Someone on the surface picked up."
+	log_text = NURSE
+	audit_text = ISOLATION
 	hint = "Read the nurse’s report on the right wall or seal the pressure circuit."
 	$Screen/Sign.text = "ARCHIVE   /   03\n\nNIGHT NURSE\n02:51"
-	super._ready()
+
 
 func _subtitle(t: float) -> void:
 	var line: Label = radio.get_node("Line")

@@ -67,7 +67,7 @@ func _home() -> void:
 	_label("P  R  O  J  E  C  T",17,CYAN)
 	_label("E C H O",82)
 	var chapter: int = slot.get("chapter",1)
-	_label(["01     A R R I V A L","02     THE FACILITY","03     CONTAINMENT"][chapter-1],17,GOLD)
+	_label(["01     A R R I V A L","02     THE FACILITY","03     CONTAINMENT","04     THE SIGNAL"][chapter-1],17,GOLD)
 	_label(Campaign.notice,15,GOLD)
 	var resume := _button("Continue",_continue,not slot.is_empty())
 	resume.disabled = slot.is_empty()
@@ -87,7 +87,7 @@ func _controls() -> void:
 func _credits() -> void:
 	_clear()
 	_label("PROJECT   ECHO",34)
-	_label("ARRIVAL   /   FACILITY   /   CONTAINMENT",16,CYAN)
+	_label("CHAPTERS   01 – 04",16,CYAN)
 	_label("Built with Godot 4.8\n\nOriginal environments and characters\ncreated for PROJECT ECHO.\n\nArtwork and textures   /   OpenAI\nDialogue voices   /   OpenAI Sound",18)
 	_button("Back",_home,true)
 
@@ -120,7 +120,7 @@ func _launch(data: Dictionary) -> void:
 	Campaign.active = true
 	Campaign.checkpoint = data
 	get_tree().paused = false
-	get_tree().change_scene_to_file([Campaign.FACILITY,Campaign.GALLERY,Campaign.CONTAINMENT][data.version-1])
+	get_tree().change_scene_to_file([Campaign.FACILITY,Campaign.GALLERY,Campaign.CONTAINMENT,Campaign.SIGNAL_ROOF][data.version-1])
 
 func _gallery() -> void:
 	var last := Campaign.checkpoint
@@ -128,6 +128,9 @@ func _gallery() -> void:
 
 func _ward() -> void:
 	_advance(Campaign.Ward.start(Campaign.checkpoint))
+
+func _signal_roof() -> void:
+	_advance(Campaign.Transmission.start(Campaign.checkpoint))
 
 func _advance(data: Dictionary) -> void:
 	var last := Campaign.checkpoint
@@ -141,6 +144,19 @@ func _advance(data: Dictionary) -> void:
 func _results() -> void:
 	_clear()
 	var data := Campaign.checkpoint
+	if data.version == 4:
+		$Art.texture = preload("res://assets/textures/signal.png")
+		_label("04    /    THE SIGNAL",18,CYAN)
+		_label("Mission complete",39)
+		_label("SURFACE LINK    •    RESTORED",16,GOLD)
+		_label("Evidence recovered      %d / 2" % (1 + int(data.log)),20)
+		_label("Security units disabled      %d / 2" % (int(data.pulse == 0) + int(data.lance == 0)),20)
+		_label("“That’s your voice, answering.”",20,CYAN)
+		_label("05     THE LOWER SECTOR     /     Coming soon",16)
+		_label(failure,15,GOLD)
+		_button("Main Menu",_return_home,true)
+		_button("Replay Chapter 04",_signal_roof)
+		return
 	if data.version == 3:
 		$Art.texture = preload("res://assets/textures/ward.png")
 		_label("03    /    CONTAINMENT",18,CYAN)
@@ -149,9 +165,9 @@ func _results() -> void:
 		_label("Evidence recovered      %d / 2" % (1 + int(data.log)),20)
 		_label("Specimens killed      %d / 2" % (int(data.stalker == 0) + int(data.matron == 0)),20)
 		_label("“Who taught them your name?”",20,CYAN)
-		_label("04     THE SIGNAL     /     Coming soon",16)
 		_label(failure,15,GOLD)
-		_button("Main Menu",_return_home,true)
+		_button("Chapter 04   •   The Signal",_signal_roof,true)
+		_button("Main Menu",_return_home)
 		_button("Replay Chapter 03",_ward)
 		return
 	if data.version == 2:

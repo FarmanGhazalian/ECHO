@@ -10,9 +10,25 @@ var decoding := false
 var error_time := 0.0
 var resumed := false
 @onready var screen := $ReceiverUI/Receiver
+var tones: Array[AudioStreamWAV] = []
+var keyer := AudioStreamPlayer.new()
+
+func _tone(duration: float) -> AudioStreamWAV:
+	var clip := AudioStreamWAV.new()
+	clip.mix_rate = 22050
+	var samples := PackedByteArray()
+	for i in int(duration*clip.mix_rate):
+		var t := float(i)/clip.mix_rate
+		var envelope := clampf(minf(t,duration-t)*130.0,0,1)
+		samples.append(int(sin(TAU*740*t)*envelope*34) & 255)
+	clip.data = samples
+	return clip
 
 func _ready() -> void:
 	super._ready()
+	tones.assign([_tone(0.09),_tone(0.27)])
+	keyer.process_mode = Node.PROCESS_MODE_ALWAYS
+	add_child(keyer)
 	power.position = Vector3(3,1,4)
 	$Panel.position = Vector3(3,1,2.64)
 	$Bearing.used.connect(_rotate)
@@ -110,6 +126,8 @@ func handle_decoder(event: InputEvent) -> void:
 	if code not in [KEY_LEFT,KEY_RIGHT]:
 		return
 	var mark := "." if code == KEY_LEFT else "-"
+	keyer.stream = tones[0 if mark == "." else 1]
+	keyer.play()
 	var wrong := not INCOMING.reverse().begins_with(reply+mark)
 	reply = "" if wrong else reply+mark
 	_update_screen(wrong)
