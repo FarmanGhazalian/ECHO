@@ -1,4 +1,5 @@
 [gd_scene format=3]
+[ext_resource type="PackedScene" path="res://scenes/enemies/sentinel.tscn" id="bot"]
 [ext_resource type="Script" path="res://scripts/instruments.gd" id="hud"]
 [ext_resource type="Script" path="res://scripts/facility_art.gd" id="art"]
 [ext_resource type="PackedScene" path="res://scenes/weapons/loadout.tscn" id="4"]
@@ -278,6 +279,8 @@ mesh = SubResource("m50")
 position = Vector3(0,3.45,0.27)
 text = "ECHO   /   09"
 font_size = 85
+[node name="Sentinel" parent="." instance=ExtResource("bot")]
+position = Vector3(-2.4,0,-5.7)
 [node name="Art" type="Node3D" parent="."]
 script = ExtResource("art")
 [node name="HUD" type="CanvasLayer" parent="."]

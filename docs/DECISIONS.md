@@ -28,3 +28,9 @@ assets/textures/sector.png generated for ECHO with OpenAI image generation using
 ## Articulated responder
 
 User requested a visible human like the reference. Chose a short-haired adult male appearance without changing story identity. Replaced the project-authored placeholder with shaped mesh sections, speed-based stride and two-link limb solvers using native Godot. This avoids adding a rig importer or third-party character dependency. The trade-off is less natural joint deformation than skinned animation. OpenAI image generation produced assets/textures/responder.png for the project from an original description. No separate third-party attribution supplied. Applicable OpenAI terms govern use. Reused sector.png for the back plate.
+
+## S-09 encounter
+
+Use one ranged security unit with 8 m sight, 3.8 m attack range, 1.05 s locked warning and 1.45 s cooldown. Direct pursuit with world ray checks keeps the encounter inexpensive. The player can evade it. Enemy layer 3 (value 4) is included in weapon mask 5. World-only queries use mask 1. A central cylinder represents the damageable chassis. The player can pass its limbs. R restarts the full prototype after defeat. A 0.18 m camera probe protects doorway framing.
+
+OpenAI image generation created assets/textures/sentinel.png for this project from an original description. No third-party attribution supplied. Applicable OpenAI terms govern use. Geometry, effects and synthesized sounds are project-authored.

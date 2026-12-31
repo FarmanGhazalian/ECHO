@@ -7,6 +7,7 @@ extends CharacterBody3D
 @onready var suit: Node3D = $Suit
 
 func _physics_process(delta: float) -> void:
+	hurt = maxf(0,hurt - delta)
 	var axis := Input.get_vector("left", "right", "forward", "back")
 	var direction := pivot.basis * Vector3(axis.x, 0, axis.y)
 	var speed := sprint_speed if Input.is_action_pressed("sprint") else walk_speed
@@ -20,3 +21,14 @@ func _physics_process(delta: float) -> void:
 		suit.rotation.y = lerp_angle(suit.rotation.y, atan2(-direction.x, -direction.z), 1.0 - exp(-14.0 * delta))
 
 var health := 100
+
+signal defeated
+var hurt := 0.0
+
+func take_damage(amount: int) -> void:
+	if health <= 0:
+		return
+	health = maxi(0,health - amount)
+	hurt = 0.34
+	if health == 0:
+		defeated.emit()
