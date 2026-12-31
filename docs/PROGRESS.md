@@ -5,7 +5,7 @@ exists in the repository and tests that were actually performed.
 
 ## Current status
 
-- Phase 7 complete. Arrival remains the packaged chapter. Relay is an editor test mission.
+- Phase 8 through Chapter 02. Arrival and The Facility are playable in the local Windows pack. Chapter 03 remains pending.
 - Verified in Godot 4.8 standalone with automated inputs. Manual review pending.
 
 ## Slice history
@@ -104,3 +104,7 @@ Added the gallery, shared HUD, two security variants, cell and relay puzzles. Fi
 ## Phase 8b • Observation gallery and story
 
 Added the accelerator vista, lab lighting, order clue, voiced Varga and ECHO transmissions, subtitles and two journal records. Listened to both clips. Inspected rendered gameplay and lowered relay signs to clear the threat alert. Godot import, gallery_story, gallery_combat, gallery and original story headless suites passed. The story test forces voice completion to check queued playback.
+
+## Phase 8c • Campaign handoff and persistence
+
+Arrival completion now unlocks The Facility. Version 2 retains prior evidence, supplies, enemy health, cell, relay progress, lift and results. Added Continue, defeat retry and replay coverage. All 13 Godot 4.8 headless suites passed, including separate processes for both campaigns. Rendered gallery, lab and results inspected. The first real-time navigation replay missed the cell when the camera rotated. A straight run passed and the navigation fixture now ignores outside mouse movement. Packaged smoke test started New Game, evaded security and walked both routes to saved completion without teleportation. The combat, journal and two-process save scenarios separately use controlled positions and state. Intel HD 520 ANGLE, 1152×648, short packaged samples 50–60 FPS, separate rendered campaign test reached 26 FPS during replay. No manual full playthrough or standalone EXE. The installed Godot runtime runs the refreshed Arrival.pck.

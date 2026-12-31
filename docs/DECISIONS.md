@@ -50,3 +50,9 @@ OpenAI image generation produced assets/textures/arrival.png from an original br
 ## Phase 7 • Mission reuse
 
 Use Godot Resources for authored route and K9 tuning. Keep gameplay state per instance so a retry cannot mutate shared defaults. Place spawns and safe return points with scene markers. One terminal-to-gate sequence covers both current rooms. Keep Arrival persistence and summary in its session subclass to preserve the existing slot format. Relay exercises the common flow with in-memory retries and stays outside the Windows pack. No new assets or dependencies.
+
+## Phase 8 • The Facility
+
+Keep reading version 1 Arrival saves. Advancing from the summary creates a version 2 checkpoint with the optional Arrival discovery, both enemy health values, cell status and relay progress. Record lift unlock separately from a disabled reader. The reader is also disabled while the sequence is incomplete. Issue full health and a loaded K9 at entry so an unarmed Arrival escape remains viable. Keep the creature encounter for Containment.
+
+Reuse the security controller with a hovering KITE body and an armoured Warden. The distant accelerator is a static image framed by 3D structures to keep the gallery inexpensive. Original PROJECT ECHO art generated with OpenAI image generation (`assets/textures/gallery.png`). OpenAI Sound continued the original Varga and ECHO recordings for `assets/audio/lights.wav` and `promise.wav`. Original dialogue and records. Use governed by applicable service terms. No separate attribution directions supplied. Assets run locally.

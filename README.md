@@ -2,6 +2,12 @@
 
 Open project.godot in Godot 4.8 stable and press F5. Select New Game for Chapter 01, Arrival. Continue resumes a saved checkpoint or shows your completed chapter summary.
 
+Choose **Chapter 02 • The Facility** on the Arrival summary. Existing completed Arrival saves work through Continue. Advancing replaces the active checkpoint with a fresh K9 loadout and full health. Your collected Arrival records remain in the journal.
+
+Explore both bays, fit the cell at the bulkhead, and follow the lab wall clue to pulse the numbered stations with E. Use the reader and walk into the containment lift. R restores the latest milestone, including partial relay progress. To preview the room without campaign saves or results, open `scenes/main/gallery.tscn` and press F6.
+
+For Chapter 02 checks use `--headless --fixed-fps 60 --script tests/gallery.gd`. Repeat with gallery_combat.gd, gallery_story.gd and gallery_campaign.gd. Run gallery_campaign.gd a second time with `-- resume` appended to verify a fresh process picking up a partial lock.
+
 Walk with WASD, hold Shift to sprint and move the mouse to orbit. Esc toggles pause and releases the pointer. R retries the latest checkpoint. Camera sensitivity and invert Y are inspector properties on Player/Pivot.
 
 For a manual check, walk through the illuminated opening, sprint to the far wall, orbit against the wall and inspect the corners. Pause, resume and restart. Check the animated responder and camera near the doorway.

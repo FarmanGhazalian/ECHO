@@ -17,6 +17,7 @@ const AUDIT := "03:28   /   Security door 09\n\nBadge presented     •     Resp
 @onready var journal := $Display/Journal
 @onready var page := $Display/Journal/Page
 var entries: Array[String] = []
+var previous_count := 0
 var index := 0
 var pending := false
 
@@ -52,7 +53,7 @@ func _subtitle(t: float) -> void:
 func _process(_delta: float) -> void:
 	if voice.playing:
 		_subtitle(voice.get_playback_position())
-	$Display/Hint.text = "[E]   " + terminal.prompt if terminal.available() else "[J]   Evidence     %d / 2" % entries.size()
+	$Display/Hint.text = "[E]   " + terminal.prompt if terminal.available() else "[J]   Evidence     %d / 2" % (entries.size() - previous_count)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("interact") and terminal.available():
@@ -94,6 +95,8 @@ func show_page(step: int) -> void:
 	index = posmod(index + step,count)
 	page.get_node("Header").text = "EVIDENCE    /    %02d OF %02d     •     ECHO-9" % [index+1,count]
 	page.get_node("Title").text = log_title if entries[index] == log_text else audit_title
+	if index < previous_count:
+		page.get_node("Title").text = "01   /   The knock" if entries[index] == LOG else "01   /   Eleven minutes"
 	page.get_node("Body").text = entries[index]
 
 func restore_records(found_log: bool, powered: bool) -> void:

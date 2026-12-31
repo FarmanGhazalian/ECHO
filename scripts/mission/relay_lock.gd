@@ -4,6 +4,7 @@ signal sequence_changed
 const ORDER := [2, 1, 3]
 var step := 0
 var error_time := 0.0
+var restored := false
 @onready var relays := [$Relay1, $Relay2, $Relay3]
 
 func _ready() -> void:
@@ -25,9 +26,15 @@ func _take_cell() -> void:
 	$Cell.hide()
 	objective.text = "Install the cell at the socket by the bulkhead."
 
+func restore_lock(collected: bool, powered: bool, count: int) -> void:
+	if collected:
+		$Cell.used.emit()
+	step = count
+	restored = powered
+
 func _restore() -> void:
 	super._restore()
-	$Bulkhead.open(route.opening_seconds)
+	$Bulkhead.open(0.0 if restored else route.opening_seconds)
 	_show_order()
 
 func _show_order() -> void:
