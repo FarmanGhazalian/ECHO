@@ -36,6 +36,9 @@ func _ready() -> void:
 			var knuckle := wrist+Vector3(digit*0.24,0,0)
 			segment(arm,knuckle,knuckle+Vector3(digit*0.28,-1.16,0.68),0.19,skin,true)
 		segment(skull,Vector3(0.68*s,0.44,0),Vector3(s*1.48,1.64,-0.57),0.32,skin,true)
+	_effects()
+
+func _effects() -> void:
 	add_child(glow)
 	glow.position = Vector3(0,2.58,2.04)
 	glow.light_color = Color("ff210e")

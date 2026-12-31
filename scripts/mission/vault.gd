@@ -1,7 +1,8 @@
 extends "res://scripts/mission/access.gd"
 
+@export var target: NodePath = ^"../Choir"
 var restock := 0.0
-@onready var boss := $"../Choir"
+@onready var boss := get_node(target)
 
 func _ready() -> void:
 	super._ready()

@@ -1,0 +1,55 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://scripts/mission/finale.gd" id="root"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="player"]
+[ext_resource type="PackedScene" path="res://scenes/weapons/armory.tscn" id="gear"]
+[ext_resource type="PackedScene" path="res://scenes/missions/access.tscn" id="gate"]
+[ext_resource type="Resource" path="res://data/missions/finale.tres" id="route"]
+[ext_resource type="Script" path="res://scripts/mission/interface.gd" id="lock"]
+[ext_resource type="PackedScene" path="res://scenes/components/terminal.tscn" id="switch"]
+[ext_resource type="PackedScene" path="res://scenes/components/hud.tscn" id="hud"]
+[ext_resource type="PackedScene" path="res://scenes/missions/archive.tscn" id="story"]
+[ext_resource type="Script" path="res://scripts/mission/checkpoint.gd" id="check"]
+[ext_resource type="Script" path="res://scripts/mission/finale_art.gd" id="art"]
+[ext_resource type="Script" path="res://scripts/mission/finale_radio.gd" id="radio"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/aegis.tscn" id="boss"]
+[sub_resource type="Environment" id="env"]
+background_mode = 1
+background_color = Color(0.01,0.02,0.04,1)
+ambient_light_source = 2
+ambient_light_color = Color(0.5,0.65,1,1)
+ambient_light_energy = 0.52
+[node name="Finale" type="Node3D"]
+script = ExtResource("root")
+[node name="Player" parent="." instance=ExtResource("player")]
+process_mode = 1
+position = Vector3(0,0.05,14)
+[node name="Loadout" parent="." instance=ExtResource("gear")]
+position = Vector3(0,0,5.8)
+[node name="Access" parent="." instance=ExtResource("gate")]
+script = ExtResource("lock")
+route = ExtResource("route")
+target = NodePath("../Aegis")
+[node name="Supply" parent="Access" instance=ExtResource("switch")]
+position = Vector3(-4.5,1,7)
+prompt = "Resupply magazines"
+[node name="Aegis" parent="." instance=ExtResource("boss")]
+position = Vector3(0,0,-4.75)
+[node name="Archive" parent="." instance=ExtResource("story")]
+script = ExtResource("radio")
+position = Vector3(8.1,0,9.1)
+[node name="HUD" parent="." instance=ExtResource("hud")]
+[node name="EntryCheckpoint" type="Marker3D" parent="."]
+script = ExtResource("check")
+position = Vector3(0,0.05,14)
+milestones = Array[NodePath]([NodePath("../Loadout/Ammo"),NodePath("../Archive/Terminal")])
+[node name="SectorCheckpoint" type="Marker3D" parent="."]
+script = ExtResource("check")
+position = Vector3(0,0.05,8.6)
+milestones = Array[NodePath]([NodePath("../Access/Power")])
+[node name="Environment" type="WorldEnvironment" parent="."]
+environment = SubResource("env")
+[node name="Key" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.94,-0.37,0)
+light_energy = 0.65
+[node name="Shell" type="StaticBody3D" parent="."]
+script = ExtResource("art")

@@ -58,6 +58,16 @@ The Bastion takes full damage while charging and recovering. Sprint clear of its
 
 Run Godot with `--headless --fixed-fps 60 --script tests/core_route.gd`. Repeat with core_combat.gd and core_campaign.gd. Run core_campaign.gd again with `-- resume` to test recovery in another process.
 
+## Chapter 08 • ECHO
+
+Choose **Chapter 08 • ECHO** on The Core’s completion screen. Continue opens that screen from a completed Chapter 07 save. Run `scenes/main/finale.tscn` with F6 to preview the fight and an ending without writing a campaign save.
+
+Read Elena’s letter by the right rack, equip a weapon and cross the amber stripe. The bright core takes double damage. Reload while the shield is up. Sprint out of circles, sidestep lanes and move diagonally out of crossing beams. The west ammunition station refills every equipped weapon and recharges in eight seconds. The game saves each phase and the defeat of Aegis.
+
+Use E at the left terminal, then at the central interface. Choose **Destroy ECHO**, **Shut Down ECHO** or **Merge with ECHO** to preview the consequences. Confirm commits the ending. Return or Esc cancels the preview. Continue reopens the saved epilogue. **Revisit decision** returns to the interface without another fight. **Replay Chapter 08** resets the encounter. Both preserve endings discovered in this campaign. New Game replaces the campaign.
+
+Run Godot with `--headless --fixed-fps 60 --script tests/finale_route.gd`. Repeat with finale_combat.gd and finale_campaign.gd. Run finale_campaign.gd again with `-- resume` to restore the third phase and exercise all three endings.
+
 ## Basic controls
 
 Walk with WASD, hold Shift to sprint and move the mouse to orbit. Esc toggles pause and releases the pointer. R retries the latest checkpoint. Camera sensitivity and invert Y are inspector properties on Player/Pivot.

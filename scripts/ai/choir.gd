@@ -58,11 +58,14 @@ func _guard_down() -> void:
 func guard_health() -> int:
 	return minion.health if is_instance_valid(minion) and not minion.is_queued_for_deletion() else 0
 
+func _wake() -> void:
+	restore(MAX_HP,true,75)
+
 func _physics_process(delta: float) -> void:
 	if state == State.DEAD or player.health <= 0:
 		return
 	if state == State.DORMANT and player.position.z < 9:
-		restore(MAX_HP,true,75)
+		_wake()
 		milestone.emit()
 	remaining = maxf(0,remaining-delta)
 	if remaining == 0:

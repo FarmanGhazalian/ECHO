@@ -86,3 +86,11 @@ OpenAI image generation produced the original flashback atlas (`assets/textures/
 Keep the ending choice in Chapter 08. The Core introduces the city through Varga, ECHO and two records. Suspend combat during calibration. Store the nine switch states as bits and the three four-position needles as two bits each. Version 7 rejects calibration before grid completion and mismatched link state. Save on disconnect and completion to avoid disk writes on every move. Both elite units extend the local security controller. The armoured drone takes half damage outside charge and recovery. Prism repeats a locked shot after 0.68 seconds.
 
 OpenAI image generation produced the original city panorama (`assets/textures/core.png`). OpenAI Sound continued the fictional voices for `assets/audio/city.wav` and `dream.wav`. PROJECT ECHO dialogue, evidence, reactor mesh assembly and plasma shader are original. Applicable service terms govern generated assets. No separate attribution directions supplied. The panorama supplies distant detail. The reactor, platforms, enemies and combat run locally in 3D.
+
+## Phase 8 • ECHO and Phase 9 ending choices
+
+The requested finale includes the roadmap’s three ending choices. Aegis protects the interface. Its destruction leaves the city intact until the player confirms a decision. The fight reuses the Choir’s attack timing, guard management and hit detection. Add a third phase, crossing lanes and an articulated defence body. Each shield break guarantees at least 65 health.
+
+Version 8 tracks boss and guard health, equipment, records, the current ending and a three-bit discovery mask. Confirming writes the selected ending. Revisit decision reopens the terminal with Aegis defeated. Replay starts the fight with the chapter’s original equipment. Discoveries belong to the current campaign. Neither option requires a new save slot.
+
+OpenAI image generation produced the original three-panel atlas `assets/textures/endings.png`. OpenAI Sound continued the fictional Varga and ECHO voices for `assets/audio/kept.wav` and `vow.wav`. Applicable service terms govern generated assets. No separate attribution directions supplied. Original PROJECT ECHO writing and 3D geometry use existing local armour textures and shaders. Epilogues use illustrated stills and text.
