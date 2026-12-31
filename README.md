@@ -26,3 +26,7 @@ The armored responder walks with WASD and sprints with Shift. Equip the K9 with 
 Collect the K9 before entering the second room. Watch the left side. When the red beam locks on, sidestep at least a metre or get behind the partition. Five pistol hits to the main body destroy the unit. Four direct blasts defeat you. Press R to retry. You can also evade the robot and complete the access objective.
 
 Run --script tests/security.gd to exercise both outcomes. Toggle debug_state on Sentinel in a debug build for state and range labels.
+
+## Phase 5 • Evidence
+
+Listen to the opening transmission and approach the portrait terminal to the left of the first doorway. E recovers the optional log. Restore power to retrieve the second record. J opens the journal, arrows cycle entries and J or Esc resumes. Reading pauses combat and radio playback. Restarting clears the journal. Run --script tests/story.gd to check the story flow.

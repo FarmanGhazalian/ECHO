@@ -65,4 +65,4 @@ func run() -> void:
 	check(not is_instance_valid(bot) and player.health == 100,"cleanup and no further attacks")
 	if DisplayServer.get_name() == "headless":
 		OS.delay_msec(900)
-	quit(int(failed))
+	await finish_suite()

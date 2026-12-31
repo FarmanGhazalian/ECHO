@@ -66,3 +66,11 @@ Added the Sentinel enemy scene, AI and chassis scripts, atlas, shader and securi
 Godot 4.8 import passed. Security scenario passed 19 headless and 19 rendered checks including wall occlusion, a forced blocked shot, chase, dodge, damage spacing, defeat/retry, five aimed K9 hits and cleanup. Tests reposition the player and align aim programmatically. Reviewed charge, aim and collapse frames. Widened spring arm clearance after observing doorway clipping and verified the same frame. Final headless traversal (14), combat (11) and responder (9) passed. Rendered security run with screenshot captures measured 37–60 FPS at 1152x648 on Intel HD 520 via ANGLE. No manual playthrough or export.
 
 Direct pursuit is intended for this small room. No navigation around complex obstacles. Next is Phase 5 evidence and story.
+
+## Phase 5 • The knock
+
+Added the Archive scene, mission script, two spoken clips and portrait. Updated facility, input settings, session, README and test teardown. Varga introduces the power objective. The optional entry terminal and mandatory reader log give two perspectives on a memory mismatch. Speaker-labelled subtitles follow playback. Evidence is scoped to one run.
+
+Godot 4.8 imported the assets. Listened to both recordings. Rendered story test passed 12 checks and saved four frames after fixing arrow handling and waiting for scene_changed on restart. Reviewed the dialogue and record layouts at 1152x648. Initial accelerated headless shutdown retained active audio. Shared teardown now unloads the scene before exit. All five headless suites passed on rerun without reported resource errors. Scripted testing used player repositioning. No manual playthrough, export or performance measurement this slice.
+
+Next is Phase 6 chapter integration, including persistence.

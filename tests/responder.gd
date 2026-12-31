@@ -54,4 +54,4 @@ func run() -> void:
 	check(rig.raised == 0,"lowered")
 	if DisplayServer.get_name() == "headless":
 		OS.delay_msec(220)
-	quit(int(failed))
+	await finish_suite()

@@ -1,0 +1,115 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://scripts/interaction/point.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/mission/archive.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/textures/varga.png" id="3"]
+[sub_resource type="BoxShape3D" id="zone"]
+size = Vector3(2.6,2.4,2.25)
+[sub_resource type="StandardMaterial3D" id="glass"]
+shading_mode = 0
+albedo_color = Color(0.008,0.07,0.12,1)
+[sub_resource type="BoxMesh" id="screen"]
+size = Vector3(1.96,1.12,0.09)
+material = SubResource("glass")
+[node name="Archive" type="Node3D"]
+process_mode = 1
+script = ExtResource("2")
+[node name="Terminal" type="Area3D" parent="."]
+position = Vector3(-3.1,1,1.44)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1")
+prompt = "Recover research log"
+[node name="Range" type="CollisionShape3D" parent="Terminal"]
+shape = SubResource("zone")
+[node name="Screen" type="MeshInstance3D" parent="."]
+position = Vector3(-3.1,1.56,0.31)
+mesh = SubResource("screen")
+[node name="Still" type="Sprite3D" parent="Screen"]
+texture = ExtResource("3")
+position = Vector3(-0.54,0,0.052)
+pixel_size = 0.00069
+[node name="Sign" type="Label3D" parent="Screen"]
+text = "ARCHIVE   /   01\n\nVARGA   •   03:17\nRESEARCH LOG"
+position = Vector3(0.4,0,0.06)
+font_size = 28
+modulate = Color(0.46,0.91,1,1)
+[node name="Light" type="OmniLight3D" parent="Screen"]
+position = Vector3(0,0,0.36)
+light_color = Color(0.1,0.67,1,1)
+light_energy = 2.5
+omni_range = 2.2
+[node name="Voice" type="AudioStreamPlayer" parent="."]
+[node name="Display" type="CanvasLayer" parent="."]
+layer = 3
+[node name="Radio" type="ColorRect" parent="Display"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -334.0
+offset_right = 334.0
+offset_top = -80.0
+offset_bottom = -10.0
+color = Color(0.012,0.024,0.04,0.93)
+[node name="Portrait" type="TextureRect" parent="Display/Radio"]
+offset_right = 60.0
+offset_bottom = 70.0
+texture = ExtResource("3")
+expand_mode = 1
+stretch_mode = 6
+[node name="Speaker" type="Label" parent="Display/Radio"]
+offset_left = 76.0
+offset_top = 6.0
+theme_override_colors/font_color = Color(1,0.76,0.31,1)
+theme_override_font_sizes/font_size = 15
+[node name="Line" type="Label" parent="Display/Radio"]
+offset_left = 76.0
+offset_top = 30.0
+theme_override_font_sizes/font_size = 19
+[node name="Hint" type="Label" parent="Display"]
+offset_left = 54.0
+offset_top = 74.0
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.43,0.89,1,1)
+theme_override_constants/outline_size = 5
+theme_override_colors/font_outline_color = Color(0,0,0,1)
+[node name="Journal" type="ColorRect" parent="Display"]
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.003,0.009,0.02,0.9)
+[node name="Page" type="ColorRect" parent="Display/Journal"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -482.0
+offset_right = 482.0
+offset_top = -230.0
+offset_bottom = 230.0
+color = Color(0.037,0.08,0.129,1)
+[node name="Portrait" type="TextureRect" parent="Display/Journal/Page"]
+offset_right = 345.0
+offset_bottom = 460.0
+texture = ExtResource("3")
+expand_mode = 1
+stretch_mode = 6
+[node name="Header" type="Label" parent="Display/Journal/Page"]
+offset_left = 383.0
+offset_top = 36.0
+theme_override_colors/font_color = Color(0.38,0.83,1,1)
+[node name="Title" type="Label" parent="Display/Journal/Page"]
+offset_left = 382.0
+offset_top = 84.0
+theme_override_font_sizes/font_size = 33
+[node name="Body" type="Label" parent="Display/Journal/Page"]
+offset_left = 384.0
+offset_right = 928.0
+offset_top = 142.0
+autowrap_mode = 2
+theme_override_font_sizes/font_size = 19
+theme_override_constants/line_spacing = 2
+[node name="Keys" type="Label" parent="Display/Journal/Page"]
+offset_left = 384.0
+offset_top = 411.0
+theme_override_colors/font_color = Color(1,0.76,0.31,1)

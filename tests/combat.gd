@@ -54,7 +54,7 @@ func run() -> void:
 	key(KEY_R)
 	await ticks(10)
 	check(not current_scene.get_node("Loadout").equipped, "reset")
-	quit(int(failed))
+	await finish_suite()
 
 func shoot() -> void:
 	var event := InputEventMouseButton.new()
