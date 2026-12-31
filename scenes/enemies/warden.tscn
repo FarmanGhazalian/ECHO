@@ -1,0 +1,10 @@
+[gd_scene format=3]
+[ext_resource type="PackedScene" path="res://scenes/enemies/sentinel.tscn" id="base"]
+[node name="Sentinel" instance=ExtResource("base")]
+designation = "WARDEN"
+attack_range = 6.6
+chase_speed = 1.6
+charge_time = 1.55
+damage = 30
+[node name="Chassis" parent="." index="1"]
+heavy = true

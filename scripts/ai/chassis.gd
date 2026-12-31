@@ -1,5 +1,9 @@
 extends Node3D
 
+@export var airborne := false
+@export var heavy := false
+var hover := 0.0
+
 var torso := Node3D.new()
 var legs: Array[Node3D] = []
 var arms: Array[Node3D] = []
@@ -38,6 +42,13 @@ func _ready() -> void:
 	plate(torso,Vector3(0.96,0.83,0.68),Vector3.ZERO,Vector2.ZERO)
 	plate(torso,Vector3(0.52,0.22,0.51),Vector3(0,0.39,0.06),Vector2.ONE)
 	for side in [-1,1]:
+		if airborne:
+			plate(torso,Vector3(0.85,0.16,0.48),Vector3(side*0.65,0.12,0),Vector2.RIGHT,side*0.25)
+			plate(torso,Vector3(0.32,0.52,0.74),Vector3(side*0.84,0,0),Vector2.ONE)
+			plate(torso,Vector3(0.22,0.14,0.5),Vector3(side*0.84,-0.29,0),Vector2.DOWN)
+			continue
+		if heavy:
+			plate(torso,Vector3(0.55,0.76,0.65),Vector3(side*0.56,0.32,-0.16),Vector2.RIGHT,-side*0.3)
 		var leg := Node3D.new()
 		add_child(leg)
 		legs.append(leg)
@@ -57,6 +68,8 @@ func _ready() -> void:
 			plate(arm,Vector3(0.095,0.29,0.15),Vector3(claw*0.1,-1.07,0.2),Vector2.DOWN,-claw*0.32)
 	add_child(light)
 	light.light_color = Color("ff2315")
+	if airborne:
+		light.light_color = Color("ff900e")
 	light.omni_range = 4.5
 	light.position = Vector3(0,1.75,0.62)
 	beam.mesh = BoxMesh.new()
@@ -83,7 +96,11 @@ func animate(delta: float, speed: float, charge: float, target: Vector3) -> void
 	var step := sin(phase) * minf(speed*0.18,0.4)
 	torso.position.y = 1.65 + absf(step)*0.12
 	torso.rotation.x = -hit * 0.9 + charge * 0.18
-	for i in 2:
+	if airborne:
+		hover += delta * 3.8
+		torso.position.y += sin(hover) * 0.1
+		torso.rotation.z = sin(hover * 0.5) * 0.12
+	for i in legs.size():
 		legs[i].rotation.x = step * (2*i-1)
 		arms[i].rotation.x = -legs[i].rotation.x - charge * 1.18
 	light.light_energy = 1.5 + charge*10 + hit*36 + pulse*65

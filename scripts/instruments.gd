@@ -23,7 +23,9 @@ func _draw() -> void:
 		draw_arc(center,radius,0,TAU,64,Color("53647a"),1,true)
 	var yaw: float = player.pivot.rotation.y
 	draw_set_transform(center,yaw)
-	draw_rect(Rect2((Vector2(-6,-12) - Vector2(player.position.x,player.position.z)) * 1.9, Vector2(12,24) * 1.9), Color("53647a"),false,1)
+	var depth := 30 if has_node("../../ScoutSpawn") else 24
+	var zoom := 45.0 / depth
+	draw_rect(Rect2((Vector2(-6,-12) - Vector2(player.position.x,player.position.z)) * zoom, Vector2(12,depth) * zoom), Color("53647a"),false,1)
 	draw_set_transform(center,0)
 	draw_colored_polygon(PackedVector2Array([Vector2(0,-7),Vector2(5,5),Vector2(0,2),Vector2(-5,5)]), ICE)
 	draw_set_transform(Vector2.ZERO,0)
@@ -31,13 +33,16 @@ func _draw() -> void:
 	if player.hurt > 0:
 		draw_rect(Rect2(Vector2.ZERO,size),Color(0.9,0.02,0.01,player.hurt * 0.58))
 	var bot := get_node_or_null("../../Sentinel")
+	var scout := get_node_or_null("../../Scout")
+	if scout and (not bot or not bot.exposed or scout.state == scout.State.CHARGE):
+		bot = scout
 	if bot and (bot.exposed or bot.health == 0):
-		var pos := Vector2(size.x * 0.5 - 128,36)
-		var title := "S-09    /    SECURITY ALERT"
+		var pos := Vector2(size.x * 0.5 - 128,86)
+		var title: String = bot.designation + "    /    SECURITY ALERT"
 		if bot.health == 0:
-			title = "S-09    /    DESTROYED"
+			title = bot.designation + "    /    DESTROYED"
 		elif bot.state == bot.State.CHARGE:
-			title = "S-09    /    MOVE TO EVADE"
+			title = bot.designation + "    /    MOVE TO EVADE"
 		draw_rect(Rect2(pos - Vector2(10,22),Vector2(276,43)), INK)
 		draw_string(font,pos,title,HORIZONTAL_ALIGNMENT_CENTER,256,17,Color("ff8064"))
-		draw_rect(Rect2(pos + Vector2(0,8),Vector2(256 * bot.health / 125.0,5)),Color("ff4336"))
+		draw_rect(Rect2(pos + Vector2(0,8),Vector2(256.0 * bot.health / bot.max_health,5)),Color("ff4336"))

@@ -1,0 +1,16 @@
+[gd_scene format=3]
+[ext_resource type="PackedScene" path="res://scenes/enemies/sentinel.tscn" id="base"]
+[sub_resource type="SphereShape3D" id="shell"]
+radius = 0.59
+[node name="Scout" instance=ExtResource("base")]
+attack_range = 3.4
+chase_speed = 3.85
+damage = 15
+charge_time = 0.82
+health = 75
+designation = "KITE"
+[node name="Hull" parent="." index="0"]
+position = Vector3(0,1.6,0)
+shape = SubResource("shell")
+[node name="Chassis" parent="." index="1"]
+airborne = true
