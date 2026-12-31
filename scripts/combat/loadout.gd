@@ -12,6 +12,10 @@ var trigger := false
 
 func _ready() -> void:
 	pickup.used.connect(_equip)
+	pickup.prompt = "Equip %s pistol" % model.spec.display_name
+	ammo.prompt = "Take %d rounds" % model.spec.pickup_rounds
+	$Pickup/Tag.text = "%s   /   PISTOL" % model.spec.display_name
+	$Ammo/Tag.text = "%s   /   AMMO" % model.spec.display_name
 
 func _physics_process(_delta: float) -> void:
 	if not equipped:
@@ -28,7 +32,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		if event.is_action_pressed("fire"):
 			trigger = true
 		if event.is_action_pressed("interact") and ammo.available():
-			model.reserve += 8
+			model.reserve += model.spec.pickup_rounds
 			ammo.interact()
 			ammo.hide()
 			get_viewport().set_input_as_handled()
@@ -44,7 +48,7 @@ func _equip() -> void:
 	model.fired.connect(suit.recoil)
 	model.transform = Transform3D(Basis.IDENTITY, Vector3(0.345, 0.93, -0.1))
 	pickup.hide()
-	status.text = "K9   /   EQUIPPED"
+	status.text = "%s   /   EQUIPPED" % model.spec.display_name
 
 func _update_weapon() -> void:
 	var hp: int = $"../Player".health
@@ -66,4 +70,4 @@ func _update_weapon() -> void:
 		hint = "RELOADING"
 	elif model.rounds == 0:
 		hint = "F   RELOAD" if model.reserve else "EMPTY"
-	status.text = "%s    K9   %02d / %02d" % [hint, model.rounds, model.reserve]
+	status.text = "%s    %s   %02d / %02d" % [hint, model.spec.display_name, model.rounds, model.reserve]

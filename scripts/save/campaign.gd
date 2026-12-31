@@ -2,7 +2,8 @@ extends RefCounted
 
 const FACILITY := "res://scenes/main/facility.tscn"
 const MENU := "res://scenes/main/menu.tscn"
-const DEFAULTS := {"version":1, "hp":100, "k9":false, "rounds":8, "reserve":8,
+const K9 = preload("res://data/weapons/k9.tres")
+static var DEFAULTS := {"version":1, "hp":100, "k9":false, "rounds":K9.capacity, "reserve":K9.starting_reserve,
 	"ammo":false, "log":false, "power":false, "door":false, "robot":125, "complete":false}
 static var path := "user://arrival.json"
 static var active := false
@@ -30,7 +31,7 @@ static func read_slot(file_name: String) -> Dictionary:
 			data[key] = int(data[key])
 	if data.hp < 1 or data.hp > 100 or data.robot < 0 or data.robot > 125:
 		return {}
-	if data.rounds < 0 or data.rounds > 8 or data.reserve < 0 or data.reserve > 16:
+	if data.rounds < 0 or data.rounds > K9.capacity or data.reserve < 0 or data.reserve > K9.starting_reserve + K9.pickup_rounds:
 		return {}
 	if (data.door and not data.power) or (data.complete and not data.door):
 		return {}
