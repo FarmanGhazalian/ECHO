@@ -1,0 +1,11 @@
+[gd_resource type="Resource" format=3]
+[ext_resource type="Script" path="res://scripts/mission/route.gd" id="route"]
+[resource]
+script = ExtResource("route")
+title = "08    /    ECHO"
+initial_objective = "Arm yourself. Cross the amber line to face Aegis."
+powered_objective = "Choose the city’s fate at the central interface."
+terminal_label = "LISTEN"
+terminal_prompt = "Hear ECHO’s last message"
+door_prompt = "Choose the city’s fate"
+locked_hint = "Listen to ECHO first"

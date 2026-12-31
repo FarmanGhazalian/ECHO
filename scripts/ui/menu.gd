@@ -1,6 +1,8 @@
 extends Control
 
 const Campaign = preload("res://scripts/save/campaign.gd")
+const Endings = preload("res://scripts/ui/endings.gd")
+var preview_ending := 0
 const CYAN := Color("6fdcff")
 const GOLD := Color("ffbe66")
 var slot: Dictionary = {}
@@ -11,7 +13,9 @@ var failure := ""
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	if summary:
+	if preview_ending:
+		_epilogue(preview_ending,0)
+	elif summary:
 		_results()
 	else:
 		get_tree().paused = false
@@ -67,7 +71,7 @@ func _home() -> void:
 	_label("P  R  O  J  E  C  T",17,CYAN)
 	_label("E C H O",82)
 	var chapter: int = slot.get("chapter",1)
-	_label(["01     A R R I V A L","02     THE FACILITY","03     CONTAINMENT","04     THE SIGNAL","05     THE LOWER SECTOR","06     LOST MEMORIES","07     THE CORE"][chapter-1],17,GOLD)
+	_label(["01     A R R I V A L","02     THE FACILITY","03     CONTAINMENT","04     THE SIGNAL","05     THE LOWER SECTOR","06     LOST MEMORIES","07     THE CORE","08     ECHO"][chapter-1],17,GOLD)
 	_label(Campaign.notice,15,GOLD)
 	var resume := _button("Continue",_continue,not slot.is_empty())
 	resume.disabled = slot.is_empty()
@@ -87,7 +91,7 @@ func _controls() -> void:
 func _credits() -> void:
 	_clear()
 	_label("PROJECT   ECHO",34)
-	_label("CHAPTERS   01 – 07",16,CYAN)
+	_label("CHAPTERS   01 – 08",16,CYAN)
 	_label("Built with Godot 4.8\n\nOriginal environments and characters\ncreated for PROJECT ECHO.\n\nArtwork and textures   /   OpenAI\nDialogue voices   /   OpenAI Sound",18)
 	_button("Back",_home,true)
 
@@ -120,7 +124,7 @@ func _launch(data: Dictionary) -> void:
 	Campaign.active = true
 	Campaign.checkpoint = data
 	get_tree().paused = false
-	get_tree().change_scene_to_file([Campaign.FACILITY,Campaign.GALLERY,Campaign.CONTAINMENT,Campaign.SIGNAL_ROOF,Campaign.LOWER,Campaign.MEMORY,Campaign.CORE][data.version-1])
+	get_tree().change_scene_to_file([Campaign.FACILITY,Campaign.GALLERY,Campaign.CONTAINMENT,Campaign.SIGNAL_ROOF,Campaign.LOWER,Campaign.MEMORY,Campaign.CORE,Campaign.FINALE][data.version-1])
 
 func _gallery() -> void:
 	var last := Campaign.checkpoint
@@ -141,6 +145,33 @@ func _memory() -> void:
 func _core() -> void:
 	_advance(Campaign.Core.start(Campaign.checkpoint))
 
+func _finale() -> void:
+	_advance(Campaign.Finale.start(Campaign.checkpoint))
+
+func _revisit() -> void:
+	var data := Campaign.checkpoint.duplicate()
+	data.ending = 0
+	data.complete = false
+	_advance(data)
+
+func _epilogue(ending: int, unlocked: int) -> void:
+	var index := ending-1
+	$Art.texture = Endings.still(index)
+	_label("08    /    E C H O       •       CAMPAIGN COMPLETE",16,CYAN)
+	_label(Endings.RESULTS[index],38)
+	_label(Endings.TITLES[index],19,GOLD)
+	var story := _label(Endings.STORIES[index],19)
+	story.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	if not preview_ending:
+		var count := 0
+		for i in 3:
+			if unlocked & (1 << i):
+				count += 1
+		_label("Endings discovered   %d / 3     %s" % [count,failure],15,CYAN)
+		_button("Revisit decision",_revisit)
+		_button("Replay Chapter 08",_finale)
+	_button("Main Menu",_return_home,true)
+
 func _advance(data: Dictionary) -> void:
 	var last := Campaign.checkpoint
 	if not Campaign.save(data):
@@ -153,6 +184,9 @@ func _advance(data: Dictionary) -> void:
 func _results() -> void:
 	_clear()
 	var data := Campaign.checkpoint
+	if data.version == 8:
+		_epilogue(data.ending,data.unlocked)
+		return
 	if data.version == 7:
 		$Art.texture = preload("res://assets/textures/core.png")
 		_label("07    /    THE CORE",18,CYAN)
@@ -160,9 +194,9 @@ func _results() -> void:
 		_label("CITY LINK    •    ONLINE",16,GOLD)
 		_label("Evidence recovered      %d / 2" % (1 + int(data.log)),20)
 		_label("“Where do you think we go?”",20,CYAN)
-		_label("08     ECHO     /     Coming soon",16)
 		_label(failure,15,GOLD)
-		_button("Main Menu",_return_home,true)
+		_button("Chapter 08   •   ECHO",_finale,true)
+		_button("Main Menu",_return_home)
 		_button("Replay Chapter 07",_core)
 		return
 	if data.version == 6:

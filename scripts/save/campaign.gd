@@ -12,6 +12,8 @@ const MEMORY := "res://scenes/main/memory.tscn"
 const Memory = preload("res://scripts/save/memory_slot.gd")
 const CORE := "res://scenes/main/core.tscn"
 const Core = preload("res://scripts/save/core_slot.gd")
+const FINALE := "res://scenes/main/finale.tscn"
+const Finale = preload("res://scripts/save/finale_slot.gd")
 const MENU := "res://scenes/main/menu.tscn"
 const K9 = preload("res://data/weapons/k9.tres")
 static var DEFAULTS := {"version":1, "hp":100, "k9":false, "rounds":K9.capacity, "reserve":K9.starting_reserve,
@@ -34,6 +36,8 @@ static func read_slot(file_name: String) -> Dictionary:
 	if parsed.parse(FileAccess.get_file_as_string(file_name)) != OK or not parsed.data is Dictionary:
 		return {}
 	var data: Dictionary = parsed.data
+	if data.get("version") == 8:
+		return Finale.validate(data)
 	if data.get("version") == 7:
 		return Core.validate(data)
 	if data.get("version") == 6:
@@ -103,6 +107,8 @@ static func save(data: Dictionary) -> bool:
 	return DirAccess.rename_absolute(tmp,path) == OK
 
 static func capture(level: Node, complete := false) -> Dictionary:
+	if level.has_node("Aegis"):
+		return Finale.capture(level,checkpoint,complete)
 	if level.has_node("Access/Coupling"):
 		return Core.capture(level,checkpoint,complete)
 	if level.has_node("Access/Recall"):
@@ -129,6 +135,9 @@ static func capture(level: Node, complete := false) -> Dictionary:
 	return data
 
 static func restore(level: Node, data: Dictionary) -> void:
+	if data.version == 8:
+		Finale.restore(level,data)
+		return
 	if data.version == 7:
 		Core.restore(level,data)
 		return

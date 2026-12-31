@@ -172,3 +172,7 @@ Added the panoramic chamber, animated plasma shader, rotating 3D reactor rings, 
 ## Phase 8s • The Core verification
 
 All 30 Godot 4.8 headless suites and seven fresh-process resume checks passed. An independent enumeration of the puzzle rules reached all 512 grid layouts and 64 dial settings, with shortest solutions of four flips and six turns. Rebuilt Arrival.pck and verified the saved Chapter 07 completion from New Game using scripted movement, camera aim, interactions and menu selections with an isolated slot. The packaged route evaded the elite units. Separate combat tests verified damage and kills. Intel HD 520 ANGLE sampled 54–60 FPS in The Core after a 47 FPS transition. These are short observations. Manual end-to-end playtesting and sustained profiling remain pending. The launcher uses installed Godot.
+
+## Phase 8t • ECHO encounter
+
+Added Aegis, a three-stage defence with a glowing weak point, reinforcements, phase checkpoints and crossing beams. Added the letter, vow and final recordings. Reviewed both voice clips and the rendered chamber, boss phases and decision screen. Headless and rendered scripted traversal spent 36 rifle rounds and reached the choice at 17 HP. Intel HD 520 ANGLE sampled 37–60 FPS with frame capture.

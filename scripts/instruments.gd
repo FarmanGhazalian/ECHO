@@ -24,6 +24,8 @@ func _draw() -> void:
 	var yaw: float = player.pivot.rotation.y
 	draw_set_transform(center,yaw)
 	var boss := get_node_or_null("../../Choir")
+	if not boss:
+		boss = get_node_or_null("../../Aegis")
 	var depth := 30 if has_node("../../Access/Bulkhead") or boss else 24
 	var width := 16 if boss else 12
 	var zoom := 45.0 / depth
@@ -75,8 +77,15 @@ func _draw_choir(boss: Node) -> void:
 	var p := Vector2(size.x/2-221,76)
 	var title := "THE CHOIR    /    II" if boss.health <= boss.HALF else "THE CHOIR    /    I"
 	var hint := "Aim for the heart"
+	var maximum: int = boss.MAX_HP
+	if boss.name == "Aegis":
+		title = "AEGIS    /    %d of 3" % boss.stage()
+		hint = "Target the core"
+		maximum = boss.TOTAL
 	if boss.state == boss.State.WINDUP:
 		hint = "LEAVE THE CIRCLE" if boss.circle else "SIDESTEP"
+		if boss.name == "Aegis" and boss.crossing:
+			hint = "DODGE DIAGONALLY"
 		if boss.in_danger():
 			draw_arc(size*0.5,39,-1.57,-1.57+TAU*boss.remaining/boss.duration,48,Color("ff6336"),4,true)
 		else:
@@ -88,7 +97,7 @@ func _draw_choir(boss: Node) -> void:
 	draw_string(font,p,title,HORIZONTAL_ALIGNMENT_LEFT,442,17)
 	draw_string(font,p,hint,HORIZONTAL_ALIGNMENT_RIGHT,442,17,GOLD)
 	draw_rect(Rect2(p+Vector2(0,9),Vector2(442,7)),Color("4a2c32"))
-	draw_rect(Rect2(p+Vector2(0,9),Vector2(442.0*boss.health/boss.MAX_HP,7)),Color("ff4237"))
+	draw_rect(Rect2(p+Vector2(0,9),Vector2(442.0*boss.health/maximum,7)),Color("ff4237"))
 	if boss.guard_health() > 0:
 		var unit = boss.minion
 		var alert: String = unit.designation+"   /   "+("DODGE" if unit.state == unit.State.CHARGE else "HOSTILE")

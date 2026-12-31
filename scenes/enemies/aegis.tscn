@@ -1,0 +1,32 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://scripts/ai/aegis.gd" id="ai"]
+[ext_resource type="Script" path="res://scripts/ai/aegis_body.gd" id="body"]
+[ext_resource type="Script" path="res://scripts/ai/heart.gd" id="heart"]
+[sub_resource type="BoxShape3D" id="hull"]
+size = Vector3(3.4,5.4,1.9)
+[sub_resource type="SphereShape3D" id="core"]
+radius = 0.75
+[sub_resource type="StandardMaterial3D" id="danger"]
+resource_local_to_scene = true
+transparency = 1
+shading_mode = 0
+[node name="Aegis" type="StaticBody3D"]
+process_mode = 1
+collision_layer = 4
+script = ExtResource("ai")
+[node name="Hull" type="CollisionShape3D" parent="."]
+position = Vector3(0,2.7,0)
+shape = SubResource("hull")
+[node name="Heart" type="StaticBody3D" parent="."]
+position = Vector3(0,2.6,1.14)
+collision_layer = 4
+script = ExtResource("heart")
+[node name="Shape" type="CollisionShape3D" parent="Heart"]
+shape = SubResource("core")
+[node name="Warning" type="MeshInstance3D" parent="."]
+material_override = SubResource("danger")
+[node name="Body" type="Node3D" parent="."]
+script = ExtResource("body")
+
+[node name="Cross" type="MeshInstance3D" parent="."]
+material_override = SubResource("danger")
