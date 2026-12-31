@@ -1,0 +1,110 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://scripts/mission/access.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/interaction/point.gd" id="2"]
+[sub_resource type="StandardMaterial3D" id="metal"]
+albedo_color = Color(0.16,0.24,0.3,1)
+[sub_resource type="StandardMaterial3D" id="orange"]
+shading_mode = 0
+albedo_color = Color(1,0.51,0.06,1)
+[sub_resource type="BoxShape3D" id="Door"]
+size = Vector3(3,4,0.3)
+[sub_resource type="BoxMesh" id="DoorMesh"]
+size = Vector3(3,4,0.3)
+material = SubResource("orange")
+[sub_resource type="BoxShape3D" id="Left"]
+size = Vector3(4.5,4,0.4)
+[sub_resource type="BoxMesh" id="LeftMesh"]
+size = Vector3(4.5,4,0.4)
+material = SubResource("metal")
+[sub_resource type="BoxShape3D" id="Right"]
+size = Vector3(4.5,4,0.4)
+[sub_resource type="BoxMesh" id="RightMesh"]
+size = Vector3(4.5,4,0.4)
+material = SubResource("metal")
+[sub_resource type="BoxShape3D" id="Panel"]
+size = Vector3(0.8,2,0.3)
+[sub_resource type="BoxMesh" id="PanelMesh"]
+size = Vector3(0.8,2,0.3)
+material = SubResource("orange")
+[sub_resource type="BoxShape3D" id="Power"]
+size = Vector3(2.4,2,2)
+[sub_resource type="BoxShape3D" id="Reader"]
+size = Vector3(3,2,2)
+[sub_resource type="BoxShape3D" id="Exit"]
+size = Vector3(3,2,2)
+[node name="Access" type="Node3D"]
+process_mode = 1
+script = ExtResource("1")
+[node name="Door" type="AnimatableBody3D" parent="."]
+position = Vector3(0,2,-9)
+[node name="Mesh" type="MeshInstance3D" parent="Door"]
+mesh = SubResource("DoorMesh")
+[node name="Shape" type="CollisionShape3D" parent="Door"]
+shape = SubResource("Door")
+[node name="Left" type="StaticBody3D" parent="."]
+position = Vector3(-3.75,2,-9)
+[node name="Mesh" type="MeshInstance3D" parent="Left"]
+mesh = SubResource("LeftMesh")
+[node name="Shape" type="CollisionShape3D" parent="Left"]
+shape = SubResource("Left")
+[node name="Right" type="StaticBody3D" parent="."]
+position = Vector3(3.75,2,-9)
+[node name="Mesh" type="MeshInstance3D" parent="Right"]
+mesh = SubResource("RightMesh")
+[node name="Shape" type="CollisionShape3D" parent="Right"]
+shape = SubResource("Right")
+[node name="Panel" type="StaticBody3D" parent="."]
+position = Vector3(-3,1,-8.7)
+[node name="Mesh" type="MeshInstance3D" parent="Panel"]
+mesh = SubResource("PanelMesh")
+[node name="Shape" type="CollisionShape3D" parent="Panel"]
+shape = SubResource("Panel")
+[node name="Power" type="Area3D" parent="."]
+position = Vector3(-3,1,-7.7)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("2")
+prompt = "Restore power"
+enabled = true
+[node name="Sign" type="Label3D" parent="Power"]
+position = Vector3(0,1.5,-0.9)
+font_size = 64
+text = "POWER"
+[node name="Shape" type="CollisionShape3D" parent="Power"]
+shape = SubResource("Power")
+[node name="Reader" type="Area3D" parent="."]
+position = Vector3(0,1,-7.7)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("2")
+prompt = "Open security door"
+enabled = false
+[node name="Sign" type="Label3D" parent="Reader"]
+position = Vector3(0,1.5,-1)
+font_size = 64
+text = "LOCKED"
+[node name="Shape" type="CollisionShape3D" parent="Reader"]
+shape = SubResource("Reader")
+[node name="Exit" type="Area3D" parent="."]
+position = Vector3(0,1,-10.6)
+collision_layer = 0
+collision_mask = 2
+[node name="Shape" type="CollisionShape3D" parent="Exit"]
+shape = SubResource("Exit")
+[node name="Display" type="CanvasLayer" parent="."]
+[node name="Objective" type="Label" parent="Display"]
+anchor_right = 1.0
+offset_left = 24.0
+offset_top = 54.0
+horizontal_alignment = 0
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_outline_color = Color(0,0,0,1)
+theme_override_constants/outline_size = 6
+[node name="Prompt" type="Label" parent="Display"]
+anchor_right = 1.0
+offset_left = 24.0
+offset_top = 532.0
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_outline_color = Color(0,0,0,1)
+theme_override_constants/outline_size = 6

@@ -1,0 +1,43 @@
+extends Node3D
+
+signal completed
+@onready var power := $Power
+@onready var reader := $Reader
+@onready var objective: Label = $Display/Objective
+@onready var prompt: Label = $Display/Prompt
+
+func _ready() -> void:
+	power.used.connect(_restore)
+	reader.used.connect(_open)
+	$Exit.body_entered.connect(_finish)
+	objective.text = "01   /   Restore power at the amber panel on the left before the exit."
+
+func _physics_process(_delta: float) -> void:
+	prompt.text = ""
+	for point in [power, reader]:
+		if point.available():
+			prompt.text = "[E]   " + point.prompt
+			if Input.is_action_just_pressed("interact"):
+				point.interact()
+				prompt.text = ""
+			return
+	if power.enabled and reader.has_overlapping_bodies():
+		prompt.text = "Locked   /   Power offline"
+
+func _restore() -> void:
+	$Power/Sign.text = "ONLINE"
+	reader.enabled = true
+	$Reader/Sign.text = "READY"
+	objective.text = "02   /   Power restored. Open the security door."
+
+func _open() -> void:
+	$Reader/Sign.text = "OPEN"
+	objective.text = "03   /   Cross the security threshold."
+	create_tween().tween_property($Door, "position:y", 5.2, 0.8)
+
+func _finish(_body: Node3D) -> void:
+	if power.enabled or reader.enabled or not $Exit.monitoring:
+		return
+	$Exit.set_deferred("monitoring", false)
+	objective.text = "ACCESS COMPLETE   /   Sector 09 reached. Press R to replay."
+	completed.emit()
