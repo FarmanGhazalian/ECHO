@@ -1,0 +1,98 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://scripts/mission/memory.gd" id="root"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="player"]
+[ext_resource type="PackedScene" path="res://scenes/weapons/armory.tscn" id="gear"]
+[ext_resource type="PackedScene" path="res://scenes/missions/access.tscn" id="gate"]
+[ext_resource type="Resource" path="res://data/missions/memory.tres" id="route"]
+[ext_resource type="Script" path="res://scripts/mission/recall.gd" id="lock"]
+[ext_resource type="PackedScene" path="res://scenes/components/terminal.tscn" id="switch"]
+[ext_resource type="PackedScene" path="res://scenes/components/hud.tscn" id="hud"]
+[ext_resource type="PackedScene" path="res://scenes/missions/archive.tscn" id="story"]
+[ext_resource type="Script" path="res://scripts/mission/checkpoint.gd" id="check"]
+[ext_resource type="Script" path="res://scripts/mission/memory_art.gd" id="art"]
+[ext_resource type="Script" path="res://scripts/mission/memory_radio.gd" id="radio"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/flicker.tscn" id="fly"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/custodian.tscn" id="keeper"]
+[sub_resource type="Environment" id="env"]
+background_mode = 1
+background_color = Color(0.01,0.02,0.04,1)
+ambient_light_source = 2
+ambient_light_color = Color(0.5,0.65,1,1)
+ambient_light_energy = 0.52
+[node name="LostMemories" type="Node3D"]
+script = ExtResource("root")
+[node name="Player" parent="." instance=ExtResource("player")]
+process_mode = 1
+position = Vector3(0,0.05,14)
+[node name="Loadout" parent="." instance=ExtResource("gear")]
+position = Vector3(0,0,5.8)
+[node name="Access" parent="." instance=ExtResource("gate")]
+script = ExtResource("lock")
+route = ExtResource("route")
+[node name="Flight" parent="Access" instance=ExtResource("switch")]
+position = Vector3(-4,1,6)
+[node name="Ring" parent="Access" instance=ExtResource("switch")]
+position = Vector3(0,1,6)
+[node name="Glass" parent="Access" instance=ExtResource("switch")]
+position = Vector3(4,1,6)
+[node name="Flicker" parent="." instance=ExtResource("fly")]
+position = Vector3(-4,0,1)
+[node name="Custodian" parent="." instance=ExtResource("keeper")]
+position = Vector3(3,0,-5)
+[node name="Archive" parent="." instance=ExtResource("story")]
+script = ExtResource("radio")
+position = Vector3(8.1,0,9.1)
+[node name="HUD" parent="." instance=ExtResource("hud")]
+[node name="EntryCheckpoint" type="Marker3D" parent="."]
+script = ExtResource("check")
+position = Vector3(0,0.05,14)
+milestones = Array[NodePath]([NodePath("../Loadout/Ammo"),NodePath("../Archive/Terminal")])
+[node name="SectorCheckpoint" type="Marker3D" parent="."]
+script = ExtResource("check")
+position = Vector3(0,0.05,5)
+milestones = Array[NodePath]([NodePath("../Access/Reader")])
+[node name="Environment" type="WorldEnvironment" parent="."]
+environment = SubResource("env")
+[node name="Key" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.94,-0.37,0)
+light_energy = 0.65
+[node name="Shell" type="StaticBody3D" parent="."]
+script = ExtResource("art")
+[node name="Recall" type="CanvasLayer" parent="Access"]
+layer = 15
+visible = false
+[node name="Black" type="ColorRect" parent="Access/Recall"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.009,0.018,0.04,1)
+[node name="Image" type="TextureRect" parent="Access/Recall"]
+offset_top = 50.0
+offset_right = 1152.0
+offset_bottom = 535.0
+expand_mode = 1
+stretch_mode = 6
+[node name="Title" type="Label" parent="Access/Recall"]
+offset_top = 8
+offset_right = 1152
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 21
+theme_override_colors/font_color = Color(0.41,0.9,1,1)
+[node name="Line" type="Label" parent="Access/Recall"]
+offset_top = 540
+offset_right = 1152
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1,1,1,1)
+[node name="Clue" type="Label" parent="Access/Recall"]
+offset_top = 577
+offset_right = 1152
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1,0.76,0.38,1)
+[node name="Keys" type="Label" parent="Access/Recall"]
+offset_top = 611
+offset_right = 1152
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.58,0.78,0.94,1)

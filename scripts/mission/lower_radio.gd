@@ -1,5 +1,8 @@
 extends "res://scripts/mission/signal_radio.gd"
 
+const ROLL := "02:06   /   Vault engineer\n\nI read the names aloud as we disconnected each patient. At the end I had one blank line.\n\nA voice from the empty bed said, ‘You missed me.’ Then it read my name."
+const VOICE := "03:54   /   Residual channel\n\nThe Choir has fallen silent. A single memory remains on the return line.\n\nThe recording starts with the sound of a helicopter. Someone is teaching you what to say before you land."
+
 func include_all(arrival: bool, gallery: bool, ward: bool, dispatch: bool) -> void:
 	include_prior(arrival,gallery,ward)
 	if dispatch:
@@ -20,8 +23,8 @@ func _configure() -> void:
 	reply = preload("res://assets/audio/choir.wav")
 	log_title = "The roll call"
 	audit_title = "One voice"
-	log_text = "02:06   /   Vault engineer\n\nI read the names aloud as we disconnected each patient. At the end I had one blank line.\n\nA voice from the empty bed said, ‘You missed me.’ Then it read my name."
-	audit_text = "03:54   /   Residual channel\n\nThe Choir has fallen silent. A single memory remains on the return line.\n\nThe recording starts with the sound of a helicopter. Someone is teaching you what to say before you land."
+	log_text = ROLL
+	audit_text = VOICE
 	hint = "Read the engineer’s transcript to the right of the armoury."
 	$Screen/Sign.text = "ARCHIVE   /   05\n\nROLL CALL\n02:06"
 
