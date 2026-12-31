@@ -2,6 +2,8 @@ extends RefCounted
 
 const FACILITY := "res://scenes/main/facility.tscn"
 const GALLERY := "res://scenes/main/gallery.tscn"
+const CONTAINMENT := "res://scenes/main/containment.tscn"
+const Ward = preload("res://scripts/save/ward_slot.gd")
 const MENU := "res://scenes/main/menu.tscn"
 const K9 = preload("res://data/weapons/k9.tres")
 static var DEFAULTS := {"version":1, "hp":100, "k9":false, "rounds":K9.capacity, "reserve":K9.starting_reserve,
@@ -24,6 +26,8 @@ static func read_slot(file_name: String) -> Dictionary:
 	if parsed.parse(FileAccess.get_file_as_string(file_name)) != OK or not parsed.data is Dictionary:
 		return {}
 	var data: Dictionary = parsed.data
+	if data.get("version") == 3:
+		return Ward.validate(data)
 	var gallery: bool = data.get("version") == 2
 	if not gallery and (data.get("version") != 1 or data.has("chapter")):
 		return {}
@@ -83,6 +87,8 @@ static func save(data: Dictionary) -> bool:
 	return DirAccess.rename_absolute(tmp,path) == OK
 
 static func capture(level: Node, complete := false) -> Dictionary:
+	if level.has_node("Coolant"):
+		return Ward.capture(level,checkpoint,complete)
 	var gun := level.get_node("Loadout")
 	var access := level.get_node("Access")
 	var robot := level.get_node_or_null("Sentinel")
@@ -99,6 +105,9 @@ static func capture(level: Node, complete := false) -> Dictionary:
 	return data
 
 static func restore(level: Node, data: Dictionary) -> void:
+	if data.version == 3:
+		Ward.restore(level,data)
+		return
 	var gun := level.get_node("Loadout")
 	var player := level.get_node("Player")
 	var bot := level.get_node("Sentinel")

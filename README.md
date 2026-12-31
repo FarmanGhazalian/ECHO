@@ -8,6 +8,16 @@ Explore both bays, fit the cell at the bulkhead, and follow the lab wall clue to
 
 For Chapter 02 checks use `--headless --fixed-fps 60 --script tests/gallery.gd`. Repeat with gallery_combat.gd, gallery_story.gd and gallery_campaign.gd. Run gallery_campaign.gd a second time with `-- resume` appended to verify a fresh process picking up a partial lock.
 
+## Chapter 03 • Containment
+
+Finish The Facility or use Continue on a completed Chapter 02 save. Choose **Chapter 03 • Containment**. Advancing starts a new checkpoint with full health and the K9. Earlier evidence remains in the journal. For an isolated preview without campaign progression, run `scenes/main/containment.tscn` with F6.
+
+Use E at the entrance racks. Switch with 1 (K9), 2 (AR-6) or 3 (S-12) after collection. Hold aim and fire for automatic rifle bursts. The shotgun is most effective up close. Press F to reload. Changing weapons cancels an unfinished reload.
+
+Use E to cycle each valve to match the chart, then seal the central hatch. Cross the blue coolant strip before the countdown expires. Keep clear while it vents red. Read the occupancy board on the right, isolate the empty bed and release the lift. Watch for raised claws and move out of the strike.
+
+Run the Godot console with `--headless --fixed-fps 60 --script tests/containment.gd` for traversal. Repeat with armory.gd, ward_combat.gd and ward_campaign.gd. Repeat ward_campaign.gd with `-- resume` appended for the second process.
+
 Walk with WASD, hold Shift to sprint and move the mouse to orbit. Esc toggles pause and releases the pointer. R retries the latest checkpoint. Camera sensitivity and invert Y are inspector properties on Player/Pivot.
 
 For a manual check, walk through the illuminated opening, sprint to the far wall, orbit against the wall and inspect the corners. Pause, resume and restart. Check the animated responder and camera near the doorway.

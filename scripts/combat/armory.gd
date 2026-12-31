@@ -9,6 +9,8 @@ var selected := 0
 func _ready() -> void:
 	super._ready()
 	$Target.queue_free()
+	ammo.global_position = Vector3(4,0.55,14)
+	ammo.prompt = "Take K9 ammo"
 	guns.append(model)
 	add_rack(preload("res://data/weapons/rifle.tres"),Vector3(-2,1,12),"RIFLE")
 	add_rack(preload("res://data/weapons/shotgun.tres"),Vector3(2,1,12),"SHOTGUN")
@@ -21,7 +23,7 @@ func add_rack(spec: Resource, at: Vector3, kind: String) -> void:
 	var sign := rack.get_node("Sign") as Label3D
 	sign.position = Vector3(0,0.52,0)
 	sign.font_size = 26
-	sign.text = "%s   /   %s" % [spec.display_name,kind]
+	sign.text = "[%d]   %s   /   %s" % [guns.size()+1,spec.display_name,kind]
 	sign.modulate = Color("7eeaff")
 	var gun := Gun.new()
 	gun.spec = spec
@@ -67,13 +69,15 @@ func _unhandled_input(event: InputEvent) -> void:
 				get_viewport().set_input_as_handled()
 				return
 	if ammo.available() and selected != 0 and event.is_action_pressed("interact"):
+		guns[0].reserve += guns[0].spec.pickup_rounds
+		ammo.interact()
+		ammo.hide()
+		get_viewport().set_input_as_handled()
 		return
 	super._unhandled_input(event)
 
 func _update_weapon() -> void:
 	super._update_weapon()
-	if selected != 0 and ammo.available():
-		status.text = status.text.replace("[E]   " + ammo.prompt,"[1]   K9 supplies")
 	for rack in racks:
 		if rack.available():
 			status.text = "[E]   " + rack.prompt

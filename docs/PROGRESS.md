@@ -5,7 +5,7 @@ exists in the repository and tests that were actually performed.
 
 ## Current status
 
-- Phase 8 through Chapter 02. Arrival and The Facility are playable in the local Windows pack. Chapter 03 remains pending.
+- Phase 8 through Chapter 03. Arrival, The Facility and Containment are playable in the local Windows pack. Chapter 04 remains pending.
 - Verified in Godot 4.8 standalone with automated inputs. Manual review pending.
 
 ## Slice history
@@ -124,3 +124,7 @@ The Containment scene runs directly. Headless Godot 4.8 input traversal passed b
 ## Phase 8g • Isolation ward presentation
 
 Generated tank panels and a specimen atlas. Added articulated claws, textured carapaces, facial markings, pressure and occupancy signage, lighting, two original voice continuations, subtitles and records. Listened to both takes. Rendered evasion and combat passed. Moved the board clear of the HUD and checked the new faces in a second rendered traversal. Intel HD 520 sampled 40–60 FPS in that run, with an earlier 26 FPS sample around a screenshot.
+
+## Phase 8h • Campaign integration
+
+Added the completed Chapter 02 handoff, ward summary, replay, version 3 slot validation, weapon and creature state, carryover records and puzzle checkpoints. Moved K9 supplies away from the archive and verified pickup with the shotgun equipped. Godot 4.8 import and all 17 headless suites passed, including separate resume processes for each chapter. Rendered ward_campaign and traversal passed. Reviewed the final entrance, Matron and summary frames. Campaign tests use controlled state and positions. The rebuilt Arrival.pck passed a continuous automated New Game run through all three chapter exits with movement and interaction inputs, fixed camera direction and scripted chapter selections. Intel HD 520 ANGLE at 1152×648 sampled 33 FPS around ward entry and 59–60 FPS during the packaged ward route. These are short samples. No manual full playthrough or standalone EXE.

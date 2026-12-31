@@ -1,5 +1,24 @@
 extends "res://scripts/mission/archive.gd"
 
+const Gallery = preload("res://scripts/mission/gallery_radio.gd")
+
+func include_history(arrival: bool, gallery: bool) -> void:
+	if arrival:
+		entries.append(LOG)
+	entries.append(AUDIT)
+	if gallery:
+		entries.append(Gallery.TICKET)
+	entries.append(Gallery.REPORT)
+	previous_count = entries.size()
+
+func show_page(step: int) -> void:
+	super.show_page(step)
+	if index < previous_count:
+		if entries[index] == Gallery.TICKET:
+			page.get_node("Title").text = "02   /   Night shift"
+		elif entries[index] == Gallery.REPORT:
+			page.get_node("Title").text = "02   /   One light"
+
 func _ready() -> void:
 	opening = preload("res://assets/audio/ward.wav")
 	reply = preload("res://assets/audio/bed.wav")
