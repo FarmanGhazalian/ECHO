@@ -48,6 +48,16 @@ Run clear of the Flicker’s turquoise ring. The Custodian blocks shots while it
 
 Run Godot with `--headless --fixed-fps 60 --script tests/memory_route.gd`. Repeat with memory_combat.gd and memory_campaign.gd. Run memory_campaign.gd again with `-- resume` for fresh-process recovery.
 
+## Chapter 07 • The Core
+
+Choose **Chapter 07 • The Core** on the Lost Memories completion screen. Continue opens that screen for a completed Chapter 06 save. Earlier evidence and long guns carry over. For a preview without changing your campaign, run `scenes/main/core.tscn` with F6.
+
+Read the night operator’s log near the right rack. Use E at the left switching grid. Each cell flips itself and its horizontal and vertical neighbours. Light all nine, then match each needle to the gold mark at the right console. A turn also advances the next needle to the right. Use the arrows to select, E to activate, F to reset the current puzzle and Esc to disconnect. Disconnecting or solving saves progress in campaign mode. Combat pauses while a console is open.
+
+The Bastion takes full damage while charging and recovering. Sprint clear of its ring. Prism fires twice at the same spot. Move once its aim locks and stay clear until the second shot. After reading the census in the journal, use the centre reader and walk through the interface.
+
+Run Godot with `--headless --fixed-fps 60 --script tests/core_route.gd`. Repeat with core_combat.gd and core_campaign.gd. Run core_campaign.gd again with `-- resume` to test recovery in another process.
+
 ## Basic controls
 
 Walk with WASD, hold Shift to sprint and move the mouse to orbit. Esc toggles pause and releases the pointer. R retries the latest checkpoint. Camera sensitivity and invert Y are inspector properties on Player/Pivot.

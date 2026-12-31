@@ -1,0 +1,18 @@
+[gd_scene format=3]
+[ext_resource type="PackedScene" path="res://scenes/enemies/scout.tscn" id="base"]
+[ext_resource type="Script" path="res://scripts/ai/bastion.gd" id="brain"]
+[ext_resource type="Script" path="res://scripts/ai/core_unit.gd" id="body"]
+[node name="Bastion" instance=ExtResource("base")]
+script = ExtResource("brain")
+designation = "BASTION"
+health = 150
+detection_range = 8.0
+attack_range = 3.85
+charge_time = 1.52
+chase_speed = 3.5
+cooldown = 2.2
+damage = 32
+radial = true
+[node name="Chassis" parent="." index="1"]
+script = ExtResource("body")
+airborne = true

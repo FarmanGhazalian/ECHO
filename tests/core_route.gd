@@ -1,0 +1,36 @@
+extends "res://tests/gallery.gd"
+
+func run() -> void:
+	change_scene_to_file("res://scenes/main/core.tscn")
+	await scene_changed
+	current_scene.get_node("Player/Pivot").set_process_unhandled_input(false)
+	await ticks(20)
+	var grid := current_scene.get_node("Access")
+	await frame("city7")
+	await move_for("forward",70)
+	await move_for("left",30)
+	key(KEY_E)
+	check(paused and grid.viewing,"switchboard")
+	await ticks(6)
+	await frame("switch7")
+	for code in [KEY_E,KEY_RIGHT,KEY_RIGHT,KEY_E,KEY_DOWN,KEY_LEFT,KEY_E,KEY_DOWN,KEY_E]:
+		key(code)
+	check(not paused and grid.cells == 511,"grid powered")
+	await move_for("right",60)
+	await move_for("forward",90)
+	key(KEY_E)
+	check(paused and grid.adjusting,"phase lock")
+	await ticks(6)
+	await frame("phase7")
+	for code in [KEY_E,KEY_E,KEY_RIGHT,KEY_E,KEY_E,KEY_E,KEY_RIGHT,KEY_E]:
+		key(code)
+	check(not paused and grid.reader.enabled,"synchronised")
+	await move_for("left",30)
+	await move_for("forward",57)
+	key(KEY_E)
+	await ticks(65)
+	check(grid.get_node("Exit").unlocked,"interface")
+	print("HP ",current_scene.get_node("Player").health)
+	await move_for("forward",57)
+	check(current_scene != null and current_scene.name == "Menu","exit")
+	await finish_suite()

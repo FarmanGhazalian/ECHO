@@ -5,7 +5,7 @@ exists in the repository and tests that were actually performed.
 
 ## Current status
 
-- Phase 8 through Chapter 06. Arrival, The Facility, Containment, The Signal, The Lower Sector and Lost Memories are playable in the local Windows pack. Chapter 07 remains pending.
+- Phase 8 through Chapter 07. Arrival, The Facility, Containment, The Signal, The Lower Sector, Lost Memories and The Core are playable in the local Windows pack. Chapter 08 remains pending.
 - Verified in Godot 4.8 standalone with automated inputs. Manual review pending.
 
 ## Slice history
@@ -160,3 +160,15 @@ Added the projection gallery, captioned flashbacks, two voiced recordings, fligh
 ## Phase 8p • Lost Memories verification
 
 All 27 Godot 4.8 headless suites and six fresh-process resume checks passed. Rebuilt Arrival.pck. The first packaged run missed Chapter 02’s west relay during concurrent testing and failed despite a zero process exit code. The isolated rerun passed every milestone from New Game through the saved Chapter 06 completion with scripted inputs and camera aim. Intel HD 520 ANGLE sampled 57–60 FPS in the packaged archive after a 46 FPS transition. Short samples only. Manual end-to-end playtesting and sustained profiling remain pending. The local launcher requires installed Godot.
+
+## Phase 8q • Core greybox
+
+The headless Chapter 07 route solved the grid and linked rings and crossed the interface at 100 HP. Controlled combat verified Bastion armour, blast damage, both Prism hits and rifle kills. Corrected the grid renderer’s redundant filled-circle width after the first test. Reviewed Varga and ECHO dialogue by ear, selecting a clearer take of ECHO’s opening line.
+
+## Phase 8r • City, reactor and Chapter 07 campaign
+
+Added the panoramic chamber, animated plasma shader, rotating 3D reactor rings, two voiced messages, census, operator log and version 7 saves. Reviewed the rendered entry, puzzles and results. Fixed an uncovered strip above the city and increased panel opacity. Rendered route passed with 54–60 FPS samples on Intel HD 520 ANGLE. A two-process test with controlled positions and damage passed grid reset, paused combat, partial progress, death retry, both equipment slots, journal recovery, lift, results and replay. The retry run briefly sampled 21 FPS.
+
+## Phase 8s • The Core verification
+
+All 30 Godot 4.8 headless suites and seven fresh-process resume checks passed. An independent enumeration of the puzzle rules reached all 512 grid layouts and 64 dial settings, with shortest solutions of four flips and six turns. Rebuilt Arrival.pck and verified the saved Chapter 07 completion from New Game using scripted movement, camera aim, interactions and menu selections with an isolated slot. The packaged route evaded the elite units. Separate combat tests verified damage and kills. Intel HD 520 ANGLE sampled 54–60 FPS in The Core after a 47 FPS transition. These are short observations. Manual end-to-end playtesting and sustained profiling remain pending. The launcher uses installed Godot.

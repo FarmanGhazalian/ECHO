@@ -67,7 +67,7 @@ func _home() -> void:
 	_label("P  R  O  J  E  C  T",17,CYAN)
 	_label("E C H O",82)
 	var chapter: int = slot.get("chapter",1)
-	_label(["01     A R R I V A L","02     THE FACILITY","03     CONTAINMENT","04     THE SIGNAL","05     THE LOWER SECTOR","06     LOST MEMORIES"][chapter-1],17,GOLD)
+	_label(["01     A R R I V A L","02     THE FACILITY","03     CONTAINMENT","04     THE SIGNAL","05     THE LOWER SECTOR","06     LOST MEMORIES","07     THE CORE"][chapter-1],17,GOLD)
 	_label(Campaign.notice,15,GOLD)
 	var resume := _button("Continue",_continue,not slot.is_empty())
 	resume.disabled = slot.is_empty()
@@ -87,7 +87,7 @@ func _controls() -> void:
 func _credits() -> void:
 	_clear()
 	_label("PROJECT   ECHO",34)
-	_label("CHAPTERS   01 – 06",16,CYAN)
+	_label("CHAPTERS   01 – 07",16,CYAN)
 	_label("Built with Godot 4.8\n\nOriginal environments and characters\ncreated for PROJECT ECHO.\n\nArtwork and textures   /   OpenAI\nDialogue voices   /   OpenAI Sound",18)
 	_button("Back",_home,true)
 
@@ -120,7 +120,7 @@ func _launch(data: Dictionary) -> void:
 	Campaign.active = true
 	Campaign.checkpoint = data
 	get_tree().paused = false
-	get_tree().change_scene_to_file([Campaign.FACILITY,Campaign.GALLERY,Campaign.CONTAINMENT,Campaign.SIGNAL_ROOF,Campaign.LOWER,Campaign.MEMORY][data.version-1])
+	get_tree().change_scene_to_file([Campaign.FACILITY,Campaign.GALLERY,Campaign.CONTAINMENT,Campaign.SIGNAL_ROOF,Campaign.LOWER,Campaign.MEMORY,Campaign.CORE][data.version-1])
 
 func _gallery() -> void:
 	var last := Campaign.checkpoint
@@ -138,6 +138,9 @@ func _lower() -> void:
 func _memory() -> void:
 	_advance(Campaign.Memory.start(Campaign.checkpoint))
 
+func _core() -> void:
+	_advance(Campaign.Core.start(Campaign.checkpoint))
+
 func _advance(data: Dictionary) -> void:
 	var last := Campaign.checkpoint
 	if not Campaign.save(data):
@@ -150,6 +153,18 @@ func _advance(data: Dictionary) -> void:
 func _results() -> void:
 	_clear()
 	var data := Campaign.checkpoint
+	if data.version == 7:
+		$Art.texture = preload("res://assets/textures/core.png")
+		_label("07    /    THE CORE",18,CYAN)
+		_label("Mission complete",39)
+		_label("CITY LINK    •    ONLINE",16,GOLD)
+		_label("Evidence recovered      %d / 2" % (1 + int(data.log)),20)
+		_label("“Where do you think we go?”",20,CYAN)
+		_label("08     ECHO     /     Coming soon",16)
+		_label(failure,15,GOLD)
+		_button("Main Menu",_return_home,true)
+		_button("Replay Chapter 07",_core)
+		return
 	if data.version == 6:
 		$Art.texture = preload("res://scripts/mission/recall.gd").still(2)
 		_label("06    /    LOST MEMORIES",18,CYAN)
@@ -157,9 +172,9 @@ func _results() -> void:
 		_label("SUBJECT ZERO    •    IDENTIFIED",16,GOLD)
 		_label("Evidence recovered      %d / 2" % (1 + int(data.log)),20)
 		_label("“Both of them did.”",20,CYAN)
-		_label("07     THE CORE     /     Coming soon",16)
 		_label(failure,15,GOLD)
-		_button("Main Menu",_return_home,true)
+		_button("Chapter 07   •   The Core",_core,true)
+		_button("Main Menu",_return_home)
 		_button("Replay Chapter 06",_memory)
 		return
 	if data.version == 5:
