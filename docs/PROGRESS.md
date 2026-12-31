@@ -46,3 +46,9 @@ Added generated texture atlas, surface shader, facility art script, revised suit
 Updated project actions, player health, weapon scenes, combat scripts, README and tests/combat.gd. Added shoulder aim, camera and weapon ray checks, cooldown, placeholder synthesized shot, crosshair feedback, HP and ammo readout, ammo pickup, timed reload and a practice plate. Fixed missing action deadzones and resource ordering found by import.
 
 Final import and 14 headless traversal checks passed. All 11 scripted combat checks passed headless and rendered, including pickup, reserve, damage, cooldown, reload blocking and transfer, zero HP guard, empty magazine, cleared plate and restart. Combat test positions the player for a known shot. Three 60 FPS readings at 1152x648 on Intel HD 520 ANGLE. Reviewed startup screenshot. No manual playtest or export. Rigid suit, floating pickups and simple range props are provisional. Next is Phase 4 security unit detection.
+
+## Phase 3 visual refinement
+
+Revised facility, access and player scenes, presentation scripts, shoulder camera, loadout, HUD, materials and README. Added sector atlas, illuminated console, range shader, pickup stands, armor detailing and a heading-relative perimeter display. Reviewed startup screenshots from tests/preview.gd. Corrected armor parse error and target readability.
+
+Import, 14 headless traversal and 11 headless combat checks passed. Rendered traversal (15) and combat (11) passed. Ten short samples at 60 FPS on Intel HD 520 ANGLE at 1152x648 before final helmet cleanup. Fixed-FPS combat initially exited with WAV references pending. Added headless-only audio drain time before reset and confirmed clean verbose combat rerun. Inspected final startup frame. No manual playtest or exported build. Suit remains unrigged. Phase 4 remains next.

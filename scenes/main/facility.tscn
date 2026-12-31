@@ -1,4 +1,5 @@
 [gd_scene format=3]
+[ext_resource type="Script" path="res://scripts/instruments.gd" id="hud"]
 [ext_resource type="Script" path="res://scripts/facility_art.gd" id="art"]
 [ext_resource type="PackedScene" path="res://scenes/weapons/loadout.tscn" id="4"]
 [ext_resource type="PackedScene" path="res://scenes/missions/access.tscn" id="3"]
@@ -19,10 +20,10 @@ shading_mode = 0
 [sub_resource type="Environment" id="env"]
 ambient_light_source = 2
 ambient_light_color = Color(0.65,0.78,1,1)
-ambient_light_energy = 0.28
+ambient_light_energy = 0.19
 fog_enabled = true
 fog_light_color = Color(0.11,0.2,0.27,1)
-fog_density = 0.014
+fog_density = 0.026
 [sub_resource type="BoxMesh" id="m0"]
 size = Vector3(12,0.3,24)
 material = SubResource("steel")
@@ -91,7 +92,7 @@ position = Vector3(0,0.05,6)
 environment = SubResource("env")
 [node name="Key" type="DirectionalLight3D" parent="."]
 rotation = Vector3(-0.9,-0.6,0)
-light_energy = 0.45
+light_energy = 0.25
 [node name="Shell" type="StaticBody3D" parent="."]
 [node name="Deck0" type="MeshInstance3D" parent="Shell"]
 position = Vector3(0,-0.15,0)
@@ -280,10 +281,15 @@ font_size = 85
 [node name="Art" type="Node3D" parent="."]
 script = ExtResource("art")
 [node name="HUD" type="CanvasLayer" parent="."]
+[node name="Instruments" type="Control" parent="HUD"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("hud")
 [node name="Controls" type="Label" parent="HUD"]
 offset_left = 24.0
-offset_top = 18.0
-text = "WASD   Move      SHIFT   Sprint      MOUSE   Look      ESC   Pause      R   Restart"
+offset_top = 136.0
+text = "WASD   Move      SHIFT   Sprint      MOUSE   Look      ESC   Pause      R   Restart      E   Use      RMB   Aim      LMB   Fire      F   Reload"
 theme_override_colors/font_shadow_color = Color(0,0,0,1)
 [node name="Pause" type="Label" parent="HUD"]
 anchors_preset = 15
@@ -294,4 +300,4 @@ vertical_alignment = 1
 theme_override_font_sizes/font_size = 32
 theme_override_colors/font_outline_color = Color(0,0,0,1)
 theme_override_constants/outline_size = 8
-text = "PAUSED\nEsc   Resume     /     R   Restart"
+text = "PAUSED\nEsc   Resume     /     R   Restart      E   Use      RMB   Aim      LMB   Fire      F   Reload"

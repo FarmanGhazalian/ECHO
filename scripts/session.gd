@@ -15,3 +15,4 @@ func _set_paused(value: bool) -> void:
 	get_tree().paused = value
 	$HUD/Pause.visible = value
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if value else Input.MOUSE_MODE_CAPTURED
+	$HUD/Controls.visible = value

@@ -5,7 +5,7 @@ extends Node3D
 @onready var suit: Node3D = $"../Player/Suit"
 var equipped := false
 @onready var model := $Pickup/Model
-@onready var pivot: Node3D = $"../Player/Pivot"
+@onready var pivot = $"../Player/Pivot"
 @onready var camera: Camera3D = pivot.get_node("Arm/Camera")
 @onready var ammo := $Ammo
 var trigger := false
@@ -14,6 +14,8 @@ func _ready() -> void:
 	pickup.used.connect(_equip)
 
 func _physics_process(_delta: float) -> void:
+	if not equipped:
+		pivot.shoulder(0.48)
 	if equipped:
 		_update_weapon()
 		return
@@ -45,12 +47,10 @@ func _equip() -> void:
 func _update_weapon() -> void:
 	var hp: int = $"../Player".health
 	var aiming := Input.is_action_pressed("aim") and hp > 0
-	pivot.position.x = 0.0
-	pivot.position.z = 0.0
+	pivot.shoulder(0.52 if aiming else 0.48)
 	if aiming:
-		pivot.position += pivot.basis.x * 0.52
 		suit.rotation.y = pivot.rotation.y
-	camera.fov = 54 if aiming else 75
+	camera.fov = 47 if aiming else 58
 	suit.get_node("Arm9").rotation.x = 1.46 if aiming else 0.0
 	suit.get_node("Glove2").position = Vector3(0.345,1.16,-0.34) if aiming else Vector3(0.345,0.875,0)
 	model.position = Vector3(0.345,1.3,-0.4) if aiming else Vector3(0.345,0.93,-0.1)
@@ -66,4 +66,4 @@ func _update_weapon() -> void:
 		hint = "RELOADING"
 	elif model.rounds == 0:
 		hint = "F   RELOAD" if model.reserve else "EMPTY"
-	status.text = "%s   HP %d    K9   %02d / %02d" % [hint, hp, model.rounds, model.reserve]
+	status.text = "%s    K9   %02d / %02d" % [hint, model.rounds, model.reserve]

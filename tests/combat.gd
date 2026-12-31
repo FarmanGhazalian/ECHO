@@ -48,6 +48,9 @@ func run() -> void:
 		await ticks(18)
 	check(gun.model.rounds == 0 and gun.get_node("Target").health == 0, "empty and target cleared")
 	Input.action_release("aim")
+	# Fixed FPS simulation can outrun the audio thread during headless tests.
+	if DisplayServer.get_name() == "headless":
+		OS.delay_msec(220)
 	key(KEY_R)
 	await ticks(10)
 	check(not current_scene.get_node("Loadout").equipped, "reset")
