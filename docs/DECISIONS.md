@@ -24,3 +24,7 @@ Preserve R for restart and use F for reload. Fire only while aiming. Use the cam
 Use a close shoulder camera with a lateral clearance ray, shared materials, local shadowless lights and a compact HUD. Retain Compatibility and the existing mission. Reflected highlights are partly painted into surfaces. The map only depicts the perimeter and player heading. The head remains helmeted to preserve character identity.
 
 assets/textures/sector.png generated for ECHO with OpenAI image generation using the user-supplied visual reference. No separate attribution instructions supplied. Usage subject to applicable terms and reference rights. Range shader and added geometry authored in project.
+
+## Articulated responder
+
+User requested a visible human like the reference. Chose a short-haired adult male appearance without changing story identity. Replaced the project-authored placeholder with shaped mesh sections, speed-based stride and two-link limb solvers using native Godot. This avoids adding a rig importer or third-party character dependency. The trade-off is less natural joint deformation than skinned animation. OpenAI image generation produced assets/textures/responder.png for the project from an original description. No separate third-party attribution supplied. Applicable OpenAI terms govern use. Reused sector.png for the back plate.

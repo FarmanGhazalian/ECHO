@@ -52,3 +52,9 @@ Final import and 14 headless traversal checks passed. All 11 scripted combat che
 Revised facility, access and player scenes, presentation scripts, shoulder camera, loadout, HUD, materials and README. Added sector atlas, illuminated console, range shader, pickup stands, armor detailing and a heading-relative perimeter display. Reviewed startup screenshots from tests/preview.gd. Corrected armor parse error and target readability.
 
 Import, 14 headless traversal and 11 headless combat checks passed. Rendered traversal (15) and combat (11) passed. Ten short samples at 60 FPS on Intel HD 520 ANGLE at 1152x648 before final helmet cleanup. Fixed-FPS combat initially exited with WAV references pending. Added headless-only audio drain time before reset and confirmed clean verbose combat rerun. Inspected final startup frame. No manual playtest or exported build. Suit remains unrigged. Phase 4 remains next.
+
+## Armored human responder
+
+Replaced the original rigid player visuals with runtime geometry in scripts/player/responder_mesh.gd and joint animation in armor.gd. Updated the player scene, facility art and loadout, and connected recoil to successful K9 shots. The original player collision capsule is unchanged. The camera widens its follow distance on sprints.
+
+Godot 4.8 import passed. Headless traversal (14) and combat (11) checks passed. Rendered traversal (15) and combat (11) passed with ten 60 FPS samples at 1152x648 on Intel HD 520 via ANGLE. Rendered tests/responder.gd passed nine state checks and saved five frames. Inspected gameplay frames for pose, face, armor and recoil. Fixed wrist seams and corrected arm swing. No manual playthrough or export. Procedural gait can slide on turns and slopes. Face is static and shoulders are segmented. Next roadmap phase is security AI.

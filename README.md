@@ -18,3 +18,5 @@ Walk forward to the K9 on the right and press E to equip.
 Hold right mouse to aim and click left mouse to fire. F reloads. Press E at the ammo box with the pistol equipped. The orange range plate to the right takes four hits. Run --script tests/combat.gd for the scripted combat check.
 
 Press Esc for the control guide. The upper-right map shows your heading and the facility perimeter. The bottom-left blue bar shows health. Restore power at the blue-lit console to the left of the circular door.
+
+The armored responder walks with WASD and sprints with Shift. Equip the K9 with E, hold right mouse and click left to fire. Run --fixed-fps 60 --script tests/responder.gd for pose checks and five gameplay frames under .godot/.
