@@ -100,3 +100,7 @@ Godot 4.8 import and nine headless suites passed (save, arrival, relay, story, t
 ## Phase 8a • The Facility blockout
 
 Added the gallery, shared HUD, two security variants, cell and relay puzzles. Fixed a blocked west lane. Godot 4.8 headless gallery input traversal, gallery_combat (attack, K9 destruction, locked socket, wrong order) and Arrival passed. Early forced quit reported audio resources in use. Normal test teardown ran cleanly. Presentation and campaign integration pending.
+
+## Phase 8b • Observation gallery and story
+
+Added the accelerator vista, lab lighting, order clue, voiced Varga and ECHO transmissions, subtitles and two journal records. Listened to both clips. Inspected rendered gameplay and lowered relay signs to clear the threat alert. Godot import, gallery_story, gallery_combat, gallery and original story headless suites passed. The story test forces voice completion to check queued playback.

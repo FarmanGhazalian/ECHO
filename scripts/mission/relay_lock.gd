@@ -16,7 +16,8 @@ func _ready() -> void:
 		var relay = relays[i]
 		relay.prompt = "Pulse relay %d" % (i+1)
 		relay.used.connect(_pulse.bind(i+1))
-		relay.get_node("Sign").font_size = 44
+		relay.get_node("Sign").font_size = 32
+		relay.get_node("Sign").position.y = 0.66
 	_show_order()
 
 func _take_cell() -> void:

@@ -7,11 +7,11 @@ func move_for(action: String, frames: int) -> void:
 	Input.action_release(action)
 	Input.action_release("sprint")
 	await ticks(21)
-	print(current_scene.get_node("Player").position, " ", current_scene.get_node("Access").prompt.text)
 
 func run() -> void:
 	change_scene_to_file("res://scenes/main/gallery.tscn")
 	await scene_changed
+	current_scene.get_node("Player/Pivot").set_process_unhandled_input(false)
 	await ticks(12)
 	var access := current_scene.get_node("Access")
 	var player := current_scene.get_node("Player")

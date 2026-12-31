@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" path="res://scenes/enemies/scout.tscn" id="scout"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/warden.tscn" id="warden"]
 [ext_resource type="Script" path="res://scripts/mission/gallery_art.gd" id="art"]
+[ext_resource type="Script" path="res://scripts/mission/gallery_radio.gd" id="radio"]
 [sub_resource type="Environment" id="env"]
 background_mode = 1
 background_color = Color(0.01,0.02,0.04,1)
@@ -52,6 +53,7 @@ enemy = ExtResource("scout")
 position = Vector3(0,0,6)
 detection_range = 6.6
 [node name="Archive" parent="." instance=ExtResource("story")]
+script = ExtResource("radio")
 position = Vector3(7.1,0,7)
 [node name="HUD" parent="." instance=ExtResource("hud")]
 [node name="EntryCheckpoint" type="Marker3D" parent="."]

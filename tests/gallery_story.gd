@@ -1,0 +1,30 @@
+extends "res://tests/responder.gd"
+
+func run() -> void:
+	change_scene_to_file("res://scenes/main/gallery.tscn")
+	await scene_changed
+	await ticks(12)
+	var archive := current_scene.get_node("Archive")
+	var player := current_scene.get_node("Player")
+	check(archive.voice.stream.resource_path.ends_with("lights.wav"),"Varga recording")
+	player.position = Vector3(4,0,8.5)
+	await ticks(6)
+	key(KEY_E)
+	check(paused and archive.entries.size() == 1 and archive.page.get_node("Title").text == "Night shift","optional ticket")
+	await frame("ticket")
+	key(KEY_J)
+	player.position = Vector3(-4,0,10)
+	await ticks(6)
+	key(KEY_E)
+	player.position = Vector3(-2.7,0,3.4)
+	await ticks(6)
+	key(KEY_E)
+	check(archive.entries.size() == 2,"mandatory load report")
+	if archive.pending:
+		archive.voice.finished.emit()
+	check(archive.voice.stream.resource_path.ends_with("promise.wav"),"ECHO reply")
+	key(KEY_J)
+	check(paused and archive.page.get_node("Title").text == "One light","report readable")
+	key(KEY_ESCAPE)
+	check(not paused,"resume")
+	await finish_suite()
