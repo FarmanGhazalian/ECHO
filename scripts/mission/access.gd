@@ -17,12 +17,18 @@ func _physics_process(_delta: float) -> void:
 	for point in [power, reader]:
 		if point.available():
 			prompt.text = "[E]   " + point.prompt
-			if Input.is_action_just_pressed("interact"):
-				point.interact()
-				prompt.text = ""
 			return
 	if power.enabled and reader.has_overlapping_bodies():
 		prompt.text = "Locked   /   Power offline"
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("interact"):
+		for point in [power, reader]:
+			if point.available():
+				point.interact()
+				prompt.text = ""
+				get_viewport().set_input_as_handled()
+				return
 
 func _restore() -> void:
 	$Power/Sign.text = "ONLINE"
