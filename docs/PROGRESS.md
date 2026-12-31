@@ -5,7 +5,7 @@ exists in the repository and tests that were actually performed.
 
 ## Current status
 
-- Phase 8 through Chapter 07. Arrival, The Facility, Containment, The Signal, The Lower Sector, Lost Memories and The Core are playable in the local Windows pack. Chapter 08 remains pending.
+- Phase 8 campaign and Phase 9 ending flow implemented. All eight chapters and the three illustrated epilogues are playable in the local Windows pack.
 - Verified in Godot 4.8 standalone with automated inputs. Manual review pending.
 
 ## Slice history
@@ -176,3 +176,7 @@ All 30 Godot 4.8 headless suites and seven fresh-process resume checks passed. A
 ## Phase 8t • ECHO encounter
 
 Added Aegis, a three-stage defence with a glowing weak point, reinforcements, phase checkpoints and crossing beams. Added the letter, vow and final recordings. Reviewed both voice clips and the rendered chamber, boss phases and decision screen. Headless and rendered scripted traversal spent 36 rifle rounds and reached the choice at 17 HP. Intel HD 520 ANGLE sampled 37–60 FPS with frame capture.
+
+## Phase 9 • Decisions, ending recovery and campaign verification
+
+Confirmed all three endings, cancellation, saved outcomes, replay, revisiting the interface and fresh-process recovery. Reviewed the three rendered epilogues. Restored Chapter 02’s original promise.wav after a filename collision, verified its Git blob and reimported the finale under vow.wav. All 33 headless suites and eight chapter resume checks passed. An additional two-process ending recovery suite passed unlock persistence, cancelling New Game and starting Arrival. Controlled tests include repositioning and direct damage. Rebuilt Arrival.pck and ran New Game through all eight chapters and all three confirmed outcomes with scripted controls, camera aim and a separate slot. The final fight finished at 17 HP. Intel HD 520 ANGLE sampled 40–56 FPS in packaged combat after a 38 FPS transition during concurrent testing. A separate campaign test briefly sampled 15 FPS. Short measurements only. Manual full playtest, sustained profiling and standalone EXE verification remain pending.
