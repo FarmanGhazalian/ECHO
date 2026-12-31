@@ -1,16 +1,16 @@
 # PROJECT: ECHO
 
-Open project.godot in Godot 4.8 stable and press F5. The current prototype starts inside the ECHO-9 greybox.
+Open project.godot in Godot 4.8 stable and press F5. Select New Game for Chapter 01, Arrival. Continue resumes a saved checkpoint or shows your completed chapter summary.
 
-Walk with WASD, hold Shift to sprint and move the mouse to orbit. Esc toggles pause and releases the pointer. R resets the scene even while paused. Camera sensitivity and invert Y are inspector properties on Player/Pivot.
+Walk with WASD, hold Shift to sprint and move the mouse to orbit. Esc toggles pause and releases the pointer. R retries the latest checkpoint. Camera sensitivity and invert Y are inspector properties on Player/Pivot.
 
-For a manual check, walk through the illuminated opening, sprint to the far wall, orbit against the wall and inspect the corners. Pause, resume and restart. The suit is a rigid placeholder.
+For a manual check, walk through the illuminated opening, sprint to the far wall, orbit against the wall and inspect the corners. Pause, resume and restart. Check the animated responder and camera near the doorway.
 
 From the repository root run the Godot console executable with `--headless --import`, then `--headless --fixed-fps 60 --script tests/traversal.gd`. Omit --headless and --fixed-fps 60 for the rendered mouse test.
 
 ## Security access
 
-Go through the lit opening. Approach the POWER panel left of the security door and press E. Move to the door, press E again and walk through. The completion message ends this prototype. Press R to replay.
+Go through the lit opening. Approach the POWER panel left of the security door and press E. Move to the door, press E again and walk through. Cross the threshold for the mission summary. Choose Replay Chapter 01 to start again.
 Walk forward to the K9 on the right and press E to equip.
 
 ## K9 range
@@ -29,4 +29,12 @@ Run --script tests/security.gd to exercise both outcomes. Toggle debug_state on 
 
 ## Phase 5 • Evidence
 
-Listen to the opening transmission and approach the portrait terminal to the left of the first doorway. E recovers the optional log. Restore power to retrieve the second record. J opens the journal, arrows cycle entries and J or Esc resumes. Reading pauses combat and radio playback. Restarting clears the journal. Run --script tests/story.gd to check the story flow.
+Listen to the opening transmission and approach the portrait terminal to the left of the first doorway. E recovers the optional log. Restore power to retrieve the second record. J opens the journal, arrows cycle entries and J or Esc resumes. Reading pauses combat and radio playback. New Game and Replay clear the journal. Checkpoint retries preserve collected entries. Run --script tests/story.gd to check the story flow.
+
+## Chapter 01 saves and builds
+
+The game saves on chapter start, pistol and ammo pickups, discovery, robot destruction, power restoration, door opening and completion. Esc opens Save checkpoint, Retry and Main menu. Save before leaving to keep changes since the last milestone. Retries use a safe spawn in the entry hall or beyond the doorway after S-09 falls. Robot health is retained but patrol position resets. One local slot lives at user://arrival.json with the previous checkpoint in arrival.json.bak.
+
+Run the project with F5 or use a Godot 4.8 executable with --main-pack .godot/builds/Arrival.pck from the project directory. To regenerate the local pack, create .godot/builds and run Godot with --headless --export-pack "Windows Desktop" .godot/builds/Arrival.pck. No Windows executable is bundled.
+
+Run --headless --fixed-fps 60 --script tests/arrival.gd for the input-only route. Run --script tests/chapter.gd first, then repeat with -- resume appended in a second process of the same display type. These use isolated test slots. The earlier tests target the facility directly.

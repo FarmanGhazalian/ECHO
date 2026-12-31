@@ -4,7 +4,7 @@ func _initialize() -> void:
 	capture.call_deferred()
 
 func capture() -> void:
-	change_scene_to_file(ProjectSettings.get_setting("application/run/main_scene"))
+	change_scene_to_file("res://scenes/main/facility.tscn")
 	await scene_changed
 	for i in 45:
 		await process_frame
