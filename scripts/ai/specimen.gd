@@ -1,4 +1,4 @@
-extends Node3D
+extends "res://scripts/ai/anatomy.gd"
 
 var spine := Node3D.new()
 var skull := Node3D.new()
@@ -10,60 +10,11 @@ var skin: ShaderMaterial
 var bone: ShaderMaterial
 var phase := 0.0
 var flinch := 0.0
+var trail: MeshInstance3D
 var swipe := 0.0
 
-func shell(tile: Vector2, frontal := false, tint := Color.WHITE) -> ShaderMaterial:
-	var mat := ShaderMaterial.new()
-	mat.shader = preload("res://assets/textures/specimen.gdshader")
-	mat.set_shader_parameter("atlas",preload("res://assets/textures/specimen.png"))
-	mat.set_shader_parameter("tile",tile)
-	mat.set_shader_parameter("frontal",frontal)
-	mat.set_shader_parameter("tint",tint)
-	return mat
-
-func carapace(parent: Node3D, at: Vector3, dimensions: Vector3, tile: Vector2) -> void:
-	var part := MeshInstance3D.new()
-	var mesh := SphereMesh.new()
-	mesh.radius = 1
-	mesh.height = 2
-	mesh.radial_segments = 24
-	mesh.rings = 12
-	mesh.material = shell(tile,true)
-	part.mesh = mesh
-	part.scale = dimensions
-	part.position = at
-	parent.add_child(part)
-
-func segment(parent: Node3D, a: Vector3, b: Vector3, radius: float, mat: Material, tip := false) -> void:
-	var node := MeshInstance3D.new()
-	var length := a.distance_to(b)
-	if tip:
-		var cone := CylinderMesh.new()
-		cone.radial_segments = 7
-		cone.top_radius = 0
-		cone.bottom_radius = radius
-		cone.height = length
-		node.mesh = cone
-	else:
-		var oval := SphereMesh.new()
-		oval.radial_segments = 10
-		oval.rings = 5
-		oval.radius = radius
-		oval.height = length + radius
-		node.mesh = oval
-	node.material_override = mat
-	node.position = (a+b)*0.5
-	node.quaternion = Quaternion(Vector3.UP,a.direction_to(b))
-	parent.add_child(node)
-
-func joint(parent: Node3D, at: Vector3) -> Node3D:
-	var pivot := Node3D.new()
-	pivot.position = at
-	parent.add_child(pivot)
-	return pivot
-
 func _ready() -> void:
-	var alpha: bool = get_parent().designation == "MATRON"
+	var alpha: bool = get_parent().designation in ["MATRON","SPITTER"]
 	skin = shell(Vector2.RIGHT, false, Color("ffbcae") if alpha else Color.WHITE)
 	bone = shell(Vector2.DOWN)
 	add_child(spine)
@@ -93,10 +44,25 @@ func _ready() -> void:
 		segment(thigh,Vector3.ZERO,knee,0.18,skin)
 		segment(thigh,knee,ankle,0.12,skin)
 		segment(thigh,ankle,Vector3(s*0.09,-1.05,0.26),0.096,bone,true)
+	if get_parent().designation == "RIPPER":
+		for arm in limbs:
+			segment(arm,Vector3(0,-0.86,0.39),Vector3(0,-1.5,0.94),0.13,bone,true)
 	skull.add_child(light)
 	light.position.z = 0.79
 	light.light_color = Color("ff280d")
 	light.omni_range = 2.4
+	if get_parent().designation == "SPITTER":
+		light.light_color = Color("80ff29")
+		trail = MeshInstance3D.new()
+		trail.mesh = BoxMesh.new()
+		var venom := StandardMaterial3D.new()
+		venom.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		venom.albedo_color = light.light_color
+		trail.material_override = venom
+		trail.hide()
+		add_child(trail)
+		for side in [-1,1]:
+			segment(spine,Vector3(0.41*side,0.54,0.12),Vector3(0.52*side,0.9,-0.18),0.21,bone)
 	add_child(cry)
 	var audio := AudioStreamWAV.new()
 	var bytes := PackedByteArray()
@@ -108,7 +74,7 @@ func _ready() -> void:
 	audio.mix_rate = 22050
 	cry.stream = audio
 
-func animate(delta: float, speed: float, windup: float, _target: Vector3) -> void:
+func animate(delta: float, speed: float, windup: float, target: Vector3) -> void:
 	phase += delta*(2.5+speed*3)
 	flinch = move_toward(flinch,0,delta*5)
 	swipe = move_toward(swipe,0,delta*3)
@@ -122,6 +88,15 @@ func animate(delta: float, speed: float, windup: float, _target: Vector3) -> voi
 	skull.rotation.z = 0.16*sin(phase*0.63)
 	light.light_energy = 0.55 + windup*4 + flinch*11
 
+	if trail:
+		trail.visible = windup > 0 or swipe > 0.7
+		if trail.visible:
+			var start := skull.global_position
+			var thickness := 0.045 if swipe > 0.7 else 0.009
+			trail.global_position = start.lerp(target,0.5)
+			trail.look_at(target)
+			trail.mesh.size = Vector3(thickness,thickness,start.distance_to(target))
+
 func blast() -> void:
 	swipe = 1
 	cry.pitch_scale = 1.25
@@ -131,6 +106,8 @@ func impact() -> void:
 	flinch = 1
 
 func destroy() -> void:
+	if trail:
+		trail.hide()
 	cry.pitch_scale = 0.61
 	cry.play()
 	var fall := create_tween().set_parallel()

@@ -1,0 +1,13 @@
+[gd_scene format=3]
+[ext_resource type="PackedScene" path="res://scenes/enemies/specimen.tscn" id="base"]
+[node name="Spitter" instance=ExtResource("base")]
+designation = "SPITTER"
+detection_range = 32.0
+health = 100
+damage = 18
+attack_range = 11.0
+charge_time = 1.65
+chase_speed = 2.1
+cooldown = 2.5
+[node name="Chassis" parent="." index="1"]
+scale = Vector3(0.85,1.12,0.9)

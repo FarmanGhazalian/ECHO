@@ -1,0 +1,40 @@
+extends "res://tests/gallery_campaign.gd"
+
+func run() -> void:
+	change_scene_to_file("res://scenes/main/lower.tscn")
+	await scene_changed
+	await ticks(10)
+	var hero := current_scene.get_node("Player")
+	var boss := current_scene.get_node("Choir")
+	var gun = current_scene.get_node("Loadout").guns[0]
+	boss.take_damage(500)
+	check(boss.health == 960,"dormant shield")
+	await visit(-3,-7.7)
+	check(current_scene.get_node("Access/Power").enabled,"sealed vault")
+	check(boss.guard_health() == 75,"ripper")
+	boss.minion.take_damage(75)
+	gun.rounds = 0
+	gun.reserve = 0
+	await visit(-4.5,7)
+	check(gun.rounds == gun.spec.capacity and gun.reserve > 0,"resupply")
+	await ticks(130)
+	check(boss.warning.visible and not boss.circle and boss.in_danger(),"lane locked")
+	Input.action_press("right")
+	await ticks(44)
+	Input.action_release("right")
+	await ticks(41)
+	check(hero.health == 100,"lane dodge")
+	await ticks(210)
+	check(hero.health == 70,"lane damage")
+	boss.take_damage(960)
+	boss.take_damage(960)
+	check(boss.health == 480 and boss.guard_health() == 100,"phase shield and Spitter")
+	boss.minion.take_damage(100)
+	await ticks(200)
+	check(boss.circle and boss.warning.visible,"area warning")
+	await ticks(90)
+	check(hero.health == 30,"area damage")
+	check(current_scene.get_node("Access/Supply").enabled,"supply resets")
+	boss.take_damage(480)
+	check(boss.health == 0 and boss.collision_layer == 0 and boss.guard_health() == 0,"cleared")
+	await finish_suite()
