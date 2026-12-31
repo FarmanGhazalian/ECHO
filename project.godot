@@ -11,10 +11,14 @@ config_version=5
 [application]
 
 config/name="Echo"
+run/main_scene="res://scenes/main/facility.tscn"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 config/icon="res://icon.svg"
 
 [display]
+
+window/size/viewport_width=1152
+window/size/viewport_height=648
 
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
@@ -22,6 +26,16 @@ window/stretch/aspect="expand"
 [gui]
 
 common/auto_focus_strategy=1
+
+[input]
+
+left={"deadzone": 0.5, "events": [Object(InputEventKey,"physical_keycode":65)]}
+right={"deadzone": 0.5, "events": [Object(InputEventKey,"physical_keycode":68)]}
+forward={"deadzone": 0.5, "events": [Object(InputEventKey,"physical_keycode":87)]}
+back={"deadzone": 0.5, "events": [Object(InputEventKey,"physical_keycode":83)]}
+sprint={"deadzone": 0.5, "events": [Object(InputEventKey,"physical_keycode":4194325)]}
+pause_game={"deadzone": 0.5, "events": [Object(InputEventKey,"physical_keycode":4194305)]}
+restart={"deadzone": 0.5, "events": [Object(InputEventKey,"physical_keycode":82)]}
 
 [input_devices]
 

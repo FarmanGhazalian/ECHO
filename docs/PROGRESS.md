@@ -5,11 +5,8 @@ exists in the repository and tests that were actually performed.
 
 ## Current status
 
--   Overall phase: Phase 0 --- Repository and environment discovery
--   Current slice: Initial repository audit
--   Status: Verified audit
--   Last verified build: Not yet verified
--   Known blockers: No main scene.
+- Phase 1 facility traversal
+- Verified in Godot 4.8 standalone with automated inputs. Manual review pending.
 
 ## Slice history
 
@@ -24,6 +21,10 @@ exists in the repository and tests that were actually performed.
 
 Verified the baseline and recorded inventory, risks and tests in docs/PROJECT_AUDIT.md. Only audit and progress docs changed. Editor import passed, game launch blocked by missing main scene. FPS unavailable.
 
-## Next slice
+## Phase 1 facility traversal, 2026-12-31
 
-Phase 1 facility traversal.
+Added the main facility and player scenes, project input map, player and session scripts, traversal test, README and decision entry. Resolved initial scene decimal and pitch type errors. Editor import passed. Headless and rendered tests passed for floor, walking, pause, sprint through the opening, wall collision, spring arm retraction and restart. Rendered synthetic mouse motion passed. Normal game launch passed.
+
+Intel HD 520, driver 31.0.101.2111, 1152x648, VSync on. Godot warned about OpenGL support and automatically used ANGLE. Two stationary FPS readings and one traversal reading were 60. Short samples only. No manual camera comfort review or exported build test.
+
+Next slice is a powered access door and objective.
