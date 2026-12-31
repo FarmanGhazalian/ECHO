@@ -28,8 +28,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		if event.is_action_pressed("fire"):
 			trigger = true
 		if event.is_action_pressed("interact") and ammo.available():
-			ammo.interact()
 			model.reserve += 8
+			ammo.interact()
 			ammo.hide()
 			get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("interact") and pickup.available():

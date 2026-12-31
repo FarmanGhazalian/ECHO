@@ -47,3 +47,13 @@ func _finish(_body: Node3D) -> void:
 	$Exit.set_deferred("monitoring", false)
 	objective.text = "ACCESS COMPLETE   /   Sector 09 reached. Press R to replay."
 	completed.emit()
+
+func restore_progress(powered: bool, opened: bool) -> void:
+	if powered:
+		power.enabled = false
+		_restore()
+	if opened:
+		reader.enabled = false
+		$Reader/Sign.text = "OPEN"
+		objective.text = "Cross the security threshold."
+		$Door.position.y = 5.2
