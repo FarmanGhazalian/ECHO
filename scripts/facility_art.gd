@@ -29,6 +29,7 @@ func _ready() -> void:
 		light.omni_range = 6.5
 		light.light_energy = 4.6
 		add_child(light)
+		preload("res://scripts/mission/haze.gd").attach(light)
 	$"../Sign".hide()
 	$"../Access/Panel/Mesh".material_override = wall
 	$"../Access/Door/Mesh".scale.y = 0.8

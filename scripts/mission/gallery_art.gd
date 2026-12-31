@@ -1,5 +1,37 @@
 extends StaticBody3D
 
+func _enter_tree() -> void:
+	_batch_scenery.call_deferred()
+
+func _batch_scenery() -> void:
+	# Wait for all moving assemblies and pickups to acquire their children.
+	var groups := {}
+	for part in get_children():
+		if not part is MeshInstance3D or not part.mesh is BoxMesh or part.get_child_count():
+			continue
+		var mat: Material = part.mesh.material
+		if mat in [steel,panel,cyan,amber] and part.visible and not part.material_override:
+			if not groups.has(mat):
+				groups[mat] = []
+			groups[mat].append(part)
+	for mat in groups:
+		var parts: Array = groups[mat]
+		if parts.size() < 4:
+			continue
+		var cube := BoxMesh.new()
+		cube.material = mat
+		var batch := MultiMesh.new()
+		batch.transform_format = MultiMesh.TRANSFORM_3D
+		batch.mesh = cube
+		batch.instance_count = parts.size()
+		for i in parts.size():
+			var part: MeshInstance3D = parts[i]
+			batch.set_instance_transform(i,part.transform.scaled_local(part.mesh.size))
+			part.queue_free()
+		var group := MultiMeshInstance3D.new()
+		group.multimesh = batch
+		add_child(group)
+
 func box(at: Vector3, size: Vector3, material: Material, solid := true) -> MeshInstance3D:
 	var model := MeshInstance3D.new()
 	var mesh := BoxMesh.new()
@@ -47,6 +79,7 @@ func light(at: Vector3, tint: Color, energy := 4.0) -> void:
 	lamp.omni_range = 5.8
 	lamp.light_energy = energy
 	add_child(lamp)
+	preload("res://scripts/mission/haze.gd").attach(lamp)
 
 func label(at: Vector3, message: String, tint: Color, points: int) -> void:
 	var sign := Label3D.new()
