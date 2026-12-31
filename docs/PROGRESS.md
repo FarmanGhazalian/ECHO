@@ -5,7 +5,7 @@ exists in the repository and tests that were actually performed.
 
 ## Current status
 
-- Phase 2 security access
+- Phase 3 pistol pickup
 - Verified in Godot 4.8 standalone with automated inputs. Manual review pending.
 
 ## Slice history
@@ -33,5 +33,6 @@ Integrated scenes/missions/access.tscn into the facility, added the E action, in
 
 Automated verification passed. After sandbox log and certificate errors, repeated editor import and headless and rendered tests with normal access. All 14 headless and 15 rendered checks passed, including out-of-range rejection, locked collision, both prompts, power state, crossing, completion and restart. The test walks the route using scripted actions. Seven rendered samples measured 59–60 FPS at 1152x648 on the same ANGLE setup. Manual play and export remain unverified.
 
-Next slice is Phase 3 pistol acquisition and equip.
+## Phase 3a pistol pickup
 
+Added pistol and loadout scenes, combat script and tests/combat.gd to the facility. E transfers the one world model to the suit. Editor import and headless traversal passed along with reach, prompt, equip, single use and reset checks. Firing pending. Next is the requested facility art pass.
