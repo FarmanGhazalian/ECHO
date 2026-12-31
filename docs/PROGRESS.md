@@ -96,3 +96,7 @@ Moved the K9 stats to data/weapons/k9.tres with an inspector-editable weapon_spe
 Arrival and Relay share mission startup, enemy spawning, checkpoint markers, pickups, terminal, gate and exit. Route resources drive objectives, labels, prompts, gate timing and destination. Relay uses the existing art and scripts in a separate test room. See [Building a mission](MISSIONS.md).
 
 Godot 4.8 import and nine headless suites passed (save, arrival, relay, story, traversal, combat, responder, security and two-process chapter). The rendered Relay test covered the configured spawn, pickup, console, R retry, gate, return to menu and isolated slot. Reviewed the screenshot and moved range styling into shared scenes. Rebuilt Arrival.pck and passed the rendered input-only route through completion. Short Intel HD 520 ANGLE samples measured 55–60 FPS in Relay and 59–60 FPS in packaged Arrival. No manual playthrough. Phase 8 campaign chapters remain pending.
+
+## Phase 8a • The Facility blockout
+
+Added the gallery, shared HUD, two security variants, cell and relay puzzles. Fixed a blocked west lane. Godot 4.8 headless gallery input traversal, gallery_combat (attack, K9 destruction, locked socket, wrong order) and Arrival passed. Early forced quit reported audio resources in use. Normal test teardown ran cleanly. Presentation and campaign integration pending.

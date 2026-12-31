@@ -13,7 +13,9 @@ enum State { PATROL, DETECT, CHASE, CHARGE, RECOVER, HIT, DEAD }
 @onready var player := $"../Player"
 @onready var chassis := $Chassis
 @onready var home := global_position
-var health := 125
+@export var designation := "S-09"
+@export var health := 125
+@onready var max_health := health
 var state := State.PATROL
 var clock := 0.0
 var lock := Vector3.ZERO

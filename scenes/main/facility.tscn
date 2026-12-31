@@ -2,7 +2,7 @@
 [ext_resource type="PackedScene" path="res://scenes/missions/archive.tscn" id="story"]
 [ext_resource type="Script" path="res://scripts/mission/enemy_spawn.gd" id="bot"]
 [ext_resource type="Script" path="res://scripts/mission/checkpoint.gd" id="check"]
-[ext_resource type="Script" path="res://scripts/instruments.gd" id="hud"]
+[ext_resource type="PackedScene" path="res://scenes/components/hud.tscn" id="hud"]
 [ext_resource type="Script" path="res://scripts/facility_art.gd" id="art"]
 [ext_resource type="PackedScene" path="res://scenes/weapons/loadout.tscn" id="4"]
 [ext_resource type="PackedScene" path="res://scenes/missions/access.tscn" id="3"]
@@ -287,62 +287,7 @@ position = Vector3(-2.4,0,-5.7)
 [node name="Archive" parent="." instance=ExtResource("story")]
 [node name="Art" type="Node3D" parent="."]
 script = ExtResource("art")
-[node name="HUD" type="CanvasLayer" parent="."]
-[node name="Instruments" type="Control" parent="HUD"]
-anchor_right = 1.0
-anchor_bottom = 1.0
-mouse_filter = 2
-script = ExtResource("hud")
-[node name="Shade" type="ColorRect" parent="HUD"]
-anchor_right = 1.0
-anchor_bottom = 1.0
-color = Color(0.012,0.036,0.069,0.86)
-mouse_filter = 2
-[node name="Controls" type="Label" parent="HUD"]
-offset_left = 0.0
-anchor_right = 1.0
-horizontal_alignment = 1
-offset_top = 528.0
-text = "WASD   Move      SHIFT   Sprint      MOUSE   Look      ESC   Pause      R   Retry      E   Use      RMB   Aim      LMB   Fire      F   Reload"
-theme_override_colors/font_shadow_color = Color(0,0,0,1)
-[node name="Pause" type="Label" parent="HUD"]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-horizontal_alignment = 1
-vertical_alignment = 1
-theme_override_font_sizes/font_size = 32
-theme_override_colors/font_outline_color = Color(0,0,0,1)
-theme_override_constants/outline_size = 8
-text = "PAUSED"
-offset_bottom = -180.0
-[node name="Save" type="Label" parent="HUD"]
-offset_left = 54.0
-offset_top = 100.0
-theme_override_colors/font_color = Color(1,0.78,0.32,1)
-theme_override_constants/outline_size = 5
-theme_override_colors/font_outline_color = Color(0,0,0,1)
-[node name="Actions" type="VBoxContainer" parent="HUD"]
-anchor_left = 0.5
-anchor_right = 0.5
-anchor_top = 0.5
-anchor_bottom = 0.5
-offset_left = -163.0
-offset_right = 163.0
-offset_top = -40.0
-theme_override_constants/separation = 7
-[node name="Resume" type="Button" parent="HUD/Actions"]
-custom_minimum_size = Vector2(0,42)
-text = "Resume"
-[node name="Save" type="Button" parent="HUD/Actions"]
-custom_minimum_size = Vector2(0,42)
-text = "Save checkpoint"
-[node name="Retry" type="Button" parent="HUD/Actions"]
-custom_minimum_size = Vector2(0,42)
-text = "Retry checkpoint"
-[node name="Home" type="Button" parent="HUD/Actions"]
-custom_minimum_size = Vector2(0,42)
-text = "Main menu"
+[node name="HUD" parent="." instance=ExtResource("hud")]
 [node name="EntryCheckpoint" type="Marker3D" parent="."]
 position = Vector3(0,0.05,4.5)
 script = ExtResource("check")

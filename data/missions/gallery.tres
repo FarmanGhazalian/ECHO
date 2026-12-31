@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3]
+[ext_resource type="Script" path="res://scripts/mission/route.gd" id="route"]
+[resource]
+script = ExtResource("route")
+title = "02    /    The Facility"
+initial_objective = "Recover the cell in the left bay."
+powered_objective = "Match the relay order on the lab wall."
+open_objective = "Enter the containment lift."
+completion_text = "Transfer authorised."
+terminal_label = "SOCKET"
+terminal_prompt = "Install cell"
+door_prompt = "Release lift"
+locked_hint = "Relays offline"
+opening_seconds = 0.95
