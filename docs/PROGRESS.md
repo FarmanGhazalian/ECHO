@@ -5,7 +5,7 @@ exists in the repository and tests that were actually performed.
 
 ## Current status
 
-- Phase 8 through Chapter 04. Arrival, The Facility, Containment and The Signal are playable in the local Windows pack. Chapter 05 remains pending.
+- Phase 8 through Chapter 05. Arrival, The Facility, Containment, The Signal and The Lower Sector are playable in the local Windows pack. Chapter 06 remains pending.
 - Verified in Godot 4.8 standalone with automated inputs. Manual review pending.
 
 ## Slice history
@@ -140,3 +140,11 @@ Added a 3D dish with bearing-driven rotation, illuminated towers, snow, mountain
 ## Phase 8k • Campaign integration and verification
 
 Connected completed Containment slots to The Signal. Version 4 retains equipment, earlier evidence, enemy health, dish setting, decoder prefix and lift progress. Added short and long key tones, fixed sky streaking and lowered sky reflection resolution. All 20 Godot 4.8 headless suites passed with four cross-process resume checks. Rendered walkthrough, two-process Chapter 04 test, decoder and summary checks passed. Controlled scenarios use repositioning and explicit enemy damage. Rebuilt Arrival.pck and completed all four chapters from New Game via automated travel, interaction and menu selections with a fixed camera and isolated save. Intel HD 520 ANGLE at 1152×648 sampled 57–60 FPS on the packaged rooftop after a 38 FPS transition. A separate replay sample reached 26 FPS after an earlier 15 FPS sample. Short observations only. Manual full playtest pending. The local launcher uses installed Godot, with no standalone EXE.
+
+## Phase 8l • The Lower Sector encounter
+
+Built the vault, articulated Choir, Ripper and Spitter, refill station, two recordings and journal entries. Listened to the clips and reviewed rendered gameplay. Added a reticle countdown because aiming at the heart can hide the floor warning. Godot 4.8 traversal with scripted movement and rifle fire reached the lift at 42 HP. Controlled tests verified attacks, evasion, phase shielding, supply cooldown, locked extraction and K9 kills against both guards. Short rendered arena run sampled 38–60 FPS on Intel HD 520 ANGLE.
+
+## Phase 8m • Lower Sector campaign and verification
+
+Added version 5 checkpoints, continuation from The Signal, phase retry, results and replay. All 23 headless regression suites and the additional isolated guard suite passed. All five chapter resume checks passed in separate processes. Rendered Chapter 05 save, recovery and results tests passed using controlled positions and direct damage. Reviewed the completion frame. Rebuilt Arrival.pck and completed Chapters 01–05 from New Game using automated movement, scripted camera aim, gunfire, interaction and menu inputs with an isolated save. Packaged Chapter 05 sampled 51–60 FPS during combat after a 39 FPS transition. A separate replay transition sampled 5 FPS during concurrent tests. These are short samples. Manual end-to-end playtesting and sustained profiling remain pending.

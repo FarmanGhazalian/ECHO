@@ -28,6 +28,16 @@ Leave Pulse’s violet ring before discharge. Lance tracks you briefly. Move aft
 
 Run `--headless --fixed-fps 60 --script tests/signal_route.gd` for traversal. Repeat with signal_combat.gd and signal_campaign.gd. Run signal_campaign.gd again with `-- resume` for the fresh-process check.
 
+## Chapter 05 • The Lower Sector
+
+Choose **Chapter 05 • The Lower Sector** on The Signal’s completion screen. Continue opens that screen for completed Chapter 04 saves. Earlier evidence and recovered long guns carry forward. For a quick preview without changing your campaign, open `scenes/main/lower.tscn` in Godot and press F6.
+
+Use E at the racks and read the archive on the right before crossing the amber stripe. Shoot the red heart for double damage. Sidestep the red lane and sprint out of the orange circle until the warning says CLEAR. Watch for the Ripper’s claws and the Spitter’s green aim line. Reload during the shield break. Use E at the left ammo station to replenish your weapons.
+
+After the Choir falls, extract the voice at the left terminal, use the central reader and walk into the lift. R retries the latest checkpoint. The phase change and victory save automatically.
+
+Run Godot with `--headless --fixed-fps 60 --script tests/lower_route.gd`. Repeat with lower_combat.gd, lower_guards.gd and lower_campaign.gd. Run lower_campaign.gd again with `-- resume` to check recovery in a new process.
+
 ## Basic controls
 
 Walk with WASD, hold Shift to sprint and move the mouse to orbit. Esc toggles pause and releases the pointer. R retries the latest checkpoint. Camera sensitivity and invert Y are inspector properties on Player/Pivot.
