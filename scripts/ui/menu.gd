@@ -78,9 +78,14 @@ func _home() -> void:
 	if slot.get("complete",false):
 		resume.text = "   Chapter %02d   •   Completed" % slot.get("chapter",1)
 	_button("New Game",_new,slot.is_empty())
+	_button("Survival Mode",_survival)
 	_button("Controls",_controls)
 	_button("Credits",_credits)
 	_button("Quit",get_tree().quit)
+
+func _survival() -> void:
+	get_tree().paused = false
+	get_tree().change_scene_to_file("res://scenes/main/survival.tscn")
 
 func _controls() -> void:
 	_clear()

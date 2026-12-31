@@ -1,0 +1,58 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://scripts/survival/run.gd" id="root"]
+[ext_resource type="Script" path="res://scripts/survival/waves.gd" id="waves"]
+[ext_resource type="Script" path="res://scripts/survival/arena.gd" id="arena"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="player"]
+[ext_resource type="PackedScene" path="res://scenes/weapons/armory.tscn" id="gear"]
+[ext_resource type="PackedScene" path="res://scenes/components/hud.tscn" id="hud"]
+[ext_resource type="PackedScene" path="res://scenes/components/terminal.tscn" id="supply"]
+[sub_resource type="Environment" id="env"]
+ambient_light_source = 2
+ambient_light_color = Color(0.49,0.68,1,1)
+ambient_light_energy = 0.64
+[node name="Survival" type="Node3D"]
+process_mode = 3
+script = ExtResource("root")
+[node name="Player" parent="." instance=ExtResource("player")]
+process_mode = 1
+position = Vector3(0,0.05,12)
+[node name="Loadout" parent="." instance=ExtResource("gear")]
+[node name="Access" type="Node3D" parent="."]
+process_mode = 1
+script = ExtResource("waves")
+[node name="North" type="Marker3D" parent="Access"]
+position = Vector3(0,0,-9)
+[node name="West" type="Marker3D" parent="Access"]
+position = Vector3(-6,0,-5)
+[node name="East" type="Marker3D" parent="Access"]
+position = Vector3(6,0,-5)
+[node name="SW" type="Marker3D" parent="Access"]
+position = Vector3(-6,0,12)
+[node name="SE" type="Marker3D" parent="Access"]
+position = Vector3(6,0,12)
+[node name="South" type="Marker3D" parent="Access"]
+position = Vector3(0,0,15)
+[node name="Supply" parent="." instance=ExtResource("supply")]
+position = Vector3(-4.5,1,7)
+process_mode = 1
+[node name="Environment" type="WorldEnvironment" parent="."]
+environment = SubResource("env")
+[node name="Moon" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.93,-0.42,0)
+light_energy = 0.62
+[node name="Deck" type="StaticBody3D" parent="."]
+process_mode = 1
+script = ExtResource("arena")
+[node name="HUD" parent="." instance=ExtResource("hud")]
+[node name="Stats" type="Label" parent="HUD"]
+offset_left = 55
+offset_top = 25
+theme_override_colors/font_color = Color(1,0.8,0.4,1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 20
+[node name="Notice" type="Label" parent="HUD"]
+offset_top = 491
+offset_right = 1152
+horizontal_alignment = 1
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 20
