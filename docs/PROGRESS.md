@@ -5,7 +5,7 @@ exists in the repository and tests that were actually performed.
 
 ## Current status
 
-- Phase 8 through Chapter 03. Arrival, The Facility and Containment are playable in the local Windows pack. Chapter 04 remains pending.
+- Phase 8 through Chapter 04. Arrival, The Facility, Containment and The Signal are playable in the local Windows pack. Chapter 05 remains pending.
 - Verified in Godot 4.8 standalone with automated inputs. Manual review pending.
 
 ## Slice history
@@ -132,3 +132,11 @@ Added the completed Chapter 02 handoff, ward summary, replay, version 3 slot val
 ## Phase 8i • The Signal route
 
 Built the two-deck blockout, bearing and pulse puzzles, Pulse discharge and Lance tracking. Headless Godot 4.8 input traversal passed with 80 HP. Controlled tests verified rejection, warning, evasion, damage and AR-6 kills. Moved security chassis allocations to @onready after verbose teardown showed abandoned child nodes on inherited scenes. Verbose traversal, combat and original security reruns passed with clean teardown.
+
+## Phase 8j • Roof, recordings and receiver
+
+Added a 3D dish with bearing-driven rotation, illuminated towers, snow, mountain sky and recorded Varga and ECHO messages. Listened to both clips. The rendered traversal passed on Intel HD 520 ANGLE at 1152×648 with 45–60 FPS samples. Reviewed receiver and roof frames. Adjusted sky framing and rack labels for readability.
+
+## Phase 8k • Campaign integration and verification
+
+Connected completed Containment slots to The Signal. Version 4 retains equipment, earlier evidence, enemy health, dish setting, decoder prefix and lift progress. Added short and long key tones, fixed sky streaking and lowered sky reflection resolution. All 20 Godot 4.8 headless suites passed with four cross-process resume checks. Rendered walkthrough, two-process Chapter 04 test, decoder and summary checks passed. Controlled scenarios use repositioning and explicit enemy damage. Rebuilt Arrival.pck and completed all four chapters from New Game via automated travel, interaction and menu selections with a fixed camera and isolated save. Intel HD 520 ANGLE at 1152×648 sampled 57–60 FPS on the packaged rooftop after a 38 FPS transition. A separate replay sample reached 26 FPS after an earlier 15 FPS sample. Short observations only. Manual full playtest pending. The local launcher uses installed Godot, with no standalone EXE.

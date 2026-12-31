@@ -1,6 +1,21 @@
-extends "res://scripts/mission/archive.gd"
+extends "res://scripts/mission/containment_radio.gd"
 
-func _ready() -> void:
+func include_prior(arrival: bool, gallery: bool, ward: bool) -> void:
+	include_history(arrival,gallery)
+	if ward:
+		entries.append(NURSE)
+	entries.append(ISOLATION)
+	previous_count = entries.size()
+
+func show_page(step: int) -> void:
+	super.show_page(step)
+	if index < previous_count:
+		if entries[index] == NURSE:
+			page.get_node("Title").text = "03   /   Borrowed voices"
+		elif entries[index] == ISOLATION:
+			page.get_node("Title").text = "03   /   The empty bed"
+
+func _configure() -> void:
 	opening = preload("res://assets/audio/air.wav")
 	reply = preload("res://assets/audio/reply4.wav")
 	log_title = "Line check"
@@ -9,7 +24,6 @@ func _ready() -> void:
 	audit_text = "03:42   /   Project ECHO\n\nThe trial reconstructed a speaker from a memory scan. It learned to place calls without an operator.\n\nDispatch heard your voice on both ends. The return line terminates in the Lower Sector."
 	hint = "Check the dispatch recording on the east deck."
 	$Screen/Sign.text = "ARCHIVE   /   04\n\nDISPATCH\nLINE CHECK"
-	super._ready()
 
 func _subtitle(t: float) -> void:
 	var line: Label = radio.get_node("Line")

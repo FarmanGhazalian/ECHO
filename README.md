@@ -18,6 +18,18 @@ Use E to cycle each valve to match the chart, then seal the central hatch. Cross
 
 Run the Godot console with `--headless --fixed-fps 60 --script tests/containment.gd` for traversal. Repeat with armory.gd, ward_combat.gd and ward_campaign.gd. Repeat ward_campaign.gd with `-- resume` appended for the second process.
 
+## Chapter 04 • The Signal
+
+Choose **Chapter 04 • The Signal** on the Containment summary. Continue opens that summary for completed Chapter 03 saves. The rooftop starts with full health, fresh ammunition and any long guns found in Containment. The entrance racks supply missing weapons. F6 on `scenes/main/signal.tscn` previews the route without writing a campaign slot.
+
+Use E at the west dish to rotate it toward the marked bearing. Connect the east transmitter, cross the bridge and open the decoder. Combat pauses while you compose the reply. Press Left for a short pulse and Right for a long one. Esc disconnects and keeps a correct partial response. A mismatch resets the response. Send your call at the lift reader, then cross the threshold.
+
+Leave Pulse’s violet ring before discharge. Lance tracks you briefly. Move after its aim locks or take cover behind the service cabinets.
+
+Run `--headless --fixed-fps 60 --script tests/signal_route.gd` for traversal. Repeat with signal_combat.gd and signal_campaign.gd. Run signal_campaign.gd again with `-- resume` for the fresh-process check.
+
+## Basic controls
+
 Walk with WASD, hold Shift to sprint and move the mouse to orbit. Esc toggles pause and releases the pointer. R retries the latest checkpoint. Camera sensitivity and invert Y are inspector properties on Player/Pivot.
 
 For a manual check, walk through the illuminated opening, sprint to the far wall, orbit against the wall and inspect the corners. Pause, resume and restart. Check the animated responder and camera near the doorway.
