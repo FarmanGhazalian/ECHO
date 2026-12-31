@@ -1,0 +1,9 @@
+[gd_resource type="Resource" format=3]
+[ext_resource type="Script" path="res://scripts/mission/route.gd" id="route"]
+[resource]
+script = ExtResource("route")
+title = "Arrival"
+initial_objective = "Restore power at the left console."
+powered_objective = "Power restored. Open the security door."
+open_objective = "Cross the security threshold."
+completion_text = "ACCESS COMPLETE   /   Sector 09 reached."

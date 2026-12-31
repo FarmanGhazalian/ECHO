@@ -1,4 +1,4 @@
-extends Node3D
+extends "res://scripts/mission/mission.gd"
 
 const Campaign = preload("res://scripts/save/campaign.gd")
 var finished := false
@@ -6,6 +6,7 @@ var toast_time := 0.0
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	super._ready()
 	$Player.defeated.connect(_defeat)
 	$HUD/Actions/Resume.pressed.connect(_set_paused.bind(false))
 	$HUD/Actions/Retry.pressed.connect(_retry)
@@ -13,9 +14,9 @@ func _ready() -> void:
 	$HUD/Actions/Home.pressed.connect(_home)
 	if Campaign.active:
 		Campaign.restore(self,Campaign.checkpoint)
-		for point in [$Loadout/Pickup,$Loadout/Ammo,$Archive/Terminal,$Access/Power,$Access/Reader]:
-			point.used.connect(_checkpoint)
-		$Sentinel.destroyed.connect(_checkpoint)
+		$EntryCheckpoint.reached.connect(_checkpoint)
+		$SectorCheckpoint.reached.connect(_checkpoint)
+		$Sentinel.destroyed.connect($SectorCheckpoint.activate)
 		$Access.completed.connect(_complete)
 	_set_paused(false)
 

@@ -46,3 +46,7 @@ Original dialogue and prose for ECHO. OpenAI image generation created assets/tex
 Keep the pistol before the security encounter. Save state at milestones and on pause request with one local versioned slot, previous-file fallback and fixed safe spawn points. Rebuild transient patrol and animation states on load. Direct facility tests bypass campaign persistence. Chapter 02 remains coming soon. Shipped a local PCK for the installed Godot 4.8 runtime because matching Windows templates are absent.
 
 OpenAI image generation produced assets/textures/arrival.png from an original brief inspired by the supplied reference. No external artwork bundled or separate attribution instructions supplied. Applicable service terms govern use.
+
+## Phase 7 • Mission reuse
+
+Use Godot Resources for authored route and K9 tuning. Keep gameplay state per instance so a retry cannot mutate shared defaults. Place spawns and safe return points with scene markers. One terminal-to-gate sequence covers both current rooms. Keep Arrival persistence and summary in its session subclass to preserve the existing slot format. Relay exercises the common flow with in-memory retries and stays outside the Windows pack. No new assets or dependencies.

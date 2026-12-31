@@ -89,10 +89,10 @@ static func restore(level: Node, data: Dictionary) -> void:
 		gun.ammo.hide()
 	if data.robot == 0:
 		bot.queue_free()
-		player.position = Vector3(0,0.05,-4.4)
+		level.get_node("SectorCheckpoint").place(player)
 	else:
 		bot.health = data.robot
 		if data != DEFAULTS:
-			player.position = Vector3(0,0.05,4.5)
+			level.get_node("EntryCheckpoint").place(player)
 	level.get_node("Archive").restore_records(data.log,data.power)
 	level.get_node("Access").restore_progress(data.power,data.door)

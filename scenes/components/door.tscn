@@ -1,0 +1,16 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://scripts/mission/door.gd" id="behavior"]
+[sub_resource type="StandardMaterial3D" id="orange"]
+shading_mode = 0
+albedo_color = Color(1,0.51,0.06,1)
+[sub_resource type="BoxShape3D" id="Door"]
+size = Vector3(3,4,0.3)
+[sub_resource type="BoxMesh" id="DoorMesh"]
+size = Vector3(3,4,0.3)
+material = SubResource("orange")
+[node name="Door" type="AnimatableBody3D"]
+script = ExtResource("behavior")
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = SubResource("DoorMesh")
+[node name="Shape" type="CollisionShape3D" parent="."]
+shape = SubResource("Door")

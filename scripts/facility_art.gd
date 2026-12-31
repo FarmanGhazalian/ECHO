@@ -33,18 +33,11 @@ func _ready() -> void:
 	$"../Access/Panel/Mesh".material_override = wall
 	$"../Access/Door/Mesh".scale.y = 0.8
 	$"../Access/Door/Mesh".position.y = -0.4
-	var target := ShaderMaterial.new()
-	target.shader = preload("res://assets/textures/range.gdshader")
-	$"../Loadout/Target/Plate".material_override = target
 	_stand(Vector3(1.25,0.395,3), Vector3(0.59,0.79,0.42))
 	_stand(Vector3(3.5,0.22,4), Vector3(0.59,0.44,0.42))
 	_fit_console()
 	_fit_frame()
 	$"../Loadout/Ammo/Box".material_override = wall
-	$"../Loadout/Target/Readout".font_size = 22
-	$"../Loadout/Target/Readout".position.y = 0.63
-	$"../Loadout/Pickup/Tag".font_size = 23
-	$"../Loadout/Ammo/Tag".font_size = 23
 
 func surface(tile: Vector2, repeats: Vector2, brightness := 1.0, legacy := false) -> ShaderMaterial:
 	var mat := ShaderMaterial.new()

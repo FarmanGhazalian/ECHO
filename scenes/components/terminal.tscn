@@ -1,0 +1,16 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://scripts/interaction/point.gd" id="2"]
+[sub_resource type="BoxShape3D" id="Power"]
+size = Vector3(2.4,2,2)
+[node name="Power" type="Area3D"]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("2")
+prompt = "Restore power"
+enabled = true
+[node name="Sign" type="Label3D" parent="."]
+position = Vector3(0,1.5,-0.9)
+font_size = 64
+text = "POWER"
+[node name="Shape" type="CollisionShape3D" parent="."]
+shape = SubResource("Power")

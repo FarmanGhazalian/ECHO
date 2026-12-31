@@ -38,3 +38,7 @@ The game saves on chapter start, pistol and ammo pickups, discovery, robot destr
 Run the project with F5 or use a Godot 4.8 executable with --main-pack .godot/builds/Arrival.pck from the project directory. To regenerate the local pack, create .godot/builds and run Godot with --headless --export-pack "Windows Desktop" .godot/builds/Arrival.pck. No Windows executable is bundled.
 
 Run --headless --fixed-fps 60 --script tests/arrival.gd for the input-only route. Run --script tests/chapter.gd first, then repeat with -- resume appended in a second process of the same display type. These use isolated test slots. The earlier tests target the facility directly.
+
+## Mission development
+
+Open `tests/relay.tscn` and press F6 for the standalone Relay drill. See [Building a mission](docs/MISSIONS.md) for the shared scene layout, route resources and test command.

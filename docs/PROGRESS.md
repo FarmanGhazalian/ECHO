@@ -5,7 +5,7 @@ exists in the repository and tests that were actually performed.
 
 ## Current status
 
-- Phase 6 Chapter 01, Arrival. Packaged and tested. Awaiting player feedback.
+- Phase 7 complete. Arrival remains the packaged chapter. Relay is an editor test mission.
 - Verified in Godot 4.8 standalone with automated inputs. Manual review pending.
 
 ## Slice history
@@ -90,3 +90,9 @@ Intel HD 520, ANGLE, 1152x648. Packaged evasion route sampled 59–60 FPS. Final
 ## Phase 7a • Weapon tuning
 
 Moved the K9 stats to data/weapons/k9.tres with an inspector-editable weapon_spec.gd schema. Firing, reload, pickups, HUD and campaign ammo defaults and limits use the same tuning. Live rounds remain per pistol. Godot 4.8 import and headless combat (11), save (7) and security (19) checks passed with unchanged K9 values. No manual playtest. Next is mission assembly.
+
+## Phase 7b • Mission assembly
+
+Arrival and Relay share mission startup, enemy spawning, checkpoint markers, pickups, terminal, gate and exit. Route resources drive objectives, labels, prompts, gate timing and destination. Relay uses the existing art and scripts in a separate test room. See [Building a mission](MISSIONS.md).
+
+Godot 4.8 import and nine headless suites passed (save, arrival, relay, story, traversal, combat, responder, security and two-process chapter). The rendered Relay test covered the configured spawn, pickup, console, R retry, gate, return to menu and isolated slot. Reviewed the screenshot and moved range styling into shared scenes. Rebuilt Arrival.pck and passed the rendered input-only route through completion. Short Intel HD 520 ANGLE samples measured 55–60 FPS in Relay and 59–60 FPS in packaged Arrival. No manual playthrough. Phase 8 campaign chapters remain pending.

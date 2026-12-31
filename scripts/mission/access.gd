@@ -1,16 +1,30 @@
 extends Node3D
 
 signal completed
+const Route = preload("res://scripts/mission/route.gd")
+@export var route: Route = preload("res://data/missions/arrival.tres")
+@export var door_material: Material
+@export var wall_material: Material
 @onready var power := $Power
 @onready var reader := $Reader
 @onready var objective: Label = $Display/Objective
 @onready var prompt: Label = $Display/Prompt
 
 func _ready() -> void:
+	if door_material:
+		$Door/Mesh.material_override = door_material
+	if wall_material:
+		$Panel/Mesh.material_override = wall_material
+		$Left/Mesh.material_override = wall_material
+		$Right/Mesh.material_override = wall_material
+	$Power/Sign.text = route.terminal_label
 	power.used.connect(_restore)
 	reader.used.connect(_open)
-	$Exit.body_entered.connect(_finish)
-	objective.text = "Restore power at the left console."
+	$Exit.reached.connect(_finish)
+	$Display/Chapter.text = route.title.to_upper()
+	power.prompt = route.terminal_prompt
+	reader.prompt = route.door_prompt
+	objective.text = route.initial_objective
 
 func _physics_process(_delta: float) -> void:
 	prompt.text = ""
@@ -19,7 +33,7 @@ func _physics_process(_delta: float) -> void:
 			prompt.text = "[E]   " + point.prompt
 			return
 	if power.enabled and reader.has_overlapping_bodies():
-		prompt.text = "Locked   /   Power offline"
+		prompt.text = route.locked_hint
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("interact"):
@@ -34,18 +48,16 @@ func _restore() -> void:
 	$Power/Sign.text = "ONLINE"
 	reader.enabled = true
 	$Reader/Sign.text = "READY"
-	objective.text = "Power restored. Open the security door."
+	objective.text = route.powered_objective
 
 func _open() -> void:
 	$Reader/Sign.text = "OPEN"
-	objective.text = "Cross the security threshold."
-	create_tween().tween_property($Door, "position:y", 5.2, 0.8)
+	objective.text = route.open_objective
+	$Exit.unlocked = true
+	$Door.open(route.opening_seconds)
 
-func _finish(_body: Node3D) -> void:
-	if power.enabled or reader.enabled or not $Exit.monitoring:
-		return
-	$Exit.set_deferred("monitoring", false)
-	objective.text = "ACCESS COMPLETE   /   Sector 09 reached. Press R to replay."
+func _finish() -> void:
+	objective.text = route.completion_text
 	completed.emit()
 
 func restore_progress(powered: bool, opened: bool) -> void:
@@ -55,5 +67,6 @@ func restore_progress(powered: bool, opened: bool) -> void:
 	if opened:
 		reader.enabled = false
 		$Reader/Sign.text = "OPEN"
-		objective.text = "Cross the security threshold."
-		$Door.position.y = 5.2
+		objective.text = route.open_objective
+		$Exit.unlocked = true
+		$Door.open(0)
