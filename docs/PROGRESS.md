@@ -116,3 +116,11 @@ Added the rifle, armory racks and weapon switching. Godot 4.8 headless armory pa
 ## Phase 8e • S-12
 
 Added a close-range seven-pellet shotgun and independent shell count. Godot import, armory (9), combat (11) and security (19) checks passed headlessly.
+
+## Phase 8f • Ward traversal and combat
+
+The Containment scene runs directly. Headless Godot 4.8 input traversal passed both puzzles and evaded both specimens with 70 HP. Controlled combat verified the claw strike, bulkhead occlusion, two S-12 blasts against the Stalker, AR-6 against the Matron, pressure rejection, safe coolant timing and one damage event per burst. Presentation and campaign registration follow.
+
+## Phase 8g • Isolation ward presentation
+
+Generated tank panels and a specimen atlas. Added articulated claws, textured carapaces, facial markings, pressure and occupancy signage, lighting, two original voice continuations, subtitles and records. Listened to both takes. Rendered evasion and combat passed. Moved the board clear of the HUD and checked the new faces in a second rendered traversal. Intel HD 520 sampled 40–60 FPS in that run, with an earlier 26 FPS sample around a screenshot.

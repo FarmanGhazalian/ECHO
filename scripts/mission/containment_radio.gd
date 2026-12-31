@@ -1,0 +1,24 @@
+extends "res://scripts/mission/archive.gd"
+
+func _ready() -> void:
+	opening = preload("res://assets/audio/ward.wav")
+	reply = preload("res://assets/audio/bed.wav")
+	log_title = "Borrowed voices"
+	audit_title = "The empty bed"
+	log_text = "02:51   /   Night nurse\n\nI turned off the intercom. Bed one kept singing the lullaby. Then bed two joined in. Same breath, same little cough in the middle.\n\nI checked the tape. The cough was mine."
+	audit_text = "03:31   /   Isolation report\n\nBed 03 was decommissioned six years ago. Its microphone is still active.\n\nThe last call was routed through Communications. Someone on the surface picked up."
+	hint = "Read the nurse’s report on the right wall or seal the pressure circuit."
+	$Screen/Sign.text = "ARCHIVE   /   03\n\nNIGHT NURSE\n02:51"
+	super._ready()
+
+func _subtitle(t: float) -> void:
+	var line: Label = radio.get_node("Line")
+	if voice.stream == opening:
+		line.text = "If you hear my brother, keep walking."
+		if t >= 3.65:
+			line.text = "Those things learned his voice" if t < 5.85 else "before they learned to breathe."
+	else:
+		line.text = "Bed three has been empty for six years."
+		if t >= 4.4:
+			line.text = "Doctor, who taught them your name?"
+	radio.visible = t > 0.15

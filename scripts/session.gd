@@ -16,7 +16,8 @@ func _ready() -> void:
 		Campaign.restore(self,Campaign.checkpoint)
 		$EntryCheckpoint.reached.connect(_checkpoint)
 		$SectorCheckpoint.reached.connect(_checkpoint)
-		$Sentinel.destroyed.connect($SectorCheckpoint.activate)
+		if has_node("Sentinel"):
+			$Sentinel.destroyed.connect($SectorCheckpoint.activate)
 		$Access.completed.connect(_complete)
 	_set_paused(false)
 

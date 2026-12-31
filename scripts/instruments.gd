@@ -23,7 +23,7 @@ func _draw() -> void:
 		draw_arc(center,radius,0,TAU,64,Color("53647a"),1,true)
 	var yaw: float = player.pivot.rotation.y
 	draw_set_transform(center,yaw)
-	var depth := 30 if has_node("../../ScoutSpawn") else 24
+	var depth := 30 if has_node("../../Access/Bulkhead") else 24
 	var zoom := 45.0 / depth
 	draw_rect(Rect2((Vector2(-6,-12) - Vector2(player.position.x,player.position.z)) * zoom, Vector2(12,depth) * zoom), Color("53647a"),false,1)
 	draw_set_transform(center,0)
@@ -36,9 +36,17 @@ func _draw() -> void:
 	var scout := get_node_or_null("../../Scout")
 	if scout and (not bot or not bot.exposed or scout.state == scout.State.CHARGE):
 		bot = scout
+	var creature := false
+	for path in ["../../Stalker","../../Matron"]:
+		var unit := get_node_or_null(path)
+		if unit and (unit.exposed or unit.health == 0) and (not bot or unit.state == unit.State.CHARGE):
+			bot = unit
+			creature = true
 	if bot and (bot.exposed or bot.health == 0):
 		var pos := Vector2(size.x * 0.5 - 128,86)
 		var title: String = bot.designation + "    /    SECURITY ALERT"
+		if creature:
+			title = bot.designation + "    /    HUNTING"
 		if bot.health == 0:
 			title = bot.designation + "    /    DESTROYED"
 		elif bot.state == bot.State.CHARGE:
