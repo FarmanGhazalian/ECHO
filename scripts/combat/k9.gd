@@ -1,5 +1,7 @@
 extends Node3D
 
+signal fired
+
 @export var capacity := 8
 @export var damage := 25
 @export var cooldown := 0.24
@@ -43,6 +45,7 @@ func fire(camera: Camera3D) -> void:
 	rounds -= 1
 	wait = cooldown
 	effect.play()
+	fired.emit()
 	var center := camera.get_viewport().get_visible_rect().size * 0.5
 	var origin := camera.project_ray_origin(center)
 	var end := origin + camera.project_ray_normal(center) * effective_range

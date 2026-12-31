@@ -2,7 +2,7 @@ extends Node3D
 
 @onready var pickup := $Pickup
 @onready var status: Label = $HUD/Status
-@onready var suit: Node3D = $"../Player/Suit"
+@onready var suit = $"../Player/Suit"
 var equipped := false
 @onready var model := $Pickup/Model
 @onready var pivot = $"../Player/Pivot"
@@ -40,6 +40,8 @@ func _equip() -> void:
 	equipped = true
 
 	model.reparent(suit, false)
+	suit.weapon = model
+	model.fired.connect(suit.recoil)
 	model.transform = Transform3D(Basis.IDENTITY, Vector3(0.345, 0.93, -0.1))
 	pickup.hide()
 	status.text = "K9   /   EQUIPPED"
@@ -51,9 +53,7 @@ func _update_weapon() -> void:
 	if aiming:
 		suit.rotation.y = pivot.rotation.y
 	camera.fov = 47 if aiming else 58
-	suit.get_node("Arm9").rotation.x = 1.46 if aiming else 0.0
-	suit.get_node("Glove2").position = Vector3(0.345,1.16,-0.34) if aiming else Vector3(0.345,0.875,0)
-	model.position = Vector3(0.345,1.3,-0.4) if aiming else Vector3(0.345,0.93,-0.1)
+	suit.aiming = aiming
 	$HUD/Aim.visible = aiming
 	if aiming and trigger:
 		model.fire(camera)

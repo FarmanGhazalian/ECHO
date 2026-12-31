@@ -22,7 +22,6 @@ func _ready() -> void:
 	$"../Access/Door/Mesh".material_override = surface(Vector2.DOWN, Vector2.ONE, 1.5)
 	$"../Access/Left/Mesh".material_override = wall
 	$"../Access/Right/Mesh".material_override = wall
-	$"../Player/Suit/Pack3".material_override = surface(Vector2.ONE, Vector2.ONE, 1.8)
 	for z in [6, 2, -3, -7]:
 		var light := OmniLight3D.new()
 		light.position = Vector3(-2.9 if z in [2,-7] else 0.6, 2.65, z)
