@@ -1,5 +1,35 @@
 # PROJECT: ECHO
 
+## Play on Windows x64
+
+Extract the ZIP and double-click **PROJECT-ECHO.exe**. The game includes its engine and data. Choose New Game for the eight-chapter story or Survival Mode for the arena. Continue uses the same local save as the Godot project. Starting over replaces that checkpoint after confirmation.
+
+Use WASD to move, Shift to sprint, mouse to look, right mouse to aim, left mouse to shoot, F to reload and 1–3 to switch weapons. E interacts, J opens the journal, arrows browse, R retries and Esc pauses or closes the current panel.
+
+**Display** starts at 1152 × 648 with Cinematic effects. On slower hardware try Performance mode and 960 × 540. Performance scales 3D to 80% per axis and removes light haze and edge shading. F11 switches fullscreen. Window sizes apply in windowed mode. Fullscreen uses the desktop resolution. The game preserves 16:9 framing. VSync depends on the graphics driver. Dynamic shadows stay off in both modes.
+
+Saves and display preferences live under `%APPDATA%\Godot\app_userdata\Echo`. With the game closed, remove only display.cfg to reset video preferences. Back up arrival.json and arrival.json.bak before moving PCs. Survival runs are session-only.
+
+The executable is unsigned. Windows may show a reputation warning. First loads and chapter changes can stutter. Performance varies with driver, power settings and enemy count. This build was tested locally on Intel HD 520 with ANGLE. Other hardware and long Survival sessions remain unverified.
+
+## Credits and release build
+
+PROJECT: ECHO uses original project geometry, characters, dialogue and effects, with OpenAI-generated art and OpenAI Sound voices under applicable service terms. See docs/DECISIONS.md for provenance. Godot Engine and bundled library attribution and licences accompany the EXE in THIRD-PARTY-NOTICES.txt.
+
+Install Godot 4.8 stable and matching Windows x86_64 export templates. From the repository root in PowerShell, with the Godot console executable available as godot, run
+
+```powershell
+New-Item -ItemType Directory -Force dist
+godot --headless --import
+godot --headless --script tools/notices.gd
+godot --headless --export-release "Windows Desktop" dist/PROJECT-ECHO.exe
+Compress-Archive -Path dist/PROJECT-ECHO.exe,dist/THIRD-PARTY-NOTICES.txt,README.md -DestinationPath dist/PROJECT-ECHO-Windows.zip -Force
+```
+
+For release QA run `dist\PROJECT-ECHO.exe --headless --fixed-fps 60 --quit-after 11900 --log-file release.log -- --verify-campaign`. Verify the log ends with `all eight chapters and three endings completed true` and has no errors. This automated route uses a process-specific save slot. Use `godot --script tests/display.gd -- --display-test` for window controls and `godot --script tests/profile.gd` for 90-frame starting-view samples.
+
+## Development and chapter guide
+
 Open project.godot in Godot 4.8 stable and press F5. Select New Game for Chapter 01, Arrival. Continue resumes a saved checkpoint or shows your completed chapter summary.
 
 Choose **Chapter 02 • The Facility** on the Arrival summary. Existing completed Arrival saves work through Continue. Advancing replaces the active checkpoint with a fresh K9 loadout and full health. Your collected Arrival records remain in the journal.
@@ -113,7 +143,7 @@ Listen to the opening transmission and approach the portrait terminal to the lef
 
 The game saves on chapter start, pistol and ammo pickups, discovery, robot destruction, power restoration, door opening and completion. Esc opens Save checkpoint, Retry and Main menu. Save before leaving to keep changes since the last milestone. Retries use a safe spawn in the entry hall or beyond the doorway after S-09 falls. Robot health is retained but patrol position resets. One local slot lives at user://arrival.json with the previous checkpoint in arrival.json.bak.
 
-Run the project with F5 or use a Godot 4.8 executable with --main-pack .godot/builds/Arrival.pck from the project directory. To regenerate the local pack, create .godot/builds and run Godot with --headless --export-pack "Windows Desktop" .godot/builds/Arrival.pck. No Windows executable is bundled.
+Run the project with F5 or follow the Windows release steps above.
 
 Run --headless --fixed-fps 60 --script tests/arrival.gd for the input-only route. Run --script tests/chapter.gd first, then repeat with -- resume appended in a second process of the same display type. These use isolated test slots. The earlier tests target the facility directly.
 

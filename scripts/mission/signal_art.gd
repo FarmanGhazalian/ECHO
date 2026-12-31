@@ -67,7 +67,7 @@ func _rig() -> void:
 func _snow() -> void:
 	var snow := CPUParticles3D.new()
 	snow.position = Vector3(-2,5,3)
-	snow.amount = 260
+	snow.amount = 148
 	snow.lifetime = 4
 	snow.preprocess = 3
 	snow.emission_shape = CPUParticles3D.EMISSION_SHAPE_BOX

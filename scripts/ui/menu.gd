@@ -12,6 +12,9 @@ var failure := ""
 @onready var panel := $Panel
 
 func _ready() -> void:
+	var video := get_node_or_null("/root/DisplayOptions")
+	if video:
+		video.mode_changed.connect(_refresh_display)
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	if preview_ending:
 		_epilogue(preview_ending,0)
@@ -80,8 +83,38 @@ func _home() -> void:
 	_button("New Game",_new,slot.is_empty())
 	_button("Survival Mode",_survival)
 	_button("Controls",_controls)
+	_button("Display",_display)
 	_button("Credits",_credits)
 	_button("Quit",get_tree().quit)
+
+func _refresh_display() -> void:
+	if panel.get_child_count() and panel.get_child(0) is Label and panel.get_child(0).text == "DISPLAY":
+		_display()
+
+func _display(selected := 0, saved := true) -> void:
+	_clear()
+	var video := get_node("/root/DisplayOptions")
+	var size_px: Vector2i = video.SIZES[video.resolution]
+	_label("DISPLAY",32,CYAN)
+	_label("F11    Toggle fullscreen" if saved else "Could not save display settings.",17,GOLD)
+	var titles := [
+		"Fullscreen" if video.fullscreen else "Windowed",
+		"Window size   %d × %d" % [size_px.x,size_px.y],
+		"Cinematic" if video.cinematic else "Performance   /   80% 3D",
+		"VSync   On" if video.vsync else "VSync   Off"]
+	for i in titles.size():
+		var button := _button(titles[i],_adjust.bind(i),i == selected)
+		button.disabled = i == 1 and video.fullscreen
+	_button("Back",_home)
+
+func _adjust(index: int) -> void:
+	var video := get_node("/root/DisplayOptions")
+	match index:
+		0: video.fullscreen = not video.fullscreen
+		1: video.resolution = (video.resolution+1) % video.SIZES.size()
+		2: video.cinematic = not video.cinematic
+		3: video.vsync = not video.vsync
+	_display(index,video.apply(true))
 
 func _survival() -> void:
 	get_tree().paused = false

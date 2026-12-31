@@ -188,3 +188,23 @@ Added the standalone menu route, arena, six spawn points, automatic waves, suppl
 ## Phase 10b • Arena and verification
 
 Added the night caldera, snow, lit spawn pads, enemy radar and status HUD. Render review caught sky clipping and a crate intersecting the player. Corrected framing and replaced the crate with a floor pad. All 36 Godot 4.8 headless suites passed, including eight campaign resume checks and ending recovery. A dedicated cap check verified the fourth enemy waited until a vacancy. Rendered accelerated tests reached wave 13. Rebuilt Arrival.pck and checked a mouse menu launch, both bosses through accelerated damage, restart, exit and campaign isolation in the pack. Screenshot capture and concurrent testing included a 2 FPS load sample. A separate packaged rifle run without capture sampled 52–61 FPS on Intel HD 520 ANGLE, reached three active hostiles, and verified defeat and restart. Manual endurance playtesting and a standalone EXE remain unverified.
+
+## Phase 11a • Rendering and display
+
+Batched repeated scene geometry, reduced snow from 260 to 148 flakes, added warm and cool light haze and edge shading, and added Display settings. A rendered test passed 960 × 540, 1152 × 648, 1280 × 720, fullscreen, F11 return, preference writes and Performance gameplay launch. The nine-map test used 20 warmup frames and 90 measured frames per starting view at 1152 × 648 on Intel HD 520 via ANGLE. The first scene loaded in 1,144 ms and subsequent scene changes took 180–326 ms. Godot static allocation samples reached 143.6 MiB. These are short samples and exclude traversal and combat.
+
+| Scene | FPS before | FPS after | Draws before | Draws after |
+| --- | ---: | ---: | ---: | ---: |
+| facility | 60.0 | 60.0 | 150 | 155 |
+| gallery | 60.0 | 58.4 | 221 | 162 |
+| containment | 51.0 | 60.2 | 289 | 241 |
+| signal | 45.3 | 52.7 | 291 | 222 |
+| lower | 59.3 | 60.0 | 244 | 177 |
+| memory | 60.0 | 58.7 | 236 | 192 |
+| core | 56.9 | 58.9 | 276 | 218 |
+| finale | 58.6 | 60.1 | 265 | 214 |
+| survival | 60.0 | 58.7 | 187 | 115 |
+
+## Phase 11b • Windows release verification
+
+Built dist/PROJECT-ECHO.exe with Godot 4.8 stable x86_64 and embedded game data. Verified the EXE, README and engine notices inside PROJECT-ECHO-Windows.zip by SHA-256 against their originals. All 36 headless suites returned zero, including missing/corrupt saves, backup recovery, combat and Survival, plus nine fresh-process resume checks. Display tests passed separately. The release EXE launched graphically outside the editor and completed all eight chapters and three endings twice via --verify-campaign, once headless and once rendered. This route uses simulated input, controlled aim and direct UI activation. The rendered run averaged 54 FPS over 118 one-second samples. The three samples below 30 FPS were 18, 22 and 29 near transitions to Chapters 02, 06 and 08. Peak working set observed was about 600 MiB. Other local work overlapped parts of this run. Godot selected ANGLE after the Intel driver warning. Rendered Survival checks against the EXE’s embedded pack using the Godot console verified a six-wave accelerated route, both bosses, campaign isolation, rifle clear, death and restart. Reviewed menu and Survival captures. No known blocking failures in these routes. Unsigned build, transition dips, other PCs and long manual play sessions remain limitations.
