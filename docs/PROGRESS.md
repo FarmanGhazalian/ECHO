@@ -108,3 +108,11 @@ Added the accelerator vista, lab lighting, order clue, voiced Varga and ECHO tra
 ## Phase 8c • Campaign handoff and persistence
 
 Arrival completion now unlocks The Facility. Version 2 retains prior evidence, supplies, enemy health, cell, relay progress, lift and results. Added Continue, defeat retry and replay coverage. All 13 Godot 4.8 headless suites passed, including separate processes for both campaigns. Rendered gallery, lab and results inspected. The first real-time navigation replay missed the cell when the camera rotated. A straight run passed and the navigation fixture now ignores outside mouse movement. Packaged smoke test started New Game, evaded security and walked both routes to saved completion without teleportation. The combat, journal and two-process save scenarios separately use controlled positions and state. Intel HD 520 ANGLE, 1152×648, short packaged samples 50–60 FPS, separate rendered campaign test reached 26 FPS during replay. No manual full playthrough or standalone EXE. The installed Godot runtime runs the refreshed Arrival.pck.
+
+## Phase 8d • AR-6
+
+Added the rifle, armory racks and weapon switching. Godot 4.8 headless armory passed five checks for pickup, held fire, switching and reload. K9 combat regression passed. Chapter integration follows.
+
+## Phase 8e • S-12
+
+Added a close-range seven-pellet shotgun and independent shell count. Godot import, armory (9), combat (11) and security (19) checks passed headlessly.

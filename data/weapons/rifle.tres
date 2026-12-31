@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3]
+[ext_resource type="Script" path="res://scripts/combat/weapon_spec.gd" id="spec"]
+[resource]
+script = ExtResource("spec")
+display_name = "AR-6"
+capacity = 18
+starting_reserve = 18
+damage = 20
+cooldown = 0.115
+reload_seconds = 1.65
+effective_range = 55.0
+automatic = true
+muzzle_distance = 0.68
+pitch = 0.76

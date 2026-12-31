@@ -20,6 +20,7 @@ func _ready() -> void:
 	sample.data = bytes
 	sample.mix_rate = 22050
 	effect.stream = sample
+	effect.pitch_scale = spec.pitch
 	add_child(effect)
 
 func _physics_process(delta: float) -> void:
@@ -45,7 +46,14 @@ func fire(camera: Camera3D) -> void:
 	fired.emit()
 	var center := camera.get_viewport().get_visible_rect().size * 0.5
 	var origin := camera.project_ray_origin(center)
-	var end := origin + camera.project_ray_normal(center) * spec.effective_range
+	var forward := camera.project_ray_normal(center)
+	_trace(origin,forward)
+	for i in spec.pellets - 1:
+		var offset := Vector2.RIGHT.rotated(TAU * i / (spec.pellets - 1)) * spec.spread
+		_trace(origin,(forward + camera.global_basis * Vector3(offset.x,offset.y,0)).normalized())
+
+func _trace(origin: Vector3, direction: Vector3) -> void:
+	var end := origin + direction * spec.effective_range
 	var space := get_world_3d().direct_space_state
 	var sight := space.intersect_ray(PhysicsRayQueryParameters3D.create(origin, end, 5))
 	# Check the weapon path too so the shoulder camera cannot shoot around cover.
