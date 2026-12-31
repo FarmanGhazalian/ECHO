@@ -5,7 +5,7 @@ exists in the repository and tests that were actually performed.
 
 ## Current status
 
-- Phase 1 facility traversal
+- Phase 2 security access
 - Verified in Godot 4.8 standalone with automated inputs. Manual review pending.
 
 ## Slice history
@@ -27,4 +27,11 @@ Added the main facility and player scenes, project input map, player and session
 
 Intel HD 520, driver 31.0.101.2111, 1152x648, VSync on. Godot warned about OpenGL support and automatically used ANGLE. Two stationary FPS readings and one traversal reading were 60. Short samples only. No manual camera comfort review or exported build test.
 
-Next slice is a powered access door and objective.
+## Phase 2 security access, 2026-12-31
+
+Integrated scenes/missions/access.tscn into the facility, added the E action, interaction and mission scripts, extended tests/traversal.gd and updated README and decision notes. The panel powers the reader, the door lifts and crossing the threshold emits completion.
+
+Automated verification passed. After sandbox log and certificate errors, repeated editor import and headless and rendered tests with normal access. All 14 headless and 15 rendered checks passed, including out-of-range rejection, locked collision, both prompts, power state, crossing, completion and restart. The test walks the route using scripted actions. Seven rendered samples measured 59–60 FPS at 1152x648 on the same ANGLE setup. Manual play and export remain unverified.
+
+Next slice is Phase 3 pistol acquisition and equip.
+

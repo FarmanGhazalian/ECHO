@@ -7,3 +7,7 @@ Walk with WASD, hold Shift to sprint and move the mouse to orbit. Esc toggles pa
 For a manual check, walk through the illuminated opening, sprint to the far wall, orbit against the wall and inspect the corners. Pause, resume and restart. The suit is a rigid placeholder.
 
 From the repository root run the Godot console executable with `--headless --import`, then `--headless --fixed-fps 60 --script tests/traversal.gd`. Omit --headless and --fixed-fps 60 for the rendered mouse test.
+
+## Security access
+
+Go through the lit opening. Approach the POWER panel left of the security door and press E. Move to the door, press E again and walk through. The completion message ends this prototype. Press R to replay.

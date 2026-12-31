@@ -29,6 +29,8 @@ common/auto_focus_strategy=1
 
 [input]
 
+interact={"deadzone": 0.5, "events": [Object(InputEventKey,"physical_keycode":69)]}
+
 left={"deadzone": 0.5, "events": [Object(InputEventKey,"physical_keycode":65)]}
 right={"deadzone": 0.5, "events": [Object(InputEventKey,"physical_keycode":68)]}
 forward={"deadzone": 0.5, "events": [Object(InputEventKey,"physical_keycode":87)]}
