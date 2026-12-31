@@ -10,3 +10,7 @@ Use a CharacterBody3D on layer 2 and a SpringArm3D querying world layer 1 so the
 ## Security access, 2026-12-31
 
 Use player-only Area3D volumes (mask 2) for forgiving proximity prompts. Aimed ray selection would require more precise camera alignment. Keep volumes separate to avoid ambiguous prompts. The mission owns the power sequence and emits completion independently of future chapter flow. Within Phase 2 scope.
+
+## Facility surfaces
+
+Use one mipmapped atlas, three shadowless local lights and distance fog to limit GPU cost. assets/textures/echo.png was generated for this project with OpenAI image generation on 2026-12-31. No external source artwork or third-party attribution was supplied. Usage subject to applicable OpenAI terms. Other new geometry is project-authored. No renderer change.

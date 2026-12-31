@@ -12,7 +12,10 @@ func _physics_process(_delta: float) -> void:
 	if equipped:
 		return
 	status.text = "[E]   " + pickup.prompt if pickup.available() else ""
-	if Input.is_action_just_pressed("interact"):
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("interact") and pickup.available():
+		get_viewport().set_input_as_handled()
 		pickup.interact()
 
 func _equip() -> void:

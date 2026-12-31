@@ -36,3 +36,7 @@ Automated verification passed. After sandbox log and certificate errors, repeate
 ## Phase 3a pistol pickup
 
 Added pistol and loadout scenes, combat script and tests/combat.gd to the facility. E transfers the one world model to the suit. Editor import and headless traversal passed along with reach, prompt, equip, single use and reset checks. Firing pending. Next is the requested facility art pass.
+
+## ECHO-9 visual pass
+
+Added generated texture atlas, surface shader, facility art script, revised suit and tests/preview.gd. Reviewed actual rendered frames and corrected BoxMesh face mapping. A rendered regression initially missed interactions. Replaced physics polling with direct E events in access and loadout and updated both tests. Import, headless pickup and traversal, and all 15 rendered traversal checks passed on rerun. Seven samples at 60 FPS, 1152x648 Intel HD 520 ANGLE. Still primitive geometry and rigid limbs. Next is the K9 firing loop.

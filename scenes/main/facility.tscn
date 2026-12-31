@@ -1,4 +1,5 @@
 [gd_scene format=3]
+[ext_resource type="Script" path="res://scripts/facility_art.gd" id="art"]
 [ext_resource type="PackedScene" path="res://scenes/weapons/loadout.tscn" id="4"]
 [ext_resource type="PackedScene" path="res://scenes/missions/access.tscn" id="3"]
 [ext_resource type="Script" path="res://scripts/session.gd" id="1"]
@@ -10,15 +11,18 @@ albedo_color = Color(0.045,0.075,0.11,1)
 [sub_resource type="StandardMaterial3D" id="wall"]
 albedo_color = Color(0.38,0.47,0.52,1)
 [sub_resource type="StandardMaterial3D" id="cyan"]
-albedo_color = Color(0.36,0.94,1,1)
+albedo_color = Color(0.61,0.85,0.94,1)
 shading_mode = 0
 [sub_resource type="StandardMaterial3D" id="amber"]
-albedo_color = Color(1,0.55,0.12,1)
+albedo_color = Color(0.62,0.37,0.13,1)
 shading_mode = 0
 [sub_resource type="Environment" id="env"]
 ambient_light_source = 2
 ambient_light_color = Color(0.65,0.78,1,1)
-ambient_light_energy = 0.62
+ambient_light_energy = 0.28
+fog_enabled = true
+fog_light_color = Color(0.11,0.2,0.27,1)
+fog_density = 0.014
 [sub_resource type="BoxMesh" id="m0"]
 size = Vector3(12,0.3,24)
 material = SubResource("steel")
@@ -87,7 +91,7 @@ position = Vector3(0,0.05,6)
 environment = SubResource("env")
 [node name="Key" type="DirectionalLight3D" parent="."]
 rotation = Vector3(-0.9,-0.6,0)
-light_energy = 0.8
+light_energy = 0.45
 [node name="Shell" type="StaticBody3D" parent="."]
 [node name="Deck0" type="MeshInstance3D" parent="Shell"]
 position = Vector3(0,-0.15,0)
@@ -273,6 +277,8 @@ mesh = SubResource("m50")
 position = Vector3(0,3.45,0.27)
 text = "ECHO   /   09"
 font_size = 85
+[node name="Art" type="Node3D" parent="."]
+script = ExtResource("art")
 [node name="HUD" type="CanvasLayer" parent="."]
 [node name="Controls" type="Label" parent="HUD"]
 offset_left = 24.0
