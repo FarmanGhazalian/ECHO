@@ -11,6 +11,12 @@ func _ready() -> void:
 	$Screen/Sign.text = "ARCHIVE   /   02\n\nNIGHT SHIFT\n03:19"
 	super._ready()
 
+func include_arrival(found_log: bool) -> void:
+	if found_log:
+		entries.append(LOG)
+	entries.append(AUDIT)
+	previous_count = entries.size()
+
 func _subtitle(t: float) -> void:
 	var line: Label = radio.get_node("Line")
 	if voice.stream == opening:

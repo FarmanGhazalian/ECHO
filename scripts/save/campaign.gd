@@ -1,10 +1,17 @@
 extends RefCounted
 
 const FACILITY := "res://scenes/main/facility.tscn"
+const GALLERY := "res://scenes/main/gallery.tscn"
 const MENU := "res://scenes/main/menu.tscn"
 const K9 = preload("res://data/weapons/k9.tres")
 static var DEFAULTS := {"version":1, "hp":100, "k9":false, "rounds":K9.capacity, "reserve":K9.starting_reserve,
 	"ammo":false, "log":false, "power":false, "door":false, "robot":125, "complete":false}
+static func gallery_start(arrival_log: bool) -> Dictionary:
+	var data := DEFAULTS.duplicate()
+	data.merge({"version":2, "chapter":2, "k9":true, "arrival_log":arrival_log,
+		"cell":false, "step":0, "scout":75}, true)
+	return data
+
 static var path := "user://arrival.json"
 static var active := false
 static var checkpoint: Dictionary = {}
@@ -17,12 +24,16 @@ static func read_slot(file_name: String) -> Dictionary:
 	if parsed.parse(FileAccess.get_file_as_string(file_name)) != OK or not parsed.data is Dictionary:
 		return {}
 	var data: Dictionary = parsed.data
-	if data.get("version") != 1:
+	var gallery: bool = data.get("version") == 2
+	if not gallery and (data.get("version") != 1 or data.has("chapter")):
 		return {}
-	for key in DEFAULTS:
+	var schema := gallery_start(false) if gallery else DEFAULTS
+	for key in schema:
 		if not data.has(key):
-			data[key] = DEFAULTS[key]
-		if DEFAULTS[key] is bool:
+			if gallery:
+				return {}
+			data[key] = schema[key]
+		if schema[key] is bool:
 			if not data[key] is bool:
 				return {}
 		else:
@@ -35,6 +46,13 @@ static func read_slot(file_name: String) -> Dictionary:
 		return {}
 	if (data.door and not data.power) or (data.complete and not data.door):
 		return {}
+	if gallery:
+		if data.chapter != 2 or not data.k9 or data.scout < 0 or data.scout > 75:
+			return {}
+		if data.step < 0 or data.step > 3 or (data.power and not data.cell):
+			return {}
+		if (data.step > 0 and not data.power) or (data.door and data.step != 3):
+			return {}
 	return data
 
 static func load_slot() -> Dictionary:
@@ -68,11 +86,17 @@ static func capture(level: Node, complete := false) -> Dictionary:
 	var gun := level.get_node("Loadout")
 	var access := level.get_node("Access")
 	var robot := level.get_node_or_null("Sentinel")
-	return {"version":1, "hp":level.get_node("Player").health, "k9":gun.equipped,
+	var data := {"version":1, "hp":level.get_node("Player").health, "k9":gun.equipped,
 		"rounds":gun.model.rounds, "reserve":gun.model.reserve, "ammo":not gun.ammo.enabled,
 		"log":not level.get_node("Archive").terminal.enabled, "power":not access.power.enabled,
-		"door":not access.power.enabled and not access.reader.enabled,
+		"door":access.get_node("Exit").unlocked,
 		"robot":robot.health if robot else 0, "complete":complete}
+	if level.has_node("ScoutSpawn"):
+		var scout := level.get_node_or_null("Scout")
+		data.merge({"version":2, "chapter":2, "arrival_log":checkpoint.arrival_log,
+			"cell":not access.get_node("Cell").enabled, "step":access.step,
+			"scout":scout.health if scout else 0}, true)
+	return data
 
 static func restore(level: Node, data: Dictionary) -> void:
 	var gun := level.get_node("Loadout")
@@ -89,10 +113,20 @@ static func restore(level: Node, data: Dictionary) -> void:
 		gun.ammo.hide()
 	if data.robot == 0:
 		bot.queue_free()
-		level.get_node("SectorCheckpoint").place(player)
 	else:
 		bot.health = data.robot
-		if data != DEFAULTS:
-			level.get_node("EntryCheckpoint").place(player)
+	if data.version == 2:
+		level.get_node("Archive").include_arrival(data.arrival_log)
+		var scout := level.get_node("Scout")
+		if data.scout == 0:
+			scout.queue_free()
+		else:
+			scout.health = data.scout
+		level.get_node("SectorCheckpoint" if data.power else "EntryCheckpoint").place(player)
+		level.get_node("Access").restore_lock(data.cell,data.power,data.step)
+	elif data.robot == 0:
+		level.get_node("SectorCheckpoint").place(player)
+	elif data != DEFAULTS:
+		level.get_node("EntryCheckpoint").place(player)
 	level.get_node("Archive").restore_records(data.log,data.power)
 	level.get_node("Access").restore_progress(data.power,data.door)

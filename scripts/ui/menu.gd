@@ -34,6 +34,8 @@ func _label(content: String, points: int, tint := Color.WHITE) -> Label:
 	var label := Label.new()
 	label.text = content
 	label.add_theme_color_override("font_color",tint)
+	label.add_theme_color_override("font_outline_color",Color("021022"))
+	label.add_theme_constant_override("outline_size",5)
 	label.add_theme_font_size_override("font_size",points)
 	panel.add_child(label)
 	return label
@@ -61,14 +63,16 @@ func _button(title: String, action: Callable, selected := false) -> Button:
 
 func _home() -> void:
 	_clear()
+	$Art.texture = preload("res://assets/textures/arrival.png")
 	_label("P  R  O  J  E  C  T",17,CYAN)
 	_label("E C H O",82)
-	_label("01     A R R I V A L",17,GOLD)
+	var second: bool = slot.get("chapter",1) == 2
+	_label("02     THE FACILITY" if second else "01     A R R I V A L",17,GOLD)
 	_label(Campaign.notice,15,GOLD)
 	var resume := _button("Continue",_continue,not slot.is_empty())
 	resume.disabled = slot.is_empty()
 	if slot.get("complete",false):
-		resume.text = "   Chapter 01   •   Completed"
+		resume.text = "   Chapter %02d   •   Completed" % slot.get("chapter",1)
 	_button("New Game",_new,slot.is_empty())
 	_button("Controls",_controls)
 	_button("Credits",_credits)
@@ -83,7 +87,7 @@ func _controls() -> void:
 func _credits() -> void:
 	_clear()
 	_label("PROJECT   ECHO",34)
-	_label("CHAPTER  01    /    ARRIVAL",16,CYAN)
+	_label("ARRIVAL     /     THE FACILITY",16,CYAN)
 	_label("Built with Godot 4.8\n\nOriginal environments and characters\ncreated for PROJECT ECHO.\n\nArtwork and textures   /   OpenAI\nDialogue voices   /   OpenAI Sound",18)
 	_button("Back",_home,true)
 
@@ -116,20 +120,44 @@ func _launch(data: Dictionary) -> void:
 	Campaign.active = true
 	Campaign.checkpoint = data
 	get_tree().paused = false
-	get_tree().change_scene_to_file(Campaign.FACILITY)
+	get_tree().change_scene_to_file(Campaign.GALLERY if data.version == 2 else Campaign.FACILITY)
+
+func _gallery() -> void:
+	var last := Campaign.checkpoint
+	var data := Campaign.gallery_start(last.get("arrival_log",last.log))
+	if not Campaign.save(data):
+		Campaign.checkpoint = last
+		failure = "Could not save. Check storage and try again."
+		_results()
+		return
+	_launch(data)
 
 func _results() -> void:
 	_clear()
 	var data := Campaign.checkpoint
+	if data.version == 2:
+		$Art.texture = preload("res://assets/textures/gallery.png")
+		_label("02    /    THE FACILITY",18,CYAN)
+		_label("Mission complete",39)
+		_label("CONTAINMENT LIFT     •     ONLINE",16,GOLD)
+		_label("Evidence recovered      %d / 2" % (1 + int(data.log)),20)
+		_label("Security units disabled      %d / 2" % (int(data.scout == 0) + int(data.robot == 0)),20)
+		_label("“Your brother is still waiting.”",20,CYAN)
+		_label("03     CONTAINMENT     /     Coming soon",16)
+		_label(failure,15,GOLD)
+		_button("Main Menu",_return_home,true)
+		_button("Replay Chapter 02",_gallery)
+		return
 	_label("01    /    ARRIVAL",18,CYAN)
 	_label("Mission complete",39)
 	_label("SECTOR  09     •     ACCESS GRANTED",16,GOLD)
 	_label("Evidence recovered      %d / 2" % (1 + int(data.log)),20)
 	_label("S-09     /     " + ("Destroyed" if data.robot == 0 else "Evaded"),20)
 	_label("“Welcome back, Doctor Varga.”",20,CYAN)
-	_label("02     THE FACILITY     /     Coming soon",16)
+
 	_label(failure,15,GOLD)
-	_button("Main Menu",_return_home,true)
+	_button("Chapter 02   •   The Facility",_gallery,true)
+	_button("Main Menu",_return_home)
 	_button("Replay Chapter 01",_start)
 
 func _return_home() -> void:
