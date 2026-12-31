@@ -12,3 +12,7 @@ From the repository root run the Godot console executable with `--headless --imp
 
 Go through the lit opening. Approach the POWER panel left of the security door and press E. Move to the door, press E again and walk through. The completion message ends this prototype. Press R to replay.
 Walk forward to the K9 on the right and press E to equip.
+
+## K9 range
+
+Hold right mouse to aim and click left mouse to fire. F reloads. Press E at the ammo box with the pistol equipped. The orange range plate to the right takes four hits. Run --script tests/combat.gd for the scripted combat check.

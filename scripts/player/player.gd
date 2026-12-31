@@ -18,3 +18,5 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	if direction.length_squared() > 0.01:
 		suit.rotation.y = lerp_angle(suit.rotation.y, atan2(-direction.x, -direction.z), 1.0 - exp(-14.0 * delta))
+
+var health := 100
