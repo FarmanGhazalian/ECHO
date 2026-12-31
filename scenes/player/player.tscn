@@ -2,6 +2,8 @@
 [ext_resource type="Script" path="res://scripts/player/armor.gd" id="armor"]
 [ext_resource type="Script" path="res://scripts/player/player.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/player/look.gd" id="2"]
+[sub_resource type="SphereShape3D" id="lens"]
+radius = 0.18
 [sub_resource type="CapsuleShape3D" id="body"]
 radius = 0.36
 height = 1.85
@@ -17,6 +19,7 @@ script = ExtResource("2")
 [node name="Arm" type="SpringArm3D" parent="Pivot"]
 rotation = Vector3(-0.17,0,0)
 spring_length = 1.66
+shape = SubResource("lens")
 margin = 0.14
 [node name="Camera" type="Camera3D" parent="Pivot/Arm"]
 near = 0.05

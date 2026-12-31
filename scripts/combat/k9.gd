@@ -50,11 +50,11 @@ func fire(camera: Camera3D) -> void:
 	var origin := camera.project_ray_origin(center)
 	var end := origin + camera.project_ray_normal(center) * effective_range
 	var space := get_world_3d().direct_space_state
-	var sight := space.intersect_ray(PhysicsRayQueryParameters3D.create(origin, end, 1))
+	var sight := space.intersect_ray(PhysicsRayQueryParameters3D.create(origin, end, 5))
 	# Check the weapon path too so the shoulder camera cannot shoot around cover.
 	var destination: Vector3 = sight.get("position", end)
 	var hit := space.intersect_ray(PhysicsRayQueryParameters3D.create(global_position,
-			destination + global_position.direction_to(destination) * 0.05, 1))
+			destination + global_position.direction_to(destination) * 0.05, 5))
 	if hit and hit.collider.has_method("take_damage"):
 		hit.collider.take_damage(damage)
 		hit_time = 0.16

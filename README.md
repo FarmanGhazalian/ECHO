@@ -20,3 +20,9 @@ Hold right mouse to aim and click left mouse to fire. F reloads. Press E at the 
 Press Esc for the control guide. The upper-right map shows your heading and the facility perimeter. The bottom-left blue bar shows health. Restore power at the blue-lit console to the left of the circular door.
 
 The armored responder walks with WASD and sprints with Shift. Equip the K9 with E, hold right mouse and click left to fire. Run --fixed-fps 60 --script tests/responder.gd for pose checks and five gameplay frames under .godot/.
+
+## S-09 security patrol
+
+Collect the K9 before entering the second room. Watch the left side. When the red beam locks on, sidestep at least a metre or get behind the partition. Five pistol hits to the main body destroy the unit. Four direct blasts defeat you. Press R to retry. You can also evade the robot and complete the access objective.
+
+Run --script tests/security.gd to exercise both outcomes. Toggle debug_state on Sentinel in a debug build for state and range labels.

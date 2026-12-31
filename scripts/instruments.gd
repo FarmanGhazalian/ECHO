@@ -28,3 +28,17 @@ func _draw() -> void:
 	draw_set_transform(center,0)
 	draw_colored_polygon(PackedVector2Array([Vector2(0,-7),Vector2(5,5),Vector2(0,2),Vector2(-5,5)]), ICE)
 	draw_set_transform(Vector2.ZERO,0)
+
+	if player.hurt > 0:
+		draw_rect(Rect2(Vector2.ZERO,size),Color(0.9,0.02,0.01,player.hurt * 0.58))
+	var bot := get_node_or_null("../../Sentinel")
+	if bot and (bot.exposed or bot.health == 0):
+		var pos := Vector2(size.x * 0.5 - 128,36)
+		var title := "S-09    /    SECURITY ALERT"
+		if bot.health == 0:
+			title = "S-09    /    DESTROYED"
+		elif bot.state == bot.State.CHARGE:
+			title = "S-09    /    MOVE TO EVADE"
+		draw_rect(Rect2(pos - Vector2(10,22),Vector2(276,43)), INK)
+		draw_string(font,pos,title,HORIZONTAL_ALIGNMENT_CENTER,256,17,Color("ff8064"))
+		draw_rect(Rect2(pos + Vector2(0,8),Vector2(256 * bot.health / 125.0,5)),Color("ff4336"))

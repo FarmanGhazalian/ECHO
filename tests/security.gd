@@ -1,0 +1,68 @@
+extends "res://tests/responder.gd"
+
+func run() -> void:
+	change_scene_to_file(ProjectSettings.get_setting("application/run/main_scene"))
+	await scene_changed
+	var player := current_scene.get_node("Player")
+	var bot := current_scene.get_node("Sentinel")
+	await ticks(10)
+	check(not bot.exposed,"outside range")
+	player.position = Vector3(-3,0,1)
+	await ticks(42)
+	check(not bot.exposed and bot.state == bot.State.PATROL,"partition blocks detection")
+	# Hold the locked point behind the solid partition to isolate the occlusion check.
+	bot.lock = player.position + Vector3.UP * 1.12
+	bot.enter(bot.State.CHARGE,0.05)
+	await ticks(6)
+	check(player.health == 100,"blocked beam")
+	bot.enter(bot.State.PATROL)
+	player.position = Vector3(-2,0,-0.9)
+	await ticks(5)
+	check(bot.state == bot.State.DETECT,"alert")
+	var start: Vector3 = bot.position
+	await ticks(43)
+	check(bot.state == bot.State.CHASE and bot.position.distance_to(start) > 0.2,"pursuit")
+	await ticks(39)
+	check(bot.state == bot.State.CHARGE and player.health == 100,"wind-up")
+	await frame("charge")
+	player.position = Vector3(-4,0,-1)
+	await ticks(48)
+	check(player.health == 100 and bot.state == bot.State.RECOVER,"sidestep")
+	await ticks(185)
+	check(player.health == 75,"one hit")
+	await ticks(35)
+	check(player.health == 75,"cooldown")
+	await ticks(510)
+	check(player.health == 0 and paused,"defeat")
+	key(KEY_R)
+	await ticks(12)
+	player = current_scene.get_node("Player")
+	bot = current_scene.get_node("Sentinel")
+	check(player.health == 100 and not paused,"retry")
+	player.position = Vector3(0.8,0,3.8)
+	await ticks(6)
+	key(KEY_E)
+	await ticks(5)
+	player.position = Vector3(-2.1,0,-1.2)
+	player.pivot.get_node("Arm").rotation.x = 0
+	Input.action_press("aim")
+	await ticks(48)
+	await frame("security")
+	for i in 5:
+		var offset: Vector3 = bot.position - player.position
+		player.pivot.rotation.y = atan2(-offset.x,-offset.z) + asin(0.52 / offset.length())
+		await ticks(4)
+		shoot()
+		await ticks(3)
+		check(bot.health == 125 - (i+1)*25,"K9 hit %d" % (i+1))
+		if i == 0:
+			check(bot.state == bot.State.HIT,"stagger")
+		await ticks(12)
+	Input.action_release("aim")
+	check(bot.state == bot.State.DEAD and bot.collision_layer == 0,"shutdown")
+	await frame("shutdown")
+	await ticks(108)
+	check(not is_instance_valid(bot) and player.health == 100,"cleanup and no further attacks")
+	if DisplayServer.get_name() == "headless":
+		OS.delay_msec(900)
+	quit(int(failed))

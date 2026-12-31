@@ -5,7 +5,7 @@ exists in the repository and tests that were actually performed.
 
 ## Current status
 
-- Phase 3 K9 combat foundation
+- Phase 4 security encounter
 - Verified in Godot 4.8 standalone with automated inputs. Manual review pending.
 
 ## Slice history
@@ -58,3 +58,11 @@ Import, 14 headless traversal and 11 headless combat checks passed. Rendered tra
 Replaced the original rigid player visuals with runtime geometry in scripts/player/responder_mesh.gd and joint animation in armor.gd. Updated the player scene, facility art and loadout, and connected recoil to successful K9 shots. The original player collision capsule is unchanged. The camera widens its follow distance on sprints.
 
 Godot 4.8 import passed. Headless traversal (14) and combat (11) checks passed. Rendered traversal (15) and combat (11) passed with ten 60 FPS samples at 1152x648 on Intel HD 520 via ANGLE. Rendered tests/responder.gd passed nine state checks and saved five frames. Inspected gameplay frames for pose, face, armor and recoil. Fixed wrist seams and corrected arm swing. No manual playthrough or export. Procedural gait can slide on turns and slopes. Face is static and shoulders are segmented. Next roadmap phase is security AI.
+
+## Phase 4 security patrol
+
+Added the Sentinel enemy scene, AI and chassis scripts, atlas, shader and security test. Integrated the unit into the facility and updated K9 queries, player damage, defeat/retry, camera clearance and HUD. S-09 patrols, detects, closes distance, locks a beam, fires and recovers. Hits interrupt charging. Death disables collision and attacks before sparks, collapse and cleanup.
+
+Godot 4.8 import passed. Security scenario passed 19 headless and 19 rendered checks including wall occlusion, a forced blocked shot, chase, dodge, damage spacing, defeat/retry, five aimed K9 hits and cleanup. Tests reposition the player and align aim programmatically. Reviewed charge, aim and collapse frames. Widened spring arm clearance after observing doorway clipping and verified the same frame. Final headless traversal (14), combat (11) and responder (9) passed. Rendered security run with screenshot captures measured 37–60 FPS at 1152x648 on Intel HD 520 via ANGLE. No manual playthrough or export.
+
+Direct pursuit is intended for this small room. No navigation around complex obstacles. Next is Phase 5 evidence and story.
