@@ -94,3 +94,9 @@ The requested finale includes the roadmap’s three ending choices. Aegis protec
 Version 8 tracks boss and guard health, equipment, records, the current ending and a three-bit discovery mask. Confirming writes the selected ending. Revisit decision reopens the terminal with Aegis defeated. Replay starts the fight with the chapter’s original equipment. Discoveries belong to the current campaign. Neither option requires a new save slot.
 
 OpenAI image generation produced the original three-panel atlas `assets/textures/endings.png`. OpenAI Sound continued the fictional Varga and ECHO voices for `assets/audio/kept.wav` and `vow.wav`. Applicable service terms govern generated assets. No separate attribution directions supplied. Original PROJECT ECHO writing and 3D geometry use existing local armour textures and shaders. Epilogues use illustrated stills and text.
+
+## Phase 10 • Survival Protocol
+
+Use a separate scene with no campaign restore or save calls. Runs are session-only. Limit simultaneous ordinary hostiles to three. Stagger spawns across six pads, preferring the point farthest from the player and active units. Raise health, damage and speed after each three-wave set, with six upgrades and at most eight ordinary spawns per wave. Every third wave replaces the ordinary roster with the Choir or Aegis and at most one active guard. Keep the boss on the opposite half of the deck.
+
+The main menu exposes Survival immediately. Start with all three guns, give brief recovery between waves and allow repeated refills even during a boss fight. Count unpaused time from the first spawn, including recovery. OpenAI image generation produced the original frozen caldera backdrop (`assets/textures/survival.png`). Applicable service terms govern use. No separate attribution directions supplied. The 3D deck, shared snow, lighting and sky shader run locally.

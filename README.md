@@ -68,6 +68,16 @@ Use E at the left terminal, then at the central interface. Choose **Destroy ECHO
 
 Run Godot with `--headless --fixed-fps 60 --script tests/finale_route.gd`. Repeat with finale_combat.gd and finale_campaign.gd. Run finale_campaign.gd again with `-- resume` to restore the third phase and exercise all three endings.
 
+## Survival Protocol
+
+Select **Survival Mode** from the main menu. This endless arena is available immediately. Your campaign checkpoint and endings stay separate. Each run starts with a K9, AR-6 and S-12. Press 1, 2 or 3 to switch.
+
+Use radar contacts to locate enemies. Every third wave alternates between the Choir and Aegis. Aim for the glowing weak point and move out of the marked attacks. Clearing a wave gives you seven seconds, restores up to 25 HP and tops up reserves. Press E on the turquoise ammo pad to refill every weapon. It recharges in ten seconds or on a wave clear.
+
+Earn one point per second after combat starts, 100 per ordinary kill, 1,000 per boss and 250 per completed wave. Esc pauses and shows your run statistics. R starts a fresh run. **Leave arena** returns to the main menu. Runs and scores are session-only.
+
+Run Godot with `--headless --fixed-fps 60 --script tests/survival.gd` to check waves, bosses and save isolation. Repeat with `tests/survival_fire.gd` to test a rifle clear and defeat.
+
 ## Basic controls
 
 Walk with WASD, hold Shift to sprint and move the mouse to orbit. Esc toggles pause and releases the pointer. R retries the latest checkpoint. Camera sensitivity and invert Y are inspector properties on Player/Pivot.

@@ -26,10 +26,17 @@ func _draw() -> void:
 	var boss := get_node_or_null("../../Choir")
 	if not boss:
 		boss = get_node_or_null("../../Aegis")
-	var depth := 30 if has_node("../../Access/Bulkhead") or boss else 24
-	var width := 16 if boss else 12
+	var arena := get_node_or_null("../../Access/North")
+	var depth := 30 if arena or has_node("../../Access/Bulkhead") or boss else 24
+	var width := 16 if arena or boss else 12
 	var zoom := 45.0 / depth
 	draw_rect(Rect2((Vector2(-width*0.5,-12) - Vector2(player.position.x,player.position.z)) * zoom, Vector2(width,depth) * zoom), Color("53647a"),false,1)
+	if arena:
+		var director := arena.get_parent()
+		for enemy in director.enemies:
+			_blip(enemy,zoom)
+		if boss and boss.guard_health() > 0:
+			_blip(boss.minion,zoom)
 	draw_set_transform(center,0)
 	draw_colored_polygon(PackedVector2Array([Vector2(0,-7),Vector2(5,5),Vector2(0,2),Vector2(-5,5)]), ICE)
 	draw_set_transform(Vector2.ZERO,0)
@@ -38,6 +45,9 @@ func _draw() -> void:
 		draw_rect(Rect2(Vector2.ZERO,size),Color(0.9,0.02,0.01,player.hurt * 0.58))
 	if boss:
 		_draw_choir(boss)
+		return
+	if arena:
+		_draw_wave(arena.get_parent())
 		return
 	var bot := get_node_or_null("../../Sentinel")
 	var scout := get_node_or_null("../../Scout")
@@ -103,3 +113,23 @@ func _draw_choir(boss: Node) -> void:
 		var alert: String = unit.designation+"   /   "+("DODGE" if unit.state == unit.State.CHARGE else "HOSTILE")
 		draw_rect(Rect2(22,137,200,30),INK)
 		draw_string(font,Vector2(32,158),alert,HORIZONTAL_ALIGNMENT_LEFT,190,16,Color("ff9a74"))
+
+func _blip(unit: Node3D, zoom: float) -> void:
+	var offset: Vector3 = unit.position-player.position
+	draw_circle(Vector2(offset.x,offset.z)*zoom,3.5,Color("ff6146"))
+
+func _draw_wave(director: Node) -> void:
+	var row := 0
+	for enemy in director.enemies:
+		var pos := Vector2(30,120+row*46)
+		var title: String = enemy.designation
+		if enemy.state == enemy.State.CHARGE:
+			title += "    /    EXIT RING" if enemy.radial else "    /    EVADE"
+			if enemy.designation == "CUSTODIAN" and enemy.protected_now():
+				title = "CUSTODIAN    /    SHIELDED"
+		elif enemy.designation == "PRISM" and enemy.repeat_delay > 0:
+			title = "PRISM    /    SECOND SHOT"
+		draw_rect(Rect2(pos-Vector2(8,19),Vector2(237,37)),INK)
+		draw_string(ThemeDB.fallback_font,pos,title,HORIZONTAL_ALIGNMENT_LEFT,222,15,Color("ff9867"))
+		draw_rect(Rect2(pos+Vector2(0,6),Vector2(220.0*enemy.health/enemy.max_health,4)),Color("ff4939"))
+		row += 1

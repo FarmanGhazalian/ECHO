@@ -5,7 +5,7 @@ exists in the repository and tests that were actually performed.
 
 ## Current status
 
-- Phase 8 campaign and Phase 9 ending flow implemented. All eight chapters and the three illustrated epilogues are playable in the local Windows pack.
+- Phase 10 Survival Protocol implemented. The local Windows pack includes Survival Mode, all eight chapters and the three illustrated epilogues.
 - Verified in Godot 4.8 standalone with automated inputs. Manual review pending.
 
 ## Slice history
@@ -180,3 +180,11 @@ Added Aegis, a three-stage defence with a glowing weak point, reinforcements, ph
 ## Phase 9 • Decisions, ending recovery and campaign verification
 
 Confirmed all three endings, cancellation, saved outcomes, replay, revisiting the interface and fresh-process recovery. Reviewed the three rendered epilogues. Restored Chapter 02’s original promise.wav after a filename collision, verified its Git blob and reimported the finale under vow.wav. All 33 headless suites and eight chapter resume checks passed. An additional two-process ending recovery suite passed unlock persistence, cancelling New Game and starting Arrival. Controlled tests include repositioning and direct damage. Rebuilt Arrival.pck and ran New Game through all eight chapters and all three confirmed outcomes with scripted controls, camera aim and a separate slot. The final fight finished at 17 HP. Intel HD 520 ANGLE sampled 40–56 FPS in packaged combat after a 38 FPS transition during concurrent testing. A separate campaign test briefly sampled 15 FPS. Short measurements only. Manual full playtest, sustained profiling and standalone EXE verification remain pending.
+
+## Phase 10a • Survival Protocol loop
+
+Added the standalone menu route, arena, six spawn points, automatic waves, supplies, scoring, pause, defeat, restart and exit. A first run caught an untyped spawn-distance calculation. After correction, a headless Godot 4.8 scenario accelerated 12 waves with direct damage, verified alternating bosses and reached wave 13. It confirmed a byte-identical test campaign and successful Continue. A second scenario used real rifle input to clear wave one, entered wave two automatically and verified enemy-driven defeat and keyboard restart.
+
+## Phase 10b • Arena and verification
+
+Added the night caldera, snow, lit spawn pads, enemy radar and status HUD. Render review caught sky clipping and a crate intersecting the player. Corrected framing and replaced the crate with a floor pad. All 36 Godot 4.8 headless suites passed, including eight campaign resume checks and ending recovery. A dedicated cap check verified the fourth enemy waited until a vacancy. Rendered accelerated tests reached wave 13. Rebuilt Arrival.pck and checked a mouse menu launch, both bosses through accelerated damage, restart, exit and campaign isolation in the pack. Screenshot capture and concurrent testing included a 2 FPS load sample. A separate packaged rifle run without capture sampled 52–61 FPS on Intel HD 520 ANGLE, reached three active hostiles, and verified defeat and restart. Manual endurance playtesting and a standalone EXE remain unverified.
