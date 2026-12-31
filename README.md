@@ -11,3 +11,4 @@ From the repository root run the Godot console executable with `--headless --imp
 ## Security access
 
 Go through the lit opening. Approach the POWER panel left of the security door and press E. Move to the door, press E again and walk through. The completion message ends this prototype. Press R to replay.
+Walk forward to the K9 on the right and press E to equip.
