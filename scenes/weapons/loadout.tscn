@@ -2,8 +2,16 @@
 [ext_resource type="PackedScene" path="res://scenes/weapons/pistol.tscn" id="1"]
 [ext_resource type="Script" path="res://scripts/interaction/point.gd" id="2"]
 [ext_resource type="Script" path="res://scripts/combat/loadout.gd" id="3"]
+[ext_resource type="Script" path="res://scripts/combat/target.gd" id="target"]
 [sub_resource type="SphereShape3D" id="range"]
 radius = 1.6
+[sub_resource type="BoxShape3D" id="shape"]
+size = Vector3(1,1.5,0.2)
+[sub_resource type="StandardMaterial3D" id="paint"]
+albedo_color = Color(0.92,0.24,0.06,1)
+[sub_resource type="BoxMesh" id="plate"]
+size = Vector3(1,1.5,0.2)
+material = SubResource("paint")
 [node name="Loadout" type="Node3D"]
 process_mode = 1
 script = ExtResource("3")
@@ -34,4 +42,37 @@ offset_top = -64.0
 horizontal_alignment = 2
 theme_override_font_sizes/font_size = 22
 theme_override_constants/outline_size = 6
+theme_override_colors/font_outline_color = Color(0,0,0,1)
+[node name="Target" type="StaticBody3D" parent="."]
+position = Vector3(3,1.35,0.48)
+script = ExtResource("target")
+[node name="Shape" type="CollisionShape3D" parent="Target"]
+shape = SubResource("shape")
+[node name="Plate" type="MeshInstance3D" parent="Target"]
+mesh = SubResource("plate")
+[node name="Readout" type="Label3D" parent="Target"]
+position = Vector3(0,0.98,0.14)
+text = "RANGE   /   100"
+[node name="Ammo" type="Area3D" parent="."]
+position = Vector3(3.5,0.55,4)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("2")
+prompt = "Take 8 rounds"
+[node name="Range" type="CollisionShape3D" parent="Ammo"]
+shape = SubResource("range")
+[node name="Box" type="MeshInstance3D" parent="Ammo"]
+mesh = SubResource("plate")
+scale = Vector3(0.45,0.15,1)
+[node name="Tag" type="Label3D" parent="Ammo"]
+position = Vector3(0,0.32,0)
+text = "K9   /   AMMO"
+[node name="Aim" type="Label" parent="HUD"]
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 27
+theme_override_constants/outline_size = 5
 theme_override_colors/font_outline_color = Color(0,0,0,1)

@@ -5,7 +5,7 @@ exists in the repository and tests that were actually performed.
 
 ## Current status
 
-- Phase 3 pistol pickup
+- Phase 3 K9 combat foundation
 - Verified in Godot 4.8 standalone with automated inputs. Manual review pending.
 
 ## Slice history
@@ -40,3 +40,9 @@ Added pistol and loadout scenes, combat script and tests/combat.gd to the facili
 ## ECHO-9 visual pass
 
 Added generated texture atlas, surface shader, facility art script, revised suit and tests/preview.gd. Reviewed actual rendered frames and corrected BoxMesh face mapping. A rendered regression initially missed interactions. Replaced physics polling with direct E events in access and loadout and updated both tests. Import, headless pickup and traversal, and all 15 rendered traversal checks passed on rerun. Seven samples at 60 FPS, 1152x648 Intel HD 520 ANGLE. Still primitive geometry and rigid limbs. Next is the K9 firing loop.
+
+## Phase 3b K9 combat loop
+
+Updated project actions, player health, weapon scenes, combat scripts, README and tests/combat.gd. Added shoulder aim, camera and weapon ray checks, cooldown, placeholder synthesized shot, crosshair feedback, HP and ammo readout, ammo pickup, timed reload and a practice plate. Fixed missing action deadzones and resource ordering found by import.
+
+Final import and 14 headless traversal checks passed. All 11 scripted combat checks passed headless and rendered, including pickup, reserve, damage, cooldown, reload blocking and transfer, zero HP guard, empty magazine, cleared plate and restart. Combat test positions the player for a known shot. Three 60 FPS readings at 1152x648 on Intel HD 520 ANGLE. Reviewed startup screenshot. No manual playtest or export. Rigid suit, floating pickups and simple range props are provisional. Next is Phase 4 security unit detection.

@@ -14,3 +14,7 @@ Use player-only Area3D volumes (mask 2) for forgiving proximity prompts. Aimed r
 ## Facility surfaces
 
 Use one mipmapped atlas, three shadowless local lights and distance fog to limit GPU cost. assets/textures/echo.png was generated for this project with OpenAI image generation on 2026-12-31. No external source artwork or third-party attribution was supplied. Usage subject to applicable OpenAI terms. Other new geometry is project-authored. No renderer change.
+
+## K9 input and hit testing
+
+Preserve R for restart and use F for reload. Fire only while aiming. Use the camera center to find the intended point, then check the weapon path against world layer 1 for obstacles. K9 timing and capacity are inspector properties. The short noise burst is generated locally by project code.

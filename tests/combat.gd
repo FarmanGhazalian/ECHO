@@ -19,7 +19,45 @@ func run() -> void:
 	key(KEY_E)
 	await ticks(4)
 	check(not gun.pickup.enabled, "single use")
+	var player := current_scene.get_node("Player")
+	player.position = Vector3(2.48,0,3)
+	gun.pivot.get_node("Arm").rotation.x = 0
+	Input.action_press("aim")
+	await ticks(8)
+	key(KEY_E)
+	check(gun.model.reserve == 16, "ammo")
+	shoot()
+	await ticks(2)
+	shoot()
+	await ticks(2)
+	check(gun.model.rounds == 7 and gun.get_node("Target").health == 75, "hit and cooldown")
+	key(KEY_F)
+	await ticks(20)
+	shoot()
+	await ticks(3)
+	check(gun.model.rounds == 7, "reload blocks shot")
+	await ticks(60)
+	check(gun.model.rounds == 8 and gun.model.reserve == 15, "reload transfer")
+	player.health = 0
+	shoot()
+	await ticks(3)
+	check(gun.model.rounds == 8, "dead")
+	player.health = 100
+	for i in 9:
+		shoot()
+		await ticks(18)
+	check(gun.model.rounds == 0 and gun.get_node("Target").health == 0, "empty and target cleared")
+	Input.action_release("aim")
 	key(KEY_R)
 	await ticks(10)
 	check(not current_scene.get_node("Loadout").equipped, "reset")
 	quit(int(failed))
+
+func shoot() -> void:
+	var event := InputEventMouseButton.new()
+	event.button_index = MOUSE_BUTTON_LEFT
+	event.pressed = true
+	root.push_input(event)
+	event = event.duplicate()
+	event.pressed = false
+	root.push_input(event)
