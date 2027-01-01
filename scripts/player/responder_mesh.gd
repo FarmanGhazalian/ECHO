@@ -11,8 +11,14 @@ func material(kind: int) -> StandardMaterial3D:
 		return materials[kind]
 	var mat := StandardMaterial3D.new()
 	mat.albedo_texture = PACK if kind == Finish.BACK else ATLAS
-	mat.roughness = 0.44 if kind in [Finish.PLATE, Finish.BACK] else 0.83
+	mat.roughness = 0.37 if kind in [Finish.PLATE, Finish.BACK] else 0.83
 	mat.metallic = 0.27 if kind == Finish.PLATE else 0.05
+	if kind == Finish.FABRIC:
+		mat.albedo_color = Color("a2acbc")
+		mat.metallic = 0
+	if kind == Finish.FACE:
+		mat.roughness = 0.73
+		mat.albedo_color = Color("ffeee0")
 	if kind in [Finish.RUBBER, Finish.SKIN]:
 		mat.albedo_texture = null
 		mat.albedo_color = Color("995e43" if kind == Finish.SKIN else "202632")
@@ -20,7 +26,7 @@ func material(kind: int) -> StandardMaterial3D:
 		mat.emission_enabled = true
 		mat.emission_texture = PACK
 		mat.emission = Color.BLACK
-		mat.emission_energy_multiplier = 0.28
+		mat.emission_energy_multiplier = 0.44
 	materials[kind] = mat
 	return mat
 
@@ -46,14 +52,18 @@ func part(parent: Node3D, label: String, rows: Array, kind: int, offset := Vecto
 				var tile := Vector2.DOWN if kind == Finish.PLATE else Vector2.ONE
 				if face:
 					tile = Vector2(1 - half, 0)
-					uv.x = 0.5 + (uv.x - 0.5) * 0.75
-					uv.y = clampf((v - 0.13) * 1.14, 0.01, 0.99)
+					uv.x = 0.5 + (uv.x - 0.5) * 0.715
+					uv.y = clampf((v - 0.19) * 1.23, 0.01, 0.99)
 					if half == 0:
 						uv.y = clampf(v * 1.26, 0.01, 0.99)
 					if half == 1:
 						# Project brow, nose bridge and tip beyond the cheek plane.
 						var bridge := exp(-pow(x * 5.8, 2)) * exp(-pow((uv.y - 0.52) * 8, 2))
-						point.z -= 2.4 * bridge
+						point.z -= 2.0 * bridge
+						var eyes := exp(-pow((absf(x)-0.38)*6.0,2))
+						point.z += 0.82 * eyes * exp(-pow((uv.y-0.38)*13.0,2))
+						point.z -= 0.55 * eyes * exp(-pow((uv.y-0.29)*16.0,2))
+						point.z -= 0.74 * exp(-pow(x*2.8,2)) * exp(-pow((uv.y-0.71)*10.0,2))
 				st.set_uv(tile * 0.5 + Vector2.ONE * 0.003 + uv * 0.494)
 				st.add_vertex(point * 0.01)
 				if j > 0 and i > 0:
@@ -74,10 +84,29 @@ func torso(root: Node3D) -> Node3D:
 	part(root, "Belt", [[3,16,12],[4,18,13],[11,18,13],[12,15,12]], Finish.FABRIC)
 	part(root, "Vest", [[6,14,11],[18,16,12],[35,22,15],[45,23,14],[52,19,11],[56,8,8]], Finish.FABRIC)
 	part(root, "Spine", [[15,8,2],[19,11,5],[39,16,6],[48,19,5],[51,14,3],[52,8,1]], Finish.BACK, Vector3(0,0,0.112))
-	part(root, "Collar", [[49,12,10],[54,13,12],[59,12,10],[60,8,8]], Finish.FABRIC)
-	part(root, "Neck", [[55,7,7],[61,6,7],[66,6,7]], Finish.SKIN)
+	part(root, "Collar", [[49,11,10],[53,12,11],[60,10,9],[61,8,8]], Finish.FABRIC)
+	part(root, "Neck", [[55,7,7],[61,7,8],[67,6,7]], Finish.RUBBER)
 	var head := part(root, "Head", [[0,1,1,-7],[1,4,4,-5],[4,7,8,-2],[8,8,10],[11,8.4,10.6],[12,8.5,10.6],[13,8.6,10.5],[14,8.7,10.5],[15,8.8,10.5],[17,9,10.8],[21,9.4,11.3],[24,8.6,10.6],[26,6,8],[27,3,4],[27.4,0,0]], Finish.FACE, Vector3(0,0.582,-0.025))
+	preload("res://scripts/player/hair.gd").build(head)
+	var lamp := MeshInstance3D.new()
+	var lens := TorusMesh.new()
+	lens.inner_radius = 0.022
+	lens.outer_radius = 0.029
+	lens.rings = 28
+	lens.ring_segments = 6
+	var light := StandardMaterial3D.new()
+	light.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	light.albedo_color = Color("65e5ff")
+	lens.material = light
+	lamp.mesh = lens
+	lamp.position = Vector3(0,0.439,0.172)
+	lamp.rotation.x = PI/2 - 0.1
+	root.add_child(lamp)
+	part(root,"ChestPlate",[[24,11,2],[34,18,5],[45,19,4],[49,15,2]],Finish.PLATE,Vector3(0,0,-0.117))
 	for side in [-1,1]:
+		var strap := part(root,"Harness",[[12,2,1],[18,2.7,3],[39,3,5],[50,3.5,5],[53,2,2]],Finish.RUBBER,Vector3(0.082*side,0,0.098))
+		strap.rotation.z = -side*0.155
+		part(root,"Clasp",[[5,2.4,1],[6,3,2],[10,3,2],[11,2.4,1]],Finish.PLATE,Vector3(0.098*side,0,0.109))
 		part(head, "Ear", [[8,0.2,0.5],[9,1.1,1.4],[13,1.3,1.9],[14,0,0]], Finish.SKIN, Vector3(0.084 * side,0,0))
 		part(root, "Pouch", [[-1,4,3],[1,5,5],[10,5,5],[12,4,4]], Finish.FABRIC, Vector3(0.168 * side,0,0.037))
 	return head

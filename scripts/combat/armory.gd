@@ -44,7 +44,7 @@ func _take(slot: int) -> void:
 	collected.emit()
 
 func _select(slot: int) -> void:
-	if slot >= guns.size() or guns[slot].get_parent() != suit:
+	if slot == selected or slot < 0 or slot >= guns.size() or guns[slot].get_parent() != suit:
 		return
 	model.loading = 0
 	trigger = false

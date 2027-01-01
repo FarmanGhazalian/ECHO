@@ -70,4 +70,4 @@ func _update_weapon() -> void:
 		hint = "RELOADING"
 	elif model.rounds == 0:
 		hint = "F   RELOAD" if model.reserve else "EMPTY"
-	status.text = "%s    %s   %02d  |  %02d" % [hint, model.spec.display_name, model.rounds, model.reserve]
+	status.text = "%s\n%s   %02d  |  %02d" % [hint, model.spec.display_name, model.rounds, model.reserve]

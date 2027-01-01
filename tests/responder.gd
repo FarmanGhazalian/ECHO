@@ -11,6 +11,9 @@ func run() -> void:
 	await scene_changed
 	var player := current_scene.get_node("Player")
 	var rig := player.get_node("Suit")
+	player.pivot.set_process_unhandled_input(false)
+	player.pivot.rotation.y = 0.0
+	player.pivot.get_node("Arm").rotation.x = -0.17
 	var gun := current_scene.get_node("Loadout")
 	await ticks(12)
 	check(rig.stride == 0.0 and rig.legs.size() == 2, "idle")

@@ -1,8 +1,8 @@
-# PROJECT: ECHO
+# ECHO
 
 ## Play on Windows x64
 
-Extract the ZIP and double-click **PROJECT-ECHO.exe**. The game includes its engine and data. Choose New Game for the eight-chapter story or Survival Mode for the arena. Continue uses the same local save as the Godot project. Starting over replaces that checkpoint after confirmation.
+Extract the ZIP and double-click **ECHO.exe**. The game includes its engine and data. Choose New Game for the eight-chapter story or Survival Mode for the arena. Continue uses the same local save as the Godot project. Starting over replaces that checkpoint after confirmation.
 
 Use WASD to move, Shift to sprint, mouse to look, right mouse to aim, left mouse to shoot, F to reload and 1–3 to switch weapons. E interacts, J opens the journal, arrows browse, R retries and Esc pauses or closes the current panel.
 
@@ -14,7 +14,7 @@ The executable is unsigned. Windows may show a reputation warning. First loads a
 
 ## Credits and release build
 
-PROJECT: ECHO uses original project geometry, characters, dialogue and effects, with OpenAI-generated art and OpenAI Sound voices under applicable service terms. See docs/DECISIONS.md for provenance. Godot Engine and bundled library attribution and licences accompany the EXE in THIRD-PARTY-NOTICES.txt.
+ECHO uses original project geometry, characters, dialogue and effects, with OpenAI-generated art and OpenAI Sound voices under applicable service terms. Godot Engine and bundled library attribution and licences accompany the EXE in THIRD-PARTY-NOTICES.txt.
 
 Install Godot 4.8 stable and matching Windows x86_64 export templates. From the repository root in PowerShell, with the Godot console executable available as godot, run
 
@@ -22,11 +22,11 @@ Install Godot 4.8 stable and matching Windows x86_64 export templates. From the 
 New-Item -ItemType Directory -Force dist
 godot --headless --import
 godot --headless --script tools/notices.gd
-godot --headless --export-release "Windows Desktop" dist/PROJECT-ECHO.exe
-Compress-Archive -Path dist/PROJECT-ECHO.exe,dist/THIRD-PARTY-NOTICES.txt,README.md -DestinationPath dist/PROJECT-ECHO-Windows.zip -Force
+godot --headless --export-release "Windows Desktop" dist/ECHO.exe
+Compress-Archive -Path dist/ECHO.exe,dist/THIRD-PARTY-NOTICES.txt -DestinationPath dist/ECHO-Windows.zip -Force
 ```
 
-For release QA run `dist\PROJECT-ECHO.exe --headless --fixed-fps 60 --quit-after 11900 --log-file release.log -- --verify-campaign`. Verify the log ends with `all eight chapters and three endings completed true` and has no errors. This automated route uses a process-specific save slot. Use `godot --script tests/display.gd -- --display-test` for window controls and `godot --script tests/profile.gd` for 90-frame starting-view samples.
+For release QA run `dist\ECHO.exe --headless --fixed-fps 60 --quit-after 11900 --log-file release.log -- --verify-campaign`. Verify the log ends with `all eight chapters and three endings completed true` and has no errors. This automated route uses a process-specific save slot. Use `godot --script tests/display.gd -- --display-test` for window controls and `godot --script tests/profile.gd` for 90-frame starting-view samples.
 
 ## Development and chapter guide
 
@@ -149,4 +149,4 @@ Run --headless --fixed-fps 60 --script tests/arrival.gd for the input-only route
 
 ## Mission development
 
-Open `tests/relay.tscn` and press F6 for the standalone Relay drill. See [Building a mission](docs/MISSIONS.md) for the shared scene layout, route resources and test command.
+Open `tests/relay.tscn` and press F6 for the standalone Relay drill.

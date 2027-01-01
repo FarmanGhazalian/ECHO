@@ -25,7 +25,10 @@ func run() -> void:
 	key(KEY_2)
 	check(gear.model.rounds == 14,"rifle retained")
 	key(KEY_F)
-	await ticks(105)
+	await ticks(6)
+	key(KEY_2)
+	check(gear.model.loading > 0,"active slot keeps reload")
+	await ticks(99)
 	check(gear.model.rounds == 18 and gear.model.reserve == 14,"rifle reload")
 	player.position.x = 2
 	await ticks(6)
