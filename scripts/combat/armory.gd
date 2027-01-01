@@ -23,7 +23,7 @@ func add_rack(spec: Resource, at: Vector3, kind: String) -> void:
 	var sign := rack.get_node("Sign") as Label3D
 	sign.position = Vector3(0,0.52,0)
 	sign.font_size = 26
-	sign.text = "[%d]   %s   /   %s" % [guns.size()+1,spec.display_name,kind]
+	sign.text = "[%d]   %s   %s" % [guns.size()+1,spec.display_name,kind]
 	sign.modulate = Color("7eeaff")
 	var gun := Gun.new()
 	gun.spec = spec

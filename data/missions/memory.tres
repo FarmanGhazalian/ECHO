@@ -2,8 +2,8 @@
 [ext_resource type="Script" path="res://scripts/mission/route.gd" id="route"]
 [resource]
 script = ExtResource("route")
-title = "06    /    Lost Memories"
-initial_objective = "Inspect the three projections. Bind the earliest first."
+title = "06   Lost Memories"
+initial_objective = "Replay the memories, oldest first."
 powered_objective = "Use the reader to enter the Core."
 open_objective = "Enter the Core lift."
 completion_text = "Identity restored."

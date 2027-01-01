@@ -29,7 +29,7 @@ texture = ExtResource("3")
 position = Vector3(-0.54,0,0.052)
 pixel_size = 0.00069
 [node name="Sign" type="Label3D" parent="Screen"]
-text = "ARCHIVE   /   01\n\nVARGA   •   03:17\nRESEARCH LOG"
+text = "ARCHIVE   01\n\nVARGA   •   03:17\nRESEARCH LOG"
 position = Vector3(0.4,0,0.06)
 font_size = 28
 modulate = Color(0.46,0.91,1,1)

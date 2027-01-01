@@ -16,5 +16,5 @@ rotation = Vector3(0,1.57,0)
 font_size = 23
 position = Vector3(0,0.31,0)
 billboard = 1
-text = "K9   /   PISTOL"
+text = "K9 Pistol"
 modulate = Color(0.4,1,1,1)

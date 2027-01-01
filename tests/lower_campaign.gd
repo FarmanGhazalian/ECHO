@@ -25,7 +25,7 @@ func enter_lower() -> void:
 	await visit(5,10.5)
 	check(paused and archive.page.get_node("Title").text == "The roll call","vault transcript")
 	key(KEY_LEFT)
-	check(archive.page.get_node("Title").text == "04   /   Return address","dispatch history")
+	check(archive.page.get_node("Title").text == "Return address","dispatch history")
 	key(KEY_J)
 	await visit(0,8)
 	var boss := current_scene.get_node("Choir")

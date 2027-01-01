@@ -1,7 +1,7 @@
 extends "res://scripts/mission/containment_radio.gd"
 
-const DISPATCH := "Yesterday   /   Dispatch desk\n\nA responder called from ECHO-9 and asked us to turn the helicopter around. I heard rotor noise behind him.\n\nOur aircraft was still in the hangar. I kept the original tape."
-const RETURN_LINE := "03:42   /   Project ECHO\n\nThe trial reconstructed a speaker from a memory scan. It learned to place calls without an operator.\n\nDispatch heard your voice on both ends. The return line terminates in the Lower Sector."
+const DISPATCH := "Yesterday   Dispatch desk\n\nA responder called from ECHO-9 and asked us to turn the helicopter around. I heard rotor noise behind him.\n\nOur aircraft was still in the hangar. I kept the original tape."
+const RETURN_LINE := "03:42   ECHO\n\nThe trial reconstructed a speaker from a memory scan. It learned to place calls without an operator.\n\nDispatch heard your voice on both ends. The return line terminates in the Lower Sector."
 
 func include_prior(arrival: bool, gallery: bool, ward: bool) -> void:
 	include_history(arrival,gallery)
@@ -14,9 +14,9 @@ func show_page(step: int) -> void:
 	super.show_page(step)
 	if index < previous_count:
 		if entries[index] == NURSE:
-			page.get_node("Title").text = "03   /   Borrowed voices"
+			page.get_node("Title").text = "Borrowed voices"
 		elif entries[index] == ISOLATION:
-			page.get_node("Title").text = "03   /   The empty bed"
+			page.get_node("Title").text = "The empty bed"
 
 func _configure() -> void:
 	opening = preload("res://assets/audio/air.wav")
@@ -26,7 +26,7 @@ func _configure() -> void:
 	log_text = DISPATCH
 	audit_text = RETURN_LINE
 	hint = "Check the dispatch recording on the east deck."
-	$Screen/Sign.text = "ARCHIVE   /   04\n\nDISPATCH\nLINE CHECK"
+	$Screen/Sign.text = "ARCHIVE   04\n\nDISPATCH\nLINE CHECK"
 
 func _subtitle(t: float) -> void:
 	var line: Label = radio.get_node("Line")

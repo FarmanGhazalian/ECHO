@@ -48,7 +48,7 @@ func _stations() -> void:
 	box(Vector3(-3,0.6,5.9),Vector3(1.7,1.2,0.7),panel,false)
 	box(Vector3(-3,1.22,5.9),Vector3(1.62,0.045,0.64),cyan,false)
 	box(Vector3(5,0.49,9.4),Vector3(1.4,0.98,0.83),panel,false)
-	label(Vector3(0,3.3,-8.74),"08    /    E C H O",ICE,58)
+	label(Vector3(0,3.3,-8.74),"08   ECHO",ICE,58)
 
 func _reactor() -> void:
 	light(nucleus-Vector3.UP*2,ICE,7)

@@ -65,4 +65,4 @@ func _detail() -> void:
 		var angle := TAU*i/24
 		var tick := box(Vector3(sin(angle)*3.8,0.013,3+cos(angle)*3.8),Vector3(0.45,0.02,0.055),cyan,false)
 		tick.rotation.y = angle
-	label(Vector3(0,1.72,-11.78),"S U R V I V A L     /     09",ICE,56)
+	label(Vector3(0,1.72,-11.78),"SURVIVAL   09",ICE,56)

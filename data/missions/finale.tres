@@ -2,9 +2,9 @@
 [ext_resource type="Script" path="res://scripts/mission/route.gd" id="route"]
 [resource]
 script = ExtResource("route")
-title = "08    /    ECHO"
-initial_objective = "Arm yourself. Cross the amber line to face Aegis."
-powered_objective = "Choose the city’s fate at the central interface."
+title = "08   ECHO"
+initial_objective = "Grab a weapon and cross the amber line."
+powered_objective = "Use the central console to answer ECHO."
 terminal_label = "LISTEN"
 terminal_prompt = "Hear ECHO’s last message"
 door_prompt = "Choose the city’s fate"

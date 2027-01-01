@@ -2,7 +2,7 @@
 [ext_resource type="Script" path="res://scripts/mission/route.gd" id="route"]
 [resource]
 script = ExtResource("route")
-title = "03    /    Containment"
+title = "03   Containment"
 initial_objective = "Match the inlet and outlet to the pressure chart."
 powered_objective = "Avoid red vents. Isolate the empty bed."
 open_objective = "Enter the communications lift."

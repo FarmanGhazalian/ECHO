@@ -2,10 +2,10 @@
 [ext_resource type="Script" path="res://scripts/mission/route.gd" id="route"]
 [resource]
 script = ExtResource("route")
-title = "05    /    The Lower Sector"
-initial_objective = "Arm yourself. Cross the amber line to enter the vault."
-powered_objective = "Release the memory archive lift."
-open_objective = "Enter the lift to Lost Memories."
+title = "05   The Lower Sector"
+initial_objective = "Cross the amber line to enter the vault."
+powered_objective = "Unlock the archive lift."
+open_objective = "Take the lift to the archive."
 completion_text = "Vault cleared."
 terminal_label = "EXTRACT"
 terminal_prompt = "Recover the surviving voice"

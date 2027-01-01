@@ -56,7 +56,7 @@ func _physics_process(delta: float) -> void:
 		struck = true
 		player.take_damage(20)
 	haze.emitting = active
-	label.text = "VENTING   /   WAIT" if active else "CROSS   /   %.1f s" % (3.6-elapsed)
+	label.text = "Wait for the steam to clear" if active else "Cross now   %.1f s" % (3.6-elapsed)
 	label.modulate = Color("ff5639") if active else Color("74f7ff")
 	lamps.albedo_color = label.modulate
 	lamp.light_color = label.modulate

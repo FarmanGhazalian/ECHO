@@ -61,21 +61,21 @@ func _draw() -> void:
 			creature = path in ["../../Stalker","../../Matron"]
 	if bot and (bot.exposed or bot.health == 0):
 		var pos := Vector2(size.x * 0.5 - 128,86)
-		var title: String = bot.designation + "    /    SECURITY ALERT"
+		var title: String = bot.designation + "   Alert"
 		if creature:
-			title = bot.designation + "    /    HUNTING"
+			title = bot.designation + "   Pursuing"
 		if bot.designation == "PRISM" and bot.repeat_delay > 0:
-			title = "PRISM    /    SECOND SHOT"
+			title = "PRISM   Second shot"
 		if bot.health == 0:
-			title = bot.designation + "    /    DESTROYED"
+			title = bot.designation + "   DESTROYED"
 		elif bot.state == bot.State.CHARGE:
-			title = bot.designation + "    /    MOVE TO EVADE"
+			title = bot.designation + "   Dodge now"
 			if bot.radial:
-				title = bot.designation + "    /    EXIT RING"
+				title = bot.designation + "   Get clear"
 			elif bot.tracking_seconds > 0 and bot.clock > bot.charge_time - bot.tracking_seconds:
-				title = bot.designation + "    /    TRACKING"
+				title = bot.designation + "   Tracking"
 				if bot.designation == "CUSTODIAN":
-					title = "CUSTODIAN    /    SHIELDED"
+					title = "CUSTODIAN   SHIELDED"
 		draw_rect(Rect2(pos - Vector2(10,22),Vector2(276,43)), INK)
 		draw_string(font,pos,title,HORIZONTAL_ALIGNMENT_CENTER,256,17,Color("ff8064"))
 		draw_rect(Rect2(pos + Vector2(0,8),Vector2(256.0 * bot.health / bot.max_health,5)),Color("ff4336"))
@@ -85,11 +85,11 @@ func _draw_choir(boss: Node) -> void:
 		return
 	var font := ThemeDB.fallback_font
 	var p := Vector2(size.x/2-221,76)
-	var title := "THE CHOIR    /    II" if boss.health <= boss.HALF else "THE CHOIR    /    I"
+	var title := "THE CHOIR   II" if boss.health <= boss.HALF else "THE CHOIR   I"
 	var hint := "Aim for the heart"
 	var maximum: int = boss.MAX_HP
 	if boss.name == "Aegis":
-		title = "AEGIS    /    %d of 3" % boss.stage()
+		title = "AEGIS   %d of 3" % boss.stage()
 		hint = "Target the core"
 		maximum = boss.TOTAL
 	if boss.state == boss.State.WINDUP:
@@ -102,7 +102,7 @@ func _draw_choir(boss: Node) -> void:
 			hint = "CLEAR"
 		hint += "    %.1f" % boss.remaining
 	elif boss.state == boss.State.BREAK:
-		hint = "SHIELDED   /   Reload"
+		hint = "Shield up. Reload now."
 	draw_rect(Rect2(p-Vector2(10,21),Vector2(462,47)),INK)
 	draw_string(font,p,title,HORIZONTAL_ALIGNMENT_LEFT,442,17)
 	draw_string(font,p,hint,HORIZONTAL_ALIGNMENT_RIGHT,442,17,GOLD)
@@ -110,7 +110,7 @@ func _draw_choir(boss: Node) -> void:
 	draw_rect(Rect2(p+Vector2(0,9),Vector2(442.0*boss.health/maximum,7)),Color("ff4237"))
 	if boss.guard_health() > 0:
 		var unit = boss.minion
-		var alert: String = unit.designation+"   /   "+("DODGE" if unit.state == unit.State.CHARGE else "HOSTILE")
+		var alert: String = unit.designation+"   "+("DODGE" if unit.state == unit.State.CHARGE else "HOSTILE")
 		draw_rect(Rect2(22,137,200,30),INK)
 		draw_string(font,Vector2(32,158),alert,HORIZONTAL_ALIGNMENT_LEFT,190,16,Color("ff9a74"))
 
@@ -124,11 +124,11 @@ func _draw_wave(director: Node) -> void:
 		var pos := Vector2(30,120+row*46)
 		var title: String = enemy.designation
 		if enemy.state == enemy.State.CHARGE:
-			title += "    /    EXIT RING" if enemy.radial else "    /    EVADE"
+			title += "   Get clear" if enemy.radial else "   EVADE"
 			if enemy.designation == "CUSTODIAN" and enemy.protected_now():
-				title = "CUSTODIAN    /    SHIELDED"
+				title = "CUSTODIAN   SHIELDED"
 		elif enemy.designation == "PRISM" and enemy.repeat_delay > 0:
-			title = "PRISM    /    SECOND SHOT"
+			title = "PRISM   Second shot"
 		draw_rect(Rect2(pos-Vector2(8,19),Vector2(237,37)),INK)
 		draw_string(ThemeDB.fallback_font,pos,title,HORIZONTAL_ALIGNMENT_LEFT,222,15,Color("ff9867"))
 		draw_rect(Rect2(pos+Vector2(0,6),Vector2(220.0*enemy.health/enemy.max_health,4)),Color("ff4939"))

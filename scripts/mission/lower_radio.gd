@@ -1,7 +1,7 @@
 extends "res://scripts/mission/signal_radio.gd"
 
-const ROLL := "02:06   /   Vault engineer\n\nI read the names aloud as we disconnected each patient. At the end I had one blank line.\n\nA voice from the empty bed said, ‘You missed me.’ Then it read my name."
-const VOICE := "03:54   /   Residual channel\n\nThe Choir has fallen silent. A single memory remains on the return line.\n\nThe recording starts with the sound of a helicopter. Someone is teaching you what to say before you land."
+const ROLL := "02:06   Vault engineer\n\nI read the names aloud as we disconnected each patient. At the end I had one blank line.\n\nA voice from the empty bed said, ‘You missed me.’ Then it read my name."
+const VOICE := "03:54   Residual channel\n\nThe Choir has fallen silent. A single memory remains on the return line.\n\nThe recording starts with the sound of a helicopter. Someone is teaching you what to say before you land."
 
 func include_all(arrival: bool, gallery: bool, ward: bool, dispatch: bool) -> void:
 	include_prior(arrival,gallery,ward)
@@ -14,9 +14,9 @@ func show_page(step: int) -> void:
 	super.show_page(step)
 	if index < previous_count:
 		if entries[index] == DISPATCH:
-			page.get_node("Title").text = "04   /   Line check"
+			page.get_node("Title").text = "Line check"
 		elif entries[index] == RETURN_LINE:
-			page.get_node("Title").text = "04   /   Return address"
+			page.get_node("Title").text = "Return address"
 
 func _configure() -> void:
 	opening = preload("res://assets/audio/deep.wav")
@@ -26,7 +26,7 @@ func _configure() -> void:
 	log_text = ROLL
 	audit_text = VOICE
 	hint = "Read the engineer’s transcript to the right of the armoury."
-	$Screen/Sign.text = "ARCHIVE   /   05\n\nROLL CALL\n02:06"
+	$Screen/Sign.text = "ARCHIVE   05\n\nROLL CALL\n02:06"
 
 func _subtitle(t: float) -> void:
 	var line: Label = radio.get_node("Line")

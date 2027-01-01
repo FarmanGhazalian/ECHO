@@ -39,7 +39,7 @@ mesh = SubResource("plate")
 [node name="Readout" type="Label3D" parent="Target"]
 position = Vector3(0,0.63,0.14)
 font_size = 22
-text = "RANGE   /   100"
+text = "100"
 [node name="Ammo" parent="." instance=ExtResource("ammo")]
 position = Vector3(3.5,0.55,4)
 [node name="Aim" type="Label" parent="HUD"]

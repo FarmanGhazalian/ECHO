@@ -45,7 +45,7 @@ func linked() -> bool:
 
 func refresh() -> void:
 	$Bearing.enabled = power.enabled
-	$Bearing/Sign.text = "%03d°   /   %d%%" % [bearing,100-abs(bearing-BEARING)/3]
+	$Bearing/Sign.text = "%03d°   %d%%" % [bearing,100-abs(bearing-BEARING)/3]
 	$Bearing/Sign.modulate = Color("7afcd2") if bearing == BEARING else Color("ffcc77")
 	rotated.emit(bearing)
 	$Decoder.enabled = not power.enabled and not linked()
