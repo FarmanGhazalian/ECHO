@@ -216,3 +216,7 @@ Replaced the menu heading with an original drawn ECHO wordmark, set the window t
 ## Release polish • Character, combat and Windows build
 
 Updated facial contours, hair, armour, metal highlights, contact shading and distance-driven movement. A rendered test caught a false sprint blend during walking. Added a speed tolerance and isolated the test camera from desktop mouse motion. Walk, sprint, pickup, aim, shot, recoil and recovery passed after the fix. The new straight-line test measured zero drift in 15 walking and 10 running contact samples. Re-selecting the equipped weapon now preserves reload. All 36 existing headless suites returned zero, plus nine resume runs. Final visual adjustments separated ammo prompts from subtitles and aligned the suit light. Rechecked rendered character frames, menu, Gallery and Survival. ECHO.exe launched graphically and completed the isolated headless campaign including three endings. Intel HD 520 ANGLE starting views sampled 37.9–60 FPS with the embedded game data. These are not sustained combat measurements. Verified both files inside ECHO-Windows.zip by SHA-256. Extended manual play, all movement directions and visual parity with the concept image remain unverified.
+
+## ECHO README
+
+Reorganised the README around the Windows quick start, first shot, controls, spoiler-hidden mission hints, save recovery and developer checks. Verified the artwork link, section anchors, 47 file references, four PowerShell blocks for syntax and Git whitespace. Documentation only. No gameplay tests or export rerun.
