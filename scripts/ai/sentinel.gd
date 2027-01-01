@@ -32,7 +32,7 @@ func _ready() -> void:
 func enter(next: State, duration := 0.0) -> void:
 	state = next
 	clock = duration
-	$Debug.text = "%s   /   %.1f m" % [State.keys()[state], detection_range]
+	$Debug.text = "%s   %.1f m" % [State.keys()[state], detection_range]
 
 func clear_path(start: Vector3, end: Vector3) -> bool:
 	var query := PhysicsRayQueryParameters3D.create(start,end,1)

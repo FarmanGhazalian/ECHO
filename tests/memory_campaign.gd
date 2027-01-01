@@ -26,7 +26,7 @@ func enter_memory() -> void:
 	await visit(5,10.5)
 	check(paused and archive.page.get_node("Title").text == "Grounded","log")
 	key(KEY_LEFT)
-	check(archive.page.get_node("Title").text == "05   /   One voice","earlier record")
+	check(archive.page.get_node("Title").text == "One voice","earlier record")
 	key(KEY_J)
 	await visit(-3,-2)
 	check(not paused and recall.power.enabled,"verification locked")

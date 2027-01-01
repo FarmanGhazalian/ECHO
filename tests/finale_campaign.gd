@@ -28,7 +28,7 @@ func begin_finale() -> void:
 	await visit(5,10.5)
 	check(paused and archive.page.get_node("Title").text == "The worn edge","letter")
 	key(KEY_LEFT)
-	check(archive.page.get_node("Title").text == "07   /   The census","previous entry")
+	check(archive.page.get_node("Title").text == "The census","previous entry")
 	key(KEY_J)
 	await visit(0,8)
 	var boss := current_scene.get_node("Aegis")

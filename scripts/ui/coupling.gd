@@ -12,7 +12,7 @@ func line(y: float, words: String, points: int, tint: Color) -> void:
 func _draw() -> void:
 	draw_rect(Rect2(0,0,1152,648),Color("020a15fc"))
 	draw_rect(Rect2(105,50,942,541),DIM,false,2)
-	line(94,"E C H O    /    0 7      •      CENTRAL SWITCHBOARD",16,ICE)
+	line(94,"Reactor switchboard",16,ICE)
 	if link.adjusting:
 		line(148,"Match each needle to its gold marker",28,Color.WHITE)
 		line(194,"Each turn advances the selected needle and its neighbour to the right.",19,Color.WHITE)

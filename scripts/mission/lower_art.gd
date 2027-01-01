@@ -39,7 +39,7 @@ func _ready() -> void:
 	box(Vector3(-4.5,0.49,7),Vector3(1.25,0.98,0.86),panel,false)
 	box(Vector3(-4.5,0.99,7),Vector3(1.2,0.04,0.78),amber,false)
 	box(Vector3(5,0.49,9.4),Vector3(1.4,0.98,0.83),panel,false)
-	label(Vector3(0,3.4,-8.7),"06    /    MEMORY ARCHIVE",ICE,56)
+	label(Vector3(0,3.4,-8.7),"06   MEMORY ARCHIVE",ICE,56)
 
 func _vista(mat: Material, at: Vector3, yaw: float) -> void:
 	var wall := MeshInstance3D.new()

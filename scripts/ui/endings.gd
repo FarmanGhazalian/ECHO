@@ -5,15 +5,15 @@ signal cancelled
 
 const TITLES := ["Destroy ECHO","Shut Down ECHO","Merge with ECHO"]
 const COSTS := [
-	"Burn the core. The city, the facility and every record will be lost.",
-	"Suspend the city and escape. The system could wake again.",
-	"Take the city into your mind. You may never be alone again."
+	"Destroy the core. Everyone inside the city dies.",
+	"Put the city to sleep. Someone could wake it again.",
+	"Carry them out with you. You’ll hear them for the rest of your life."
 ]
 const RESULTS := ["Ashes","The last window","One more voice"]
 const STORIES := [
 	"The mountain folds in on itself. Every light goes out. ECHO and its records are gone.\n\nElena presses the ring into your palm. For the first time in years, you hear only the wind.",
 	"You cut the power and reach the helicopter. The city sleeps beneath the ice.\n\nAs the pilot lifts off, a window lights up. Two knocks sound in your headset. You answer with two of your own.",
-	"You open the link. A thousand streets unfold behind your eyes. The city leaves the mountain with you.\n\nElena asks if you are still there. A thousand voices say yes. Yours is the last."
+	"You open the link. A thousand streets unfold behind your eyes. The city leaves the mountain with you.\n\nElena asks if you are still there. A thousand voices say yes. It takes a moment to recognise your own."
 ]
 var pending := -1
 var question: Label
@@ -45,7 +45,7 @@ func _ready() -> void:
 	bg.color = Color("020916fa")
 	bg.size = Vector2(1152,648)
 	add_child(bg)
-	_label(54,"08    /    E C H O",18,Color("7beaff"))
+	_label(54,"08   ECHO",18,Color("7beaff"))
 	_label(92,"Choose the city’s fate",36,Color.WHITE)
 	_label(155,"“I remember her hand in mine. Tell me, which of us did she marry?”",19,Color("aacbe1"))
 	for i in 3:
@@ -81,7 +81,7 @@ func _ready() -> void:
 func _preview(index: int) -> void:
 	pending = index
 	question.text = COSTS[index]
-	confirm.text = "Confirm   /   "+TITLES[index]
+	confirm.text = "Confirm   "+TITLES[index]
 	confirm.show()
 
 func _confirm() -> void:

@@ -58,7 +58,7 @@ func _rig() -> void:
 		box(at+Vector3(0,0.53,0.22),Vector3(1.78,0.04,0.046),cyan,false)
 	box(Vector3(4,0.22,14),Vector3(0.69,0.44,0.56),steel,false)
 	box(Vector3(-3,1.49,6.85),Vector3(1.92,0.6,0.09),strip(Color("071e29")),false)
-	label(Vector3(0,3.3,2.21),"S U R F A C E    /    04",Color.WHITE,44)
+	label(Vector3(0,3.3,2.21),"SURFACE   04",Color.WHITE,44)
 	label(Vector3(-3,1.37,-4.79),"●   ▬   ▬   ●   ●",ICE,40)
 	for z in [13,7,1,-5]:
 		light(Vector3(-2.6,2.75,z),Color("67caff"),4.7)

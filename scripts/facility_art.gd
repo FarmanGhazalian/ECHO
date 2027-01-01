@@ -51,7 +51,7 @@ func surface(tile: Vector2, repeats: Vector2, brightness := 1.0, legacy := false
 
 func _fit_console() -> void:
 	var screen := Label3D.new()
-	screen.text = "◈    POWER    /    09\n━━━━━━━━━━\n  ▰▰▰    ▰▰▰    ▰▰▰"
+	screen.text = "◈    POWER   09\n━━━━━━━━━━\n  ▰▰▰    ▰▰▰    ▰▰▰"
 	screen.font_size = 25
 	screen.modulate = Color("6deaff")
 	screen.position = Vector3(-3,1.54,-8.46)

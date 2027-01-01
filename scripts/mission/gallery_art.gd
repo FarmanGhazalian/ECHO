@@ -141,7 +141,7 @@ func _observation() -> void:
 			box(Vector3(3.75*side,h,2.32),Vector3(4.5,0.065,0.1),steel,false)
 		box(Vector3(4.6*side,3.25,2.27),Vector3(0.1,6.5,0.1),steel,false)
 	box(Vector3(0,4.14,2.32),Vector3(3.25,0.55,0.42),steel,false)
-	label(Vector3(0,4.14,2.55),"02    /    NEURAL LAB",Color.WHITE,46)
+	label(Vector3(0,4.14,2.55),"02   NEURAL LAB",Color.WHITE,46)
 	var gate := surface(Vector2.DOWN,Vector2.ONE,1.5)
 	$"../Access/Bulkhead/Mesh".material_override = gate
 	box(Vector3(0,5.3,2),Vector3(12,2.6,0.4),steel,false)
@@ -149,7 +149,7 @@ func _observation() -> void:
 	for part in ["Left","Right","Panel"]:
 		get_node("../Access/"+part+"/Mesh").material_override = panel
 	box(Vector3(0,5.25,-9),Vector3(12,2.5,0.4),steel,false)
-	label(Vector3(0,4.6,-8.77),"C O N T A I N M E N T     /     03",ICE,68)
+	label(Vector3(0,4.6,-8.77),"CONTAINMENT   03",ICE,68)
 
 func _stations() -> void:
 	box(Vector3(-4,0.48,9.25),Vector3(0.9,0.96,0.65),steel,false)

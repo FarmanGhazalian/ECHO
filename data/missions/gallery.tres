@@ -2,8 +2,8 @@
 [ext_resource type="Script" path="res://scripts/mission/route.gd" id="route"]
 [resource]
 script = ExtResource("route")
-title = "02    /    The Facility"
-initial_objective = "Recover the cell in the left bay."
+title = "02   The Facility"
+initial_objective = "Find the power cell in the left bay."
 powered_objective = "Match the relay order on the lab wall."
 open_objective = "Enter the containment lift."
 completion_text = "Transfer authorised."

@@ -10,6 +10,7 @@ var vsync := true
 var path := "user://display.cfg"
 
 func _ready() -> void:
+	get_window().title = "ECHO"
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	if "--verify-campaign" in OS.get_cmdline_user_args():
 		add_child(load("res://scripts/qa/campaign_run.gd").new())

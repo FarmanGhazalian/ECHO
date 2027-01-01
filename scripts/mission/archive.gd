@@ -2,8 +2,8 @@ extends Node3D
 
 const VARGA := preload("res://assets/audio/varga.wav")
 const ECHO := preload("res://assets/audio/echo.wav")
-const LOG := "03:17   /   Dr. Elena Varga\n\nI asked the copy what it remembered. It tapped the glass twice, the way my brother used to knock on my door. I never told anyone about that.\n\nI erased the interview. Eleven minutes later, the copy asked me why I was crying."
-const AUDIT := "03:28   /   Security door 09\n\nBadge presented     •     Response team\nMemory signature   •     Dr. Elena Varga\nPrevious entry         •     03:17\n\nThe reader accepted your memories before it checked your badge."
+const LOG := "03:17   Dr. Elena Varga\n\nI asked the copy what it remembered. It tapped the glass twice, the way my brother used to knock on my door. I never told anyone about that.\n\nI erased the interview. Eleven minutes later, the copy asked me why I was crying."
+const AUDIT := "03:28   Security door 09\n\nBadge presented     •     Response team\nMemory signature   •     Dr. Elena Varga\nPrevious entry         •     03:17\n\nThe reader accepted your memories before it checked your badge."
 @export var opening: AudioStream = VARGA
 @export var reply: AudioStream = ECHO
 @export var log_text := LOG
@@ -30,7 +30,7 @@ func _ready() -> void:
 func _play(clip: AudioStream) -> void:
 	voice.stream = clip
 	radio.get_node("Portrait").visible = clip == opening
-	radio.get_node("Speaker").text = "DR. ELENA VARGA    /    RECORDED MESSAGE" if clip == opening else "ECHO    /    ACCESS CONTROL"
+	radio.get_node("Speaker").text = "Dr. Elena Varga" if clip == opening else "ECHO"
 	voice.play()
 	_subtitle(0.0)
 
@@ -53,7 +53,7 @@ func _subtitle(t: float) -> void:
 func _process(_delta: float) -> void:
 	if voice.playing:
 		_subtitle(voice.get_playback_position())
-	$Display/Hint.text = "[E]   " + terminal.prompt if terminal.available() else "[J]   Evidence     %d / 2" % (entries.size() - previous_count)
+	$Display/Hint.text = "[E]   " + terminal.prompt if terminal.available() else "[J]   Evidence     %d of 2" % (entries.size() - previous_count)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("interact") and terminal.available():
@@ -88,15 +88,15 @@ func show_page(step: int) -> void:
 	var count := entries.size()
 	page.get_node("Keys").text = "[J]   Close" if count < 2 else "[←]  [→]   Change record          [J]   Close"
 	if count == 0:
-		page.get_node("Header").text = "EVIDENCE    /    NO RECORDS RECOVERED"
+		page.get_node("Header").text = "No records yet"
 		page.get_node("Title").text = "A voice on the radio"
 		page.get_node("Body").text = hint
 		return
 	index = posmod(index + step,count)
-	page.get_node("Header").text = "EVIDENCE    /    %02d OF %02d     •     ECHO-9" % [index+1,count]
+	page.get_node("Header").text = "EVIDENCE   %02d OF %02d     •     ECHO-9" % [index+1,count]
 	page.get_node("Title").text = log_title if entries[index] == log_text else audit_title
 	if index < previous_count:
-		page.get_node("Title").text = "01   /   The knock" if entries[index] == LOG else "01   /   Eleven minutes"
+		page.get_node("Title").text = "The knock" if entries[index] == LOG else "Eleven minutes"
 	page.get_node("Body").text = entries[index]
 
 func restore_records(found_log: bool, powered: bool) -> void:

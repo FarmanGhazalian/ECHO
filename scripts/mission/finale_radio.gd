@@ -10,17 +10,17 @@ func include_city(data: Dictionary) -> void:
 func show_page(step: int) -> void:
 	super.show_page(step)
 	if index < previous_count and entries[index] in [WINDOWS,CENSUS]:
-		page.get_node("Title").text = "07   /   Window lights" if entries[index] == WINDOWS else "07   /   The census"
+		page.get_node("Title").text = "Window lights" if entries[index] == WINDOWS else "The census"
 
 func _configure() -> void:
 	opening = preload("res://assets/audio/kept.wav")
 	reply = preload("res://assets/audio/vow.wav")
 	log_title = "The worn edge"
 	audit_title = "A second vow"
-	log_text = "Elena   /   Unsent\n\nYou used to turn your ring against the table when you were nervous. Last night I heard that sound coming from the speakers.\n\nI sat on the floor beside them until morning."
-	audit_text = "ECHO   /   Private channel\n\nThe defence was built to keep us in. I sent the distress call because you had the only key.\n\nI remember saying forever. I never understood what it would cost you."
+	log_text = "Elena   Unsent\n\nYou used to turn your ring against the table when you were nervous. Last night I heard that sound coming from the speakers.\n\nI sat on the floor beside them until morning."
+	audit_text = "ECHO   Private channel\n\nThe defence was built to keep us in. I sent the distress call because you had the only key.\n\nI remember saying forever. I never understood what it would cost you."
 	hint = "Read the unsent letter by the right rack."
-	$Screen/Sign.text = "ARCHIVE   /   08\n\nUNSENT\nELENA"
+	$Screen/Sign.text = "ARCHIVE   08\n\nUNSENT\nELENA"
 
 func _subtitle(t: float) -> void:
 	var line: Label = radio.get_node("Line")

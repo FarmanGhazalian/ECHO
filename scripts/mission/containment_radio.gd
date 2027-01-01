@@ -15,12 +15,12 @@ func show_page(step: int) -> void:
 	super.show_page(step)
 	if index < previous_count:
 		if entries[index] == Gallery.TICKET:
-			page.get_node("Title").text = "02   /   Night shift"
+			page.get_node("Title").text = "Night shift"
 		elif entries[index] == Gallery.REPORT:
-			page.get_node("Title").text = "02   /   One light"
+			page.get_node("Title").text = "One light"
 
-const NURSE := "02:51   /   Night nurse\n\nI turned off the intercom. Bed one kept singing the lullaby. Then bed two joined in. Same breath, same little cough in the middle.\n\nI checked the tape. The cough was mine."
-const ISOLATION := "03:31   /   Isolation report\n\nBed 03 was decommissioned six years ago. Its microphone is still active.\n\nThe last call was routed through Communications. Someone on the surface picked up."
+const NURSE := "02:51   Night nurse\n\nI turned off the intercom. Bed one kept singing the lullaby. Then bed two joined in. Same breath, same little cough in the middle.\n\nI checked the tape. The cough was mine."
+const ISOLATION := "03:31   Isolation report\n\nBed 03 was decommissioned six years ago. Its microphone is still active.\n\nThe last call was routed through Communications. Someone on the surface picked up."
 
 func _ready() -> void:
 	_configure()
@@ -34,7 +34,7 @@ func _configure() -> void:
 	log_text = NURSE
 	audit_text = ISOLATION
 	hint = "Read the nurse’s report on the right wall or seal the pressure circuit."
-	$Screen/Sign.text = "ARCHIVE   /   03\n\nNIGHT NURSE\n02:51"
+	$Screen/Sign.text = "ARCHIVE   03\n\nNIGHT NURSE\n02:51"
 
 
 func _subtitle(t: float) -> void:

@@ -26,7 +26,7 @@ func enter_core() -> void:
 	await visit(5,10.5)
 	check(paused and archive.page.get_node("Title").text == "Window lights","operator record")
 	key(KEY_LEFT)
-	check(archive.page.get_node("Title").text == "06   /   Subject zero","prior record")
+	check(archive.page.get_node("Title").text == "Subject zero","prior record")
 	key(KEY_J)
 	await visit(3,-2)
 	check(not paused and link.power.enabled,"phase locked")

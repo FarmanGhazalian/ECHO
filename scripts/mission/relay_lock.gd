@@ -42,14 +42,14 @@ func _show_order() -> void:
 		var done := ORDER.find(i+1) < step
 		relays[i].enabled = not done
 		var sign: Label3D = relays[i].get_node("Sign")
-		sign.text = "0%d   /   %s" % [i+1, "SYNC" if done else "PULSE"]
+		sign.text = "0%d   %s" % [i+1, "SYNC" if done else "PULSE"]
 		sign.modulate = Color("65facc") if done else Color("ffcb7a")
 	reader.enabled = step == ORDER.size()
 	$Reader/Sign.text = "READY" if reader.enabled else "LOCKED"
 	if reader.enabled:
 		objective.text = "Release the containment lift."
 	elif not power.enabled:
-		objective.text = route.powered_objective + "   %d / 3" % step
+		objective.text = route.powered_objective + "   %d of 3" % step
 
 func _pulse(number: int) -> void:
 	if number == ORDER[step]:
@@ -65,7 +65,7 @@ func _physics_process(delta: float) -> void:
 	super._physics_process(delta)
 	error_time = maxf(0, error_time - delta)
 	if power.available() and $Cell.enabled:
-		prompt.text = "Missing cell   /   Search the left bay"
+		prompt.text = "Missing power cell. Check the left bay."
 	elif $Cell.available():
 		prompt.text = "[E]   " + $Cell.prompt
 	elif not power.enabled and step < ORDER.size():
@@ -75,7 +75,7 @@ func _physics_process(delta: float) -> void:
 			if relay.available():
 				prompt.text = "[E]   " + relay.prompt
 	if error_time > 0:
-		prompt.text = "Sequence reset   /   Start with 02"
+		prompt.text = "Try again. Start with 02."
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("interact"):

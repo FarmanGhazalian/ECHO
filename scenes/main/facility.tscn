@@ -279,7 +279,7 @@ position = Vector3(0,1.5,-11.8)
 mesh = SubResource("m50")
 [node name="Sign" type="Label3D" parent="."]
 position = Vector3(0,3.45,0.27)
-text = "ECHO   /   09"
+text = "ECHO-9"
 font_size = 85
 [node name="EnemySpawn" type="Marker3D" parent="."]
 script = ExtResource("bot")

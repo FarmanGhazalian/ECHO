@@ -10,7 +10,7 @@ func _ready() -> void:
 		box(Vector3(3.75*side,2.5,2),Vector3(4.5,5,0.4),steel)
 	box(Vector3(0,4.5,2),Vector3(3,1,0.4),steel,false)
 	box(Vector3(0,4.5,-9),Vector3(12,1,0.4),steel,false)
-	label(Vector3(0,3.48,2.28),"IN  2    /    OUT  1",ICE,49)
+	label(Vector3(0,3.48,2.28),"IN  2   OUT  1",ICE,49)
 	box(Vector3(3.64,2.12,-8.73),Vector3(2.8,1.24,0.07),strip(Color("05131f")),false)
 	label(Vector3(3.64,2.12,-8.68),"01   OCCUPIED\n02   OCCUPIED\n03   VACANT",ICE,40)
 	_lighting()
@@ -42,8 +42,8 @@ func _lighting() -> void:
 		box(Vector3(s*4.8,0.45,8.1),Vector3(2,0.9,0.65),panel,false)
 		box(Vector3(s*3,0.58,4.28),Vector3(1.32,1.16,0.52),steel,false)
 		box(Vector3(s*3,1.17,4.28),Vector3(1.14,0.04,0.46),amber,false)
-	label(Vector3(0,4.32,2.25),"P R E S S U R E     /     B A R",GOLD,44)
-	label(Vector3(0,4.33,-8.69),"I S O L A T I O N     /     03",GOLD,48)
+	label(Vector3(0,4.32,2.25),"PRESSURE (bar)",GOLD,44)
+	label(Vector3(0,4.33,-8.69),"ISOLATION   03",GOLD,48)
 
 func _equipment() -> void:
 	for s in [-1,1]:

@@ -38,7 +38,7 @@ func _ready() -> void:
 		light(Vector3(x,1.4,5.4),GOLD if i == 0 else ICE,1.7)
 	box(Vector3(5,0.49,9.4),Vector3(1.4,0.98,0.83),panel,false)
 	_screen(Vector3(0,5.67,-9.44),0,Vector2(8.8,3.8),2)
-	label(Vector3(0,3.44,-8.7),"07   /   THE CORE",ICE,56)
+	label(Vector3(0,3.44,-8.7),"07   THE CORE",ICE,56)
 	for side in [-1,1]:
 		box(Vector3(side*1.55,1.9,-8.7),Vector3(0.075,3.8,0.05),amber,false)
 	light(Vector3(0,3,-7),ICE,3)

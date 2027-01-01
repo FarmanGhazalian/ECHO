@@ -7,9 +7,9 @@ const ATLAS_ROWS := [1,0,2]
 const NAMES := ["FLIGHT","RING","GLASS"]
 const TIMES := ["05:30","04:10","04:42"]
 const LINES := [
-	"RESPONDER    /    I remember the rotors. Why was there no wind?",
-	"VARGA    /    Leave the ring here. Metal distorts the scan.",
-	"RESPONDER    /    Elena? I can see my body through the glass."
+	"I could hear the blades. I should’ve felt the wind.",
+	"Elena: Leave your ring here. It’ll throw off the scan.",
+	"Elena? That’s me on the other side of the glass."
 ]
 var step := 0
 var viewing := false
@@ -32,10 +32,10 @@ func _ready() -> void:
 func refresh() -> void:
 	for i in 3:
 		var bound := ORDER.find(i) < step
-		points[i].get_node("Sign").text = TIMES[i]+"   /   "+("BOUND" if bound else NAMES[i])
+		points[i].get_node("Sign").text = TIMES[i]+"   "+("BOUND" if bound else NAMES[i])
 		points[i].get_node("Sign").modulate = Color("78ffd2") if bound else Color.WHITE
 	if power.enabled:
-		objective.text = "Verify the false memory at the left console." if step == 3 else "Bind memories in time order.   %d / 3" % step
+		objective.text = "Verify the false memory at the left console." if step == 3 else "Start with the earliest memory.   %d of 3" % step
 
 func _physics_process(delta: float) -> void:
 	super._physics_process(delta)
@@ -83,7 +83,7 @@ func _render() -> void:
 	image.texture = still(selected)
 	image.modulate = Color(0.36,0.57,0.72)
 	create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS).tween_property(image,"modulate",Color.WHITE,0.48)
-	$Recall/Title.text = "NEURAL PLAYBACK     /     "+TIMES[selected]+"     •     "+NAMES[selected]
+	$Recall/Title.text = "NEURAL PLAYBACK   "+TIMES[selected]+"     •     "+NAMES[selected]
 	$Recall/Line.text = LINES[selected]
 	$Recall/Keys.text = "[E]   Bind next memory          [Esc]   Leave"
 	$Recall/Clue.text = "Restore the sequence from earliest to latest."

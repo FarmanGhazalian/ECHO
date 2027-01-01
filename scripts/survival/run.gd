@@ -56,10 +56,10 @@ func _process(delta: float) -> void:
 	elif waves.countdown > 0:
 		var next: int = waves.wave+1
 		var kind := "BOSS" if waves.boss_wave(next) else "WAVE"
-		var prefix := "Reserves restored   •   " if waves.wave else "1 / 2 / 3   Switch weapons   •   "
+		var prefix := "Reserves restored   •   " if waves.wave else "1–3   Switch weapons     "
 		text = prefix + "%s %02d in %ds" % [kind,next,ceili(waves.countdown)]
 	hud.get_node("Notice").text = text
-	hud.get_node("Stats").text = "SURVIVAL    /    WAVE %02d\n%s     •     %06d PTS" % [maxi(1,waves.wave),waves.clock_text(),waves.score()]
+	hud.get_node("Stats").text = "WAVE %02d\n%s     •     %06d PTS" % [maxi(1,waves.wave),waves.clock_text(),waves.score()]
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("restart"):

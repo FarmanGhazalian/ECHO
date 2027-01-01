@@ -3,7 +3,7 @@
 [resource]
 script = ExtResource("route")
 title = "Arrival"
-initial_objective = "Restore power at the left console."
+initial_objective = "Turn the power back on at the left console."
 powered_objective = "Power restored. Open the security door."
-open_objective = "Cross the security threshold."
-completion_text = "ACCESS COMPLETE   /   Sector 09 reached."
+open_objective = "Go through the security door."
+completion_text = "MISSION COMPLETE"
