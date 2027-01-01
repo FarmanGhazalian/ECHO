@@ -56,7 +56,7 @@ func _update_weapon() -> void:
 	pivot.shoulder(0.52 if aiming else 0.48)
 	if aiming:
 		suit.rotation.y = pivot.rotation.y
-	camera.fov = 47 if aiming else 58
+	camera.fov = lerpf(58.0,47.0,smoothstep(0.0,1.0,suit.raised))
 	suit.aiming = aiming
 	$HUD/Aim.visible = aiming
 	if aiming and (trigger or (model.spec.automatic and Input.is_action_pressed("fire"))):

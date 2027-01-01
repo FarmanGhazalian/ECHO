@@ -59,10 +59,10 @@ func part(parent: Node3D, label: String, rows: Array, kind: int, offset := Vecto
 					if half == 1:
 						# Project brow, nose bridge and tip beyond the cheek plane.
 						var bridge := exp(-pow(x * 5.8, 2)) * exp(-pow((uv.y - 0.52) * 8, 2))
-						point.z -= 2.0 * bridge
+						point.z -= 2.55 * bridge
 						var eyes := exp(-pow((absf(x)-0.38)*6.0,2))
-						point.z += 0.82 * eyes * exp(-pow((uv.y-0.38)*13.0,2))
-						point.z -= 0.55 * eyes * exp(-pow((uv.y-0.29)*16.0,2))
+						point.z += 0.62 * eyes * exp(-pow((uv.y-0.38)*13.0,2))
+						point.z -= 0.79 * eyes * exp(-pow((uv.y-0.29)*16.0,2))
 						point.z -= 0.74 * exp(-pow(x*2.8,2)) * exp(-pow((uv.y-0.71)*10.0,2))
 				st.set_uv(tile * 0.5 + Vector2.ONE * 0.003 + uv * 0.494)
 				st.add_vertex(point * 0.01)
@@ -79,14 +79,14 @@ func part(parent: Node3D, label: String, rows: Array, kind: int, offset := Vecto
 	mesh.position = offset
 	return mesh
 
-func torso(root: Node3D) -> Node3D:
-	part(root, "Pelvis", [[-11,10,7],[-5,17,12],[6,17,12],[10,14,9]], Finish.FABRIC)
-	part(root, "Belt", [[3,16,12],[4,18,13],[11,18,13],[12,15,12]], Finish.FABRIC)
+func torso(root: Node3D, hips: Node3D) -> Node3D:
+	part(hips, "Pelvis", [[-11,10,7],[-5,17,12],[6,17,12],[10,14,9]], Finish.FABRIC)
+	part(hips, "Belt", [[3,16,12],[4,18,13],[11,18,13],[12,15,12]], Finish.FABRIC)
 	part(root, "Vest", [[6,14,11],[18,16,12],[35,22,15],[45,23,14],[52,19,11],[56,8,8]], Finish.FABRIC)
 	part(root, "Spine", [[15,8,2],[19,11,5],[39,16,6],[48,19,5],[51,14,3],[52,8,1]], Finish.BACK, Vector3(0,0,0.112))
 	part(root, "Collar", [[49,11,10],[53,12,11],[60,10,9],[61,8,8]], Finish.FABRIC)
 	part(root, "Neck", [[55,7,7],[61,7,8],[67,6,7]], Finish.RUBBER)
-	var head := part(root, "Head", [[0,1,1,-7],[1,4,4,-5],[4,7,8,-2],[8,8,10],[11,8.4,10.6],[12,8.5,10.6],[13,8.6,10.5],[14,8.7,10.5],[15,8.8,10.5],[17,9,10.8],[21,9.4,11.3],[24,8.6,10.6],[26,6,8],[27,3,4],[27.4,0,0]], Finish.FACE, Vector3(0,0.582,-0.025))
+	var head := part(root, "Head", [[0,1,1,-7],[1,4,4,-5],[4,7,8,-2],[6,7.5,9.3,-0.75],[7.2,7.7,9.7,-0.55],[8,8,10],[9.5,8.1,10.4],[10.5,8.3,10.5],[11,8.4,10.6],[12,8.5,10.6],[13,8.6,10.5],[14,8.7,10.5],[15,8.8,10.5],[17,9,10.8],[21,9.4,11.3],[24,8.6,10.6],[26,6,8],[27,3,4],[27.4,0,0]], Finish.FACE, Vector3(0,0.582,-0.025))
 	preload("res://scripts/player/hair.gd").build(head)
 	var lamp := MeshInstance3D.new()
 	var lens := TorusMesh.new()
@@ -106,9 +106,10 @@ func torso(root: Node3D) -> Node3D:
 	for side in [-1,1]:
 		var strap := part(root,"Harness",[[12,2,1],[18,2.7,3],[39,3,5],[50,3.5,5],[53,2,2]],Finish.RUBBER,Vector3(0.082*side,0,0.098))
 		strap.rotation.z = -side*0.155
-		part(root,"Clasp",[[5,2.4,1],[6,3,2],[10,3,2],[11,2.4,1]],Finish.PLATE,Vector3(0.098*side,0,0.109))
-		part(head, "Ear", [[8,0.2,0.5],[9,1.1,1.4],[13,1.3,1.9],[14,0,0]], Finish.SKIN, Vector3(0.084 * side,0,0))
-		part(root, "Pouch", [[-1,4,3],[1,5,5],[10,5,5],[12,4,4]], Finish.FABRIC, Vector3(0.168 * side,0,0.037))
+		part(hips,"Clasp",[[5,2.4,1],[6,3,2],[10,3,2],[11,2.4,1]],Finish.PLATE,Vector3(0.098*side,0,0.109))
+		part(head, "Ear", [[8,0.3,0.6],[9,1,1.15],[11,1,1.45,0.25],[13,1.14,1.6,0.43],[14,0.75,1.25,0.5],[14.4,0,0,0.56]], Finish.SKIN, Vector3(0.081 * side,0,0))
+		part(head,"Receiver",[[9,0,0],[10,0.85,0.95],[12,0.75,1.14],[13,0,0]],Finish.RUBBER,Vector3(0.09*side,0,-0.005))
+		part(hips, "Pouch", [[-1,4,3],[1,5,5],[10,5,5],[12,4,4]], Finish.FABRIC, Vector3(0.168 * side,0,0.037))
 	return head
 
 func limb(root: Node3D, arm: bool) -> Array:
