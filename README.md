@@ -1,8 +1,6 @@
 # ECHO
 
-**A single-player, third-person sci-fi action adventure for Windows**
-
-![A lone responder looks across the illuminated research facility beneath the mountain](assets/textures/arrival.png)
+**Third-person sci-fi action adventure** · Godot 4.8 · GDScript · Windows x64
 
 > “Restore power. Then ask the door when you last came through.”
 
@@ -10,15 +8,27 @@ ECHO-9 has gone silent. Your team has been sent to find out why. You have no mem
 
 Explore eight chapters, piece together Dr. Elena Varga’s research and decide what to do with the people the facility was built to save. Three endings await. For a fight without the investigation, jump straight into **Survival Mode**.
 
-[Play on Windows](#play-on-windows) · [Controls](#controls) · [Campaign](#campaign) · [Survival](#survival-mode) · [Saves](#saves-and-recovery) · [Development](#development)
+[Run from source](#run-from-source) · [Windows build](#play-on-windows) · [Controls](#controls) · [Campaign](#campaign) · [Survival](#survival-mode) · [Tests](#run-checks)
+
+| The Facility | Survival Mode |
+| --- | --- |
+| [![A security drone guards the lab entrance in Chapter 02](docs/screenshots/facility.png)](docs/screenshots/facility.png) | [![The responder faces the Choir in the arena](docs/screenshots/choir.png)](docs/screenshots/choir.png) |
+
+### Inside the game
+
+- **Third-person aiming.** The [weapon code](scripts/combat/k9.gd) traces a ray from the camera to find the target, then checks the path from the gun. A wall can block a shot even when the player can see over it.
+- **Procedural animation.** The [character controller](scripts/player/armor.gd) uses distance travelled to time footfalls. Both hands follow a shared [weapon pose](scripts/player/weapon_pose.gd) as the character aims, fires and reloads.
+- **Survival encounters.** The [wave director](scripts/survival/waves.gd) limits simultaneous enemies and chooses spawn points away from the player. [Automated checks](tests/survival.gd) exercise boss rotation, respawning and campaign save isolation.
 
 ## Play on Windows
+
+**Cloned the repository?** Open `project.godot` in Godot 4.8 stable and press **F5**. To create the standalone ZIP, follow [Build for Windows](#build-for-windows). Generated builds are excluded from Git.
+
+**Already have the Windows ZIP?**
 
 1. Extract **ECHO-Windows.zip** to a folder of your choice.
 2. Open **ECHO.exe**. The Windows x64 build includes the game and engine.
 3. Choose **New Game** to start *Arrival*, **Continue** to resume your checkpoint, or **Survival Mode** to start with all three weapons.
-
-If you have the source repository, follow [Run from source](#run-from-source). The generated Windows files live in `dist` and are excluded from Git.
 
 ### Your first shot
 
@@ -212,4 +222,4 @@ A successful run exits with code zero, reports the completion marker and shows n
 
 ## Credits
 
-ECHO uses original character geometry, environments, dialogue and gameplay code. Artwork and textures were created with OpenAI image generation, and dialogue voices with OpenAI Sound, under the applicable service terms. The Windows package includes Godot Engine and bundled library licences in `THIRD-PARTY-NOTICES.txt`.
+ECHO was developed with AI-assisted coding. The screenshots above are in-engine captures. Artwork and textures were created with OpenAI image generation, and dialogue voices with OpenAI Sound, under the applicable service terms. The Windows package includes Godot Engine and bundled library licences in `THIRD-PARTY-NOTICES.txt`.
