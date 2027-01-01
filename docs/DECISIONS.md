@@ -104,3 +104,7 @@ The main menu exposes Survival immediately. Start with all three guns, give brie
 ## Phase 11 • Windows release
 
 Use Godot 4.8 stable Windows x86_64 release templates with embedded game data and separate licence notices. Keep generated distribution files in ignored dist/. Keep preferences separate from campaign saves. Group only repeated direct leaf boxes with shared materials after movable parts are reparented. Preserve individual collision shapes. Batching reduces CPU submissions at the expense of coarser culling, especially in Memory. Keep dynamic shadows off. Use local additive quads and a screen-edge gradient without a screen copy in Cinematic mode. Performance mode skips these effects and scales 3D independently of text. The official release template ignored external --script tests, so --verify-campaign invokes a fixed local automated route with its own save path. Require an explicit completion marker in the log.
+
+## ECHO • Character and packaging
+
+Preserve the original human responder, atlas, save directory and voice recordings. Use distance travelled to drive stance and swing, with separate contact durations for walking and running. The new hair, suit details, logo, contact shade and finish shaders are authored in project code. No external character or animation dependency. Use ECHO for the visible title and Windows release. Keep design documents in the repository and distribute the executable with engine licence notices only.
